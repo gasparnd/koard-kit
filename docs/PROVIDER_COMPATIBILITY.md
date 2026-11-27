@@ -1,0 +1,77 @@
+# Compatibilidad de herramientas
+
+Evidencia documental consultada el 2026-11-26; consolidada el 2026-11-27.
+No se ejecutaron pruebas en los runtimes. Las versiones mínimas y la matriz de sistemas operativos siguen pendientes. “Documentado” no significa certificado por koard-kit.
+
+## Destinos del MVP
+
+| Destino | Agentes y rutas documentadas | Skills | Alcances |
+| --- | --- | --- | --- |
+| Codex | TOML en `~/.codex/agents/` y `.codex/agents/` [C1] | `~/.agents/skills/` y `.agents/skills/`, con `SKILL.md` [C3] | Usuario y proyecto |
+| Claude Code | Markdown/YAML en `~/.claude/agents/` y `.claude/agents/` [A1] | `~/.claude/skills/` y `.claude/skills/` [A3] | Usuario y proyecto |
+| OpenCode V2 | Markdown/YAML en `~/.config/opencode/agents/` y `.opencode/agents/` [O1,O2] | Directorios `skills/` nativos; también descubre formatos compartidos [O3] | Usuario y proyecto |
+| Copilot en VS Code | Markdown/YAML en `.github/agents/`; ubicación personal dependiente del harness y configuración [G1] | `.github/skills/`; ubicaciones personales dependientes del entorno [G2] | Proyecto; usuario sujeto a validación del entorno elegido |
+
+Las rutas con `~` ilustran valores por defecto. La implementación deberá respetar variables de configuración, convenciones del sistema operativo y overrides documentados. No escribir en estas rutas reales durante pruebas automatizadas.
+
+## Capacidades y restricciones
+
+| Área | Codex | Claude Code | OpenCode V2 | Copilot en VS Code |
+| --- | --- | --- | --- | --- |
+| Subagentes | Nativos; perfiles TOML [C1] | Nativos; agente principal seleccionable [A1] | Modos principal y subagente [O2] | Nativos; herramientas y anidamiento dependen del harness [G1,G4] |
+| Delegación | El hilo principal coordina; validar cómo establecer el orquestador como entrada | Agente principal puede restringir delegables; anidamiento dependiente de versión | Permisos de delegación y profundidad configurables | No trasladar nombres de herramientas de otro runtime |
+| Modelos | Herencia y overrides nativos | Herencia, configuración y overrides nativos | Modelo propio o heredado | Modelo seleccionado/preferido según entorno |
+| Reglas | `AGENTS.md`; reglas de ejecución son otro formato | `CLAUDE.md`, reglas Markdown y soporte reciente de `AGENTS.md` | `AGENTS.md`, fallback `CLAUDE.md` e instrucciones configuradas | Instrucciones Copilot y `AGENTS.md` según configuración |
+| Hooks | Configuración nativa con confianza y cobertura limitada [C4] | Configuración nativa; eventos y tipos propios [A4] | Plugins con API propia [O5] | Hooks y campos dependen del harness [G1] |
+| Permisos | No asumir que un perfil cambia el sandbox heredado | Herramientas y políticas nativas; Bash puede escribir aunque falte Edit | Permisos nativos; validar formato V2 | Algunos campos del perfil no se reenvían al runtime |
+| Enforcement | Un prompt no sustituye controles de ejecución | Un prompt no sustituye permisos | Un protocolo no sustituye un plugin o permiso | Un campo aceptado por el editor no demuestra enforcement |
+
+No seleccionar modelos desde el Core. La disponibilidad y calidad de tool calling, contexto y delegación deben probarse por combinación de runtime y modelo.
+
+## Descubrimiento y precedencia
+
+- **Codex:** instrucciones globales y desde raíz de proyecto hasta directorio actual; `AGENTS.override.md` tiene prioridad por directorio. La guía documenta un límite combinado predeterminado de 32 KiB. Skills homónimas no deben tratarse como una fusión segura. [C2,C3]
+- **Claude Code:** instrucciones pueden acumularse; no asumir resolución determinista de contradicciones. El descubrimiento reciente de `AGENTS.md` tiene condiciones respecto de archivos `CLAUDE.md` y `CLAUDE.local.md`. La precedencia de skills no es necesariamente la de agentes. [A1–A3]
+- **OpenCode:** configuración global y de proyecto se fusiona; los archivos `.opencode/opencode.json(c)` tienen reglas de prioridad distintas de los directos. Instrucciones se combinan sin resolver contradicciones. Confirmar XDG y descubrimiento ascendente antes de instalar. [O1,O4]
+- **VS Code:** distinguir harness Copilot y Local. No presentar sus ubicaciones personales, `handoffs`, herramientas ni permisos como un único contrato. Cerrar la versión/harness objetivo antes de declarar soporte global. [G1,G3,G4]
+
+## Copilot como proveedor dentro de OpenCode
+
+[OpenCode documenta](https://opencode.ai/docs/providers#copilot) conexión a GitHub Copilot mediante OAuth de dispositivo y descubrimiento de modelos de la cuenta. El usuario necesita acceso a Copilot Chat.
+
+Aquí el runtime es OpenCode: sus agentes, skills, permisos y delegación siguen el adaptador OpenCode. koard-kit no obtiene tokens, modifica credenciales ni selecciona un modelo. Copilot CLI y cloud no son destinos del MVP.
+
+## Incertidumbres que bloquean declarar soporte completo
+
+1. Fijar versiones mínimas publicadas de los cuatro runtimes y el entorno de VS Code.
+2. Validar el punto de entrada del orquestador en Codex; no confundir un perfil de subagente con un agente principal seleccionable.
+3. Confirmar descubrimiento, referencias y carga bajo demanda de skills para cada rol.
+4. Probar rutas globales/proyecto, precedencia y convivencia de herramientas que descubren los mismos directorios.
+5. Verificar permisos y hooks seleccionados con pruebas reales; no instalar scripts de enforcement por analogía.
+6. Documentar o pedir aprobación para cada degradación funcional; no simular delegación nativa inexistente.
+
+Durante la investigación hubo una contradicción en la skill local de OpenCode sobre V1/V2; las páginas oficiales recuperadas describían V2. Esto no establece compatibilidad con V1.
+
+## Fuentes oficiales
+
+| ID | Referencia |
+| --- | --- |
+| C1 | [Codex: subagents](https://developers.openai.com/codex/agent-configuration/subagents) |
+| C2 | [Codex: AGENTS.md](https://developers.openai.com/codex/agent-configuration/agents-md) |
+| C3 | [Codex: skills](https://developers.openai.com/codex/build-skills) |
+| C4 | [Codex: hooks](https://developers.openai.com/codex/hooks.md) |
+| A1 | [Claude Code: subagents](https://code.claude.com/docs/en/sub-agents) |
+| A2 | [Claude Code: memory and instructions](https://code.claude.com/docs/en/memory.md) |
+| A3 | [Claude Code: skills](https://code.claude.com/docs/en/skills.md) |
+| A4 | [Claude Code: hooks](https://code.claude.com/docs/en/hooks.md) |
+| O1 | [OpenCode: configuration](https://opencode.ai/docs/config) |
+| O2 | [OpenCode: agents](https://opencode.ai/docs/agents) |
+| O3 | [OpenCode: skills](https://opencode.ai/docs/skills) |
+| O4 | [OpenCode: instructions](https://opencode.ai/docs/instructions) |
+| O5 | [OpenCode: plugins](https://opencode.ai/docs/build/plugins) |
+| G1 | [VS Code: custom agent file reference](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference) |
+| G2 | [VS Code: agent skills](https://code.visualstudio.com/docs/agent-customization/agent-skills) |
+| G3 | [VS Code: custom instructions](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference) |
+| G4 | [VS Code: subagents](https://code.visualstudio.com/docs/agents/run/subagents) |
+
+La documentación online es mutable. Al implementar, registrar versión probada, fecha, fixture y resultado para cada combinación; verificar nuevamente cualquier capacidad que haya cambiado.
