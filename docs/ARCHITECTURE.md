@@ -67,7 +67,7 @@ Propuesta de implementación que deberá demostrar sus propiedades con tests:
 
 - Resolver raíces explícitamente y validar rutas normalizadas; rechazar escapes y destinos ambiguos mediante symlinks.
 - Detectar colisiones de archivos, directorios, nombres y destinos entre adaptadores antes de escribir.
-- Preservar archivos ajenos. Usar archivos propios e inclusiones nativas cuando existan; cualquier edición de un archivo compartido requiere consentimiento y ownership granular definido.
+- Preservar archivos ajenos. Usar archivos propios e inclusiones nativas cuando existan; cualquier edición necesaria de instrucciones compartidas requiere consentimiento explícito para ese archivo y administra únicamente un bloque delimitado, preservando el resto (D17).
 - Comparar checksums con el manifiesto antes de reemplazar o borrar. Revalidar justo antes de aplicar para detectar cambios ocurridos después del plan.
 - Preparar escrituras temporales junto al destino y registrar operaciones suficientes para recuperación. Los cambios de múltiples archivos no son una transacción atómica.
 - Ante errores o interrupciones, restaurar únicamente cambios propios cuando sea seguro; conservar evidencia de recuperación pendiente y no declarar éxito parcial como completo.
@@ -79,7 +79,7 @@ Registrar `schemaVersion`, `cliVersion`, `coreVersion`, alcance, herramientas, r
 
 Ubicaciones aprobadas: `<proyecto>/.koard-kit/manifest.json` para proyecto y `~/.koard-kit/manifest.json` para global, sin registro central de proyectos. `update` y `uninstall` requieren selección explícita de alcance y herramientas; sin interacción también se exige esa selección, sin inferir qué instalación modificar.
 
-No confiar en rutas del manifiesto sin validarlas. Rechazar esquemas desconocidos antes de modificar archivos. Ownership de fragmentos y mecanismo de recuperación se cerrarán antes del instalador. No adoptar archivos preexistentes solo porque su contenido coincida.
+No confiar en rutas del manifiesto sin validarlas. Rechazar esquemas desconocidos antes de modificar archivos. El ownership de instrucciones compartidas se limita al bloque consentido (D17); la recuperación debe validarse antes de aplicar cambios. No adoptar archivos preexistentes solo porque su contenido coincida.
 
 ## Actualización y distribución
 

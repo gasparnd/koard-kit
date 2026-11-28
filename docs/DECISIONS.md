@@ -22,6 +22,7 @@ Actualizado: 2026-11-28. “Aprobado” refleja acuerdos explícitos de la conve
 | D14 | Gentle AI v5.0.0 como base fija | Aprobada con “Si”; tag anotado `342eac518753bf1a1cf4c3d140dfb6704898a135`, commit `4716b3cbca158c35c3b316dbd517f54e5f240f97`, verificados por API oficial el 2026-11-28. Referencia reproducible, no dependencia de runtime. Tag sin firma. |
 | D15 | Manifiestos y selección explícita (Q04) | Aprobada el 2026-11-28: proyecto en `<proyecto>/.koard-kit/manifest.json`; global en `~/.koard-kit/manifest.json`. `update` y `uninstall` requieren selección explícita de alcance y herramientas, también sin interacción; nunca inferir qué instalación modificar. Sin registro central de proyectos. |
 | D16 | Commits locales por unidad coherente | Aprobados el 2026-11-28 para evitar acumular muchos cambios en un solo commit. Mantener código, tests y documentación de cada comportamiento juntos. Por el momento no hacer push ni cambiar de rama; conservar `develop` y no reescribir commits existentes. |
+| D17 | Ownership de instrucciones compartidas (Q05) | Aprobada con “Si”: usar archivos propios por defecto. Cuando sea necesario modificar instrucciones compartidas, pedir consentimiento explícito y administrar únicamente un bloque delimitado, preservando el resto. Aprobar esta política no concede consentimiento para editar un archivo compartido concreto. |
 
 ## Pendientes antes de implementar
 
@@ -30,7 +31,6 @@ Resolver cada punto antes de la etapa que dependa de él; no requiere decidir de
 | ID | Decisión pendiente | Propuesta o evidencia | Bloquea |
 | --- | --- | --- | --- |
 | Q02 | Versión/harness objetivo de VS Code y mínimos de runtimes | La documentación actual no equivale a validación en versiones instaladas | Certificación de adaptadores |
-| Q05 | Ownership de instrucciones compartidas | Preferir archivos propios e inclusiones; definir consentimiento y preservación de fragmentos antes de editar archivos ajenos | Instalador |
 | Q06 | Límite de reintentos y validaciones por harness | Reintentos finitos y bloqueo explicado; no copiar toda la máquina RDD | Harnesses |
 | Q07 | Plataformas de distribución iniciales | macOS para Homebrew; confirmar alcance de Linux/Windows y pruebas NPM | CI y distribución |
 | Q08 | Identidad NPM/GitHub/tap y consulta de versiones | No asumir disponibilidad del nombre ni cuentas; chequeo remoto informativo y tolerante a falta de red | Publicación y aviso de actualización |

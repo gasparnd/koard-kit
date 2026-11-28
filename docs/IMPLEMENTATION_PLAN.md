@@ -1,6 +1,6 @@
 # Plan incremental de implementación
 
-Estado: **aprobado explícitamente el 2026-11-27**. Se autoriza implementación dentro del plan y ajustes necesarios de `.gitignore`. Resolver las decisiones que bloqueen cada etapa antes de comenzarla; nuevas dependencias, operaciones destructivas y publicación conservan su aprobación separada. Desde el 2026-11-28 se autorizan commits locales por unidad coherente en `develop`, sin push ni cambios de rama (D16). Q04 quedó resuelta en D15; Q05 sigue bloqueando la política de instrucciones compartidas.
+Estado: **aprobado explícitamente el 2026-11-27**. Se autoriza implementación dentro del plan y ajustes necesarios de `.gitignore`. Resolver las decisiones que bloqueen cada etapa antes de comenzarla; nuevas dependencias, operaciones destructivas y publicación conservan su aprobación separada. Desde el 2026-11-28 se autorizan commits locales por unidad coherente en `develop`, sin push ni cambios de rama (D16). Q04 y Q05 quedaron resueltas en D15 y D17.
 
 ## Secuencia y criterios de aceptación
 
@@ -47,7 +47,7 @@ Los gates automáticos detectan errores comprobables; no garantizan que un model
 
 - Etapa 1: plan, versiones y dependencias concretas aprobados; requisitos Q01 y Q09 resueltos.
 - Durante ejecución: cambios de alcance, nuevas dependencias y operaciones destructivas requieren autorización.
-- Commits, push, releases y publicación requieren autorización explícita independiente.
+- Commits locales por unidad coherente autorizados en `develop` (D16); sin push ni cambios de rama. Releases y publicación requieren autorización explícita independiente.
 - Si una herramienta no soporta el comportamiento necesario, presentar la limitación y alternativa antes de implementarla.
 
 ## Estado inicial
@@ -60,6 +60,10 @@ La revisión nativa adicional de la etapa 1, consentida por el usuario, cerró s
 
 Se implementaron `parseCore`, el contrato `ProviderAdapter` y `createAdapterRegistry`. El [formato del Core](CORE_FORMAT.md) documenta el esquema mínimo, las referencias sin expansión y los límites. Los fixtures y el adaptador de prueba son propios; no se distribuyen agentes incompletos ni se afirma soporte de runtimes.
 
-Pasan chequeo de tipos, compilación y 54 tests (25 existentes y 29 nuevos). RED observado: 22 fallos del parser y 6 fallos del registro antes de implementar sus comportamientos. No se modificó la CLI ni se agregaron dependencias. No hay instalación real ni generación nativa todavía. El siguiente bloqueo de producto corresponde a Q04/Q05: manifiestos, selección de instalación y tratamiento de instrucciones compartidas antes de escribir configuraciones.
+Pasan chequeo de tipos, compilación y 54 tests (25 existentes y 29 nuevos). RED observado: 22 fallos del parser y 6 fallos del registro antes de implementar sus comportamientos. No se modificó la CLI ni se agregaron dependencias. No hay instalación real ni generación nativa todavía. Q04/Q05, inicialmente bloqueantes para la etapa 3, quedaron aprobadas posteriormente (D15/D17).
 
 La evaluación nativa devolvió `medium`, `review_due=false` (`under_budget`): no requirió iniciar otra revisión. No equivale a un review aprobado ni a autorización para publicar. Los límites de la matriz de compatibilidad siguen pendientes de pruebas en runtimes reales.
+
+## Etapa 3: en curso
+
+Primer incremento: [plan puro de instrucciones compartidas](INSTALLATION_PLANNING.md), con consentimiento ligado al archivo, ownership por checksum y preservación literal del texto ajeno. RED observado: 23 fallos y un caso sin cambios ya satisfecho; GREEN: 24 pruebas nuevas. Verificación independiente sin bloqueadores: seis pruebas adicionales incorporadas. Pasan 84 tests totales, tipos y build. Manifiesto, validación de rutas y planificación de destinos siguen pendientes; no hay escrituras de instalación.
