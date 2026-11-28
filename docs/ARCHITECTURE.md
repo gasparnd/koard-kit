@@ -24,7 +24,7 @@ Los fundamentos utilizan Node 24 y dependencias exactas en `package.json`/`packa
 
 ## Contratos propuestos
 
-Son diseños para revisar, no APIs ya implementadas:
+El wizard y los contratos mínimos del Core/adaptadores ya están implementados; el planificador y la aplicación de cambios siguen pendientes:
 
 - `SetupContext`: herramientas seleccionadas, alcance, raíz explícita y decisiones del usuario. No contiene credenciales.
 - `SetupStep`: identificador estable y ejecución sobre el contexto. La cancelación es un resultado explícito que llega al entrypoint.
@@ -38,7 +38,7 @@ Las capacidades deben poder expresar soportado, no soportado y no verificado, ad
 
 ## Representación del Core
 
-Agentes en Markdown con frontmatter YAML: identificador, descripción y referencias a skills, reglas y harnesses. Skills en directorios con `SKILL.md`, siguiendo [Agent Skills](https://agentskills.io/specification). Validar nombres, metadatos y referencias antes de generar archivos; rechazar referencias ausentes y ciclos de inclusión.
+Agentes en Markdown con frontmatter YAML: identificador, descripción y referencias a skills, reglas y harnesses. Skills en directorios con `SKILL.md`, siguiendo [Agent Skills](https://agentskills.io/specification). El [contrato mínimo](CORE_FORMAT.md) valida nombres, metadatos y referencias antes de generar archivos. No admite inclusiones de texto: las relaciones recíprocas agente/harness no se expanden y no son ciclos de inclusión.
 
 Los adaptadores convierten a formatos nativos, por ejemplo TOML para agentes Codex. Mantener orden, saltos de línea y serialización estables; no agregar timestamps al contenido generado. La identidad de archivos compartidos entre herramientas debe resolverse en el plan, no con “última escritura gana”.
 
@@ -89,6 +89,6 @@ NPM publicará JavaScript y assets; Homebrew instalará esa misma versión con s
 
 ## Procedencia y límites
 
-La investigación encontró instrucciones generadas desde Go y secciones compartidas en Gentle AI. Sus archivos de `main` difieren de la release v5.0.0: fijar una revisión antes de adaptar contenido. Conservar avisos MIT para material sustancial reutilizado; no implicar afiliación.
+La investigación encontró instrucciones generadas desde Go y secciones compartidas en Gentle AI. Se aprobó v5.0.0 y se fijó el commit `4716b3cbca158c35c3b316dbd517f54e5f240f97`; no seguir `main` automáticamente. Conservar avisos MIT para material sustancial reutilizado; no implicar afiliación. Ver [procedencia y avisos](../THIRD_PARTY_NOTICES.md).
 
 No importar integración Engram, RDD, CodeGraph, telemetría, selección de modelos ni autorización automática de commits. Ver [decisiones](DECISIONS.md) y [compatibilidad](PROVIDER_COMPATIBILITY.md).

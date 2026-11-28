@@ -13,3 +13,4 @@ node_modules/
 # Local OS files and package-manager logs
 .DS_Store
 npm-debug.log*
+odd/

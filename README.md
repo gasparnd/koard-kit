@@ -11,6 +11,7 @@ Kit liviano de ingeniería asistida por IA. Su objetivo es generar agentes, skil
 - El wizard recopila opciones, pero termina con código 1 indicando que la instalación aún no está implementada.
 - `update` y `uninstall` informan la misma limitación sin modificar archivos.
 - No hay publicación NPM/Homebrew ni compatibilidad certificada con runtimes todavía.
+- El parser del Core y el registro de adaptadores ya tienen contratos y pruebas con fixtures. No hay catálogo de agentes ni adaptadores nativos instalables todavía; ver [formato del Core](docs/CORE_FORMAT.md).
 
 ## Desarrollo local
 
@@ -48,3 +49,5 @@ Los destinos previstos son Codex, Claude Code, Copilot en VS Code y OpenCode. Us
 ## Documentación
 
 Empezar por [PRD](docs/PRD.md), [arquitectura](docs/ARCHITECTURE.md), [compatibilidad](docs/PROVIDER_COMPATIBILITY.md), [plan](docs/IMPLEMENTATION_PLAN.md) y [decisiones](docs/DECISIONS.md). El progreso de esta entrega está en [fundamentos CLI](odd/tasks/cli-foundations.md).
+
+Gentle AI v5.0.0 es la referencia metodológica aprobada, fijada a un commit. Ver [procedencia y avisos](THIRD_PARTY_NOTICES.md) y el estado de las etapas en el [plan](docs/IMPLEMENTATION_PLAN.md).

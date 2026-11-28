@@ -54,4 +54,12 @@ Los gates automáticos detectan errores comprobables; no garantizan que un model
 
 La etapa 1 tiene dependencias instaladas y CLI implementada: ayuda/versión, comandos, wizard extensible y cancelación. Chequeo de tipos, build y 25 tests pasan; una verificación independiente probó el wizard en PTY y confirmó la corrección de opciones desconocidas. Instalación/update/uninstall todavía no escriben configuraciones y devuelven una limitación explícita. El empaquetado solo se comprobó con `npm pack --dry-run`, no mediante publicación o instalación del paquete.
 
-La revisión nativa adicional, consentida por el usuario, cerró sin hallazgos en sus cuatro perspectivas y con confirmación nativa de cierre; esta actualización documental de estado es posterior al candidato revisado. El asistente no realizó commits ni publicación. La licencia MIT fue aprobada posteriormente (D13). Para adaptar el Core en la etapa 2 falta cerrar Q03 en [decisiones pendientes](DECISIONS.md#pendientes-antes-de-implementar): referencia inmutable de Gentle AI.
+La revisión nativa adicional de la etapa 1, consentida por el usuario, cerró sin hallazgos en sus cuatro perspectivas y con confirmación nativa de cierre; las actualizaciones documentales posteriores no forman parte de ese candidato. El asistente no realizó commits ni publicación. La licencia MIT (D13) y la referencia fija v5.0.0 (D14) cerraron Q03.
+
+## Etapa 2: comprobaciones funcionales
+
+Se implementaron `parseCore`, el contrato `ProviderAdapter` y `createAdapterRegistry`. El [formato del Core](CORE_FORMAT.md) documenta el esquema mínimo, las referencias sin expansión y los límites. Los fixtures y el adaptador de prueba son propios; no se distribuyen agentes incompletos ni se afirma soporte de runtimes.
+
+Pasan chequeo de tipos, compilación y 54 tests (25 existentes y 29 nuevos). RED observado: 22 fallos del parser y 6 fallos del registro antes de implementar sus comportamientos. No se modificó la CLI ni se agregaron dependencias. No hay instalación real ni generación nativa todavía. El siguiente bloqueo de producto corresponde a Q04/Q05: manifiestos, selección de instalación y tratamiento de instrucciones compartidas antes de escribir configuraciones.
+
+La evaluación nativa devolvió `medium`, `review_due=false` (`under_budget`): no requirió iniciar otra revisión. No equivale a un review aprobado ni a autorización para publicar. Los límites de la matriz de compatibilidad siguen pendientes de pruebas en runtimes reales.

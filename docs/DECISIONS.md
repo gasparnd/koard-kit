@@ -19,6 +19,7 @@ Actualizado: 2026-11-28. “Aprobado” refleja acuerdos explícitos de la conve
 | D11 | Plan incremental aprobado y `.gitignore` autorizado | El usuario respondió: “Si y si tienes que agregar algo al gitignore azlo”. Resolver bloqueos por etapa; no implica permiso de commits ni publicación. |
 | D12 | Dependencias concretas aprobadas | Node 24, TypeScript 7.0.2, Commander 15.1.0, Clack Prompts 1.9.0, Vitest 5.1.2, yaml 2.9.1 y tipos Node 24 (resueltos a 24.19.4). Instalación local autorizada; versiones exactas y lockfile. |
 | D13 | Licencia MIT para koard-kit | Aprobada el 2026-11-28 con “Si MIT”. Se agrega LICENSE y se sincronizan los metadatos del paquete; conservar avisos de terceros al adaptar contenido. El paquete permanece privado; no autoriza publicación. |
+| D14 | Gentle AI v5.0.0 como base fija | Aprobada con “Si”; tag anotado `342eac518753bf1a1cf4c3d140dfb6704898a135`, commit `4716b3cbca158c35c3b316dbd517f54e5f240f97`, verificados por API oficial el 2026-11-28. Referencia reproducible, no dependencia de runtime. Tag sin firma. |
 
 ## Pendientes antes de implementar
 
@@ -27,7 +28,6 @@ Resolver cada punto antes de la etapa que dependa de él; no requiere decidir de
 | ID | Decisión pendiente | Propuesta o evidencia | Bloquea |
 | --- | --- | --- | --- |
 | Q02 | Versión/harness objetivo de VS Code y mínimos de runtimes | La documentación actual no equivale a validación en versiones instaladas | Certificación de adaptadores |
-| Q03 | Revisión exacta de Gentle AI | Licencia propia resuelta en D13. Falta elegir una referencia inmutable; conservar avisos MIT upstream para reutilización sustancial | Adaptación de contenido |
 | Q04 | Ubicación de manifiestos y selección de instalación | Distinguir global/proyecto sin inferir qué instalación desea actualizar o eliminar el usuario | Ciclo de vida |
 | Q05 | Ownership de instrucciones compartidas | Preferir archivos propios e inclusiones; definir consentimiento y preservación de fragmentos antes de editar archivos ajenos | Instalador |
 | Q06 | Límite de reintentos y validaciones por harness | Reintentos finitos y bloqueo explicado; no copiar toda la máquina RDD | Harnesses |
@@ -36,15 +36,15 @@ Resolver cada punto antes de la etapa que dependa de él; no requiere decidir de
 
 ## Referencia Gentle AI
 
-La investigación identificó [v5.0.0](https://github.com/Gentleman-Programming/gentle-ai/releases/tag/v5.0.0) y diferencias respecto de `main`. No se ha elegido todavía una revisión para copiar contenido.
+Se eligió [v5.0.0](https://github.com/Gentleman-Programming/gentle-ai/releases/tag/v5.0.0), fijada al commit `4716b3cbca158c35c3b316dbd517f54e5f240f97`. Los avisos y límites están en [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). Las diferencias observadas en `main` no se importan automáticamente.
 
-- [Routing generado](https://github.com/Gentleman-Programming/gentle-ai/blob/main/internal/components/agentguidance/routing.go): autorización, clasificación, delegación y test-first.
-- [Composición del orquestador](https://github.com/Gentleman-Programming/gentle-ai/blob/main/internal/components/agentguidance/orchestrator.go): expansión específica por runtime.
-- [Secciones compartidas](https://github.com/Gentleman-Programming/gentle-ai/blob/main/internal/assets/skills/_shared/odd-orchestrator-sections.md): variantes de instrucciones.
-- [Worker](https://github.com/Gentleman-Programming/gentle-ai/blob/main/internal/assets/opencode/agents/gentle-ai-worker.md), [explorer](https://github.com/Gentleman-Programming/gentle-ai/blob/main/internal/assets/opencode/agents/gentle-ai-explore.md) y [verifier](https://github.com/Gentleman-Programming/gentle-ai/blob/main/internal/assets/opencode/agents/gentle-ai-verify.md): referencias de responsabilidades, no equivalencias uno a uno con los cinco roles de koard-kit.
-- [Licencia MIT de v5.0.0](https://github.com/Gentleman-Programming/gentle-ai/blob/v5.0.0/LICENSE): copyright 2025 Gentleman Programming; preservar aviso y permiso cuando corresponda.
+- [Routing generado](https://github.com/Gentleman-Programming/gentle-ai/blob/4716b3cbca158c35c3b316dbd517f54e5f240f97/internal/components/agentguidance/routing.go): referencia de autorización, clasificación, delegación y test-first.
+- [Composición del orquestador](https://github.com/Gentleman-Programming/gentle-ai/blob/4716b3cbca158c35c3b316dbd517f54e5f240f97/internal/components/agentguidance/orchestrator.go): expansión específica por runtime.
+- [Secciones compartidas](https://github.com/Gentleman-Programming/gentle-ai/blob/4716b3cbca158c35c3b316dbd517f54e5f240f97/internal/assets/skills/_shared/odd-orchestrator-sections.md): variantes de instrucciones.
+- [Worker](https://github.com/Gentleman-Programming/gentle-ai/blob/4716b3cbca158c35c3b316dbd517f54e5f240f97/internal/assets/opencode/agents/gentle-ai-worker.md), [explorer](https://github.com/Gentleman-Programming/gentle-ai/blob/4716b3cbca158c35c3b316dbd517f54e5f240f97/internal/assets/opencode/agents/gentle-ai-explore.md) y [verifier](https://github.com/Gentleman-Programming/gentle-ai/blob/4716b3cbca158c35c3b316dbd517f54e5f240f97/internal/assets/opencode/agents/gentle-ai-verify.md): referencias de responsabilidades, no equivalencias uno a uno con los cinco roles de koard-kit.
+- [Licencia MIT de la revisión fijada](https://github.com/Gentleman-Programming/gentle-ai/blob/4716b3cbca158c35c3b316dbd517f54e5f240f97/LICENSE): copyright 2025 Gentleman Programming; preservar aviso y permiso cuando corresponda.
 
-Los enlaces a `main` son evidencia de investigación, no una dependencia mutable de instalación. No reutilizar marcas ni insinuar afiliación.
+Los enlaces usan la revisión fija; no se descarga contenido upstream durante instalación. No reutilizar marcas ni insinuar afiliación.
 
 ## Referencias del stack
 
@@ -60,6 +60,7 @@ Los enlaces a `main` son evidencia de investigación, no una dependencia mutable
 6. Posteriormente se aprobó el plan de implementación y agregar lo necesario a `.gitignore` (D11); Q09 queda resuelta. Las aprobaciones separadas y Q01–Q08 siguen vigentes.
 7. El usuario aprobó el conjunto de dependencias (D12), cerrando Q01. Q02–Q08 permanecen abiertas. Los scripts de instalación de dependencias se desactivaron; la caché de NPM se ubicó fuera del repositorio.
 8. El usuario aprobó MIT (D13), resolviendo la parte de licencia de Q03. La revisión upstream sigue pendiente; no se autorizaron commits ni publicación.
+9. Se aprobó v5.0.0 (D14), cerrando Q03; referencia fijada a su commit. La etapa 2 implementa contratos y fixtures propios, no copia un catálogo upstream ni cambia las autorizaciones del proyecto.
 
 ## Comprobación del entorno para Q01
 
