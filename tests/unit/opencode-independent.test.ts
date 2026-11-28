@@ -53,8 +53,7 @@ test('rejection is exact and preserves inputs', () => {
   expect(adapter.generate({ ...value, skills: [component('a'.repeat(64))] }, 'project').files.at(-1)!.path).toBe(`skills/koard-${'a'.repeat(64)}/SKILL.md`);
   reject({ ...value, skills: [component('x'), component('x')] }, 'Duplicate OpenCode component name.');
   reject({ ...value, agents: [component('external')] }, 'Unsupported OpenCode role "external".');
-  reject({ ...value, harnesses: [component('unsupported')] }, 'Harness rendering is not implemented.');
-  reject({ ...value, skills: [{ ...component('x'), references: { agents: [], skills: [], rules: [], harnesses: ['missing'] } }] }, 'Harness rendering is not implemented.');
+  reject({ ...value, skills: [{ ...component('x'), references: { agents: [], skills: [], rules: [], harnesses: ['missing'] } }] }, 'Harness references are only supported on the orchestrator.');
   reject({ ...value, skills: [{ ...component('x'), references: { agents: [], skills: [], rules: ['missing'], harnesses: [] } }] }, 'Rule references are only supported on agents.');
   reject({ ...value, agents: [{ ...component('orchestrator'), references: { agents: ['missing'], skills: [], rules: [], harnesses: [] } }] }, 'Missing agents reference "missing".');
   expect(adapter.generate({ agents: [], skills: [], rules: [], harnesses: [] }, 'project').files).toEqual([]);

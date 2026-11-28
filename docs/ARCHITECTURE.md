@@ -44,6 +44,8 @@ Los adaptadores convierten a formatos nativos, por ejemplo TOML para agentes Cod
 
 D19 concreta la representación OpenCode de reglas: incorporar literalmente solo reglas autónomas referenciadas por cada agente, en una pasada y con procedencia. Esto ocurre en el adaptador, no en el parser; no agrega expansión recursiva, lectura dinámica ni modificaciones de instrucciones compartidas.
 
+D20 representa harnesses como skills nativas bajo demanda. El orquestador referencia sus IDs; los cuerpos no se incorporan permanentemente a su prompt. Los roles referenciados no forman una cadena obligatoria ni amplían permisos. La carga es responsabilidad del runtime; el kit solo genera los documentos, sin motor de workflows.
+
 Preferir descubrimiento nativo de skills bajo demanda. Si un runtime exige precarga o no permite asignación explícita, registrar la diferencia de consumo de contexto; no afirmar equivalencia silenciosa.
 
 ## ODD, TDD y delegación

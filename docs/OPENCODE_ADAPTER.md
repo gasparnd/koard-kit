@@ -35,7 +35,17 @@ La composición adapta el enfoque explícito de una pasada de [Gentle AI v5.0.0]
 
 Este incremento admite reglas autónomas: cualquier referencia dentro de una regla falla con `OpenCode rule bodies must be standalone.`. Reglas referenciadas desde skills fallan con `Rule references are only supported on agents.`. No hay expansión transitiva ni fallback silencioso. Las referencias inexistentes y nombres duplicados se rechazan antes de devolver archivos.
 
-Harnesses siguen rechazados con `Harness rendering is not implemented.`; definir su representación sigue pendiente. El catálogo de ingeniería completo corresponde a la etapa 7: estas fixtures no son un catálogo instalado.
+## Harnesses como skills bajo demanda
+
+Un harness `feature-development` genera `skills/koard-harness-feature-development/SKILL.md`. Conserva cuerpo y metadatos portables con las mismas reglas de serialización que las skills; `sources` identifica su documento Core. El prefijo separa nombres habituales, pero una skill llamada `harness-feature-development` colisionaría: se rechaza toda la generación con `Duplicate OpenCode skill destination.`, nunca se sobrescribe.
+
+El orquestador puede declarar `harnesses: [feature-development]`: su prompt recibe únicamente el ID y la indicación de cargarlo con la herramienta nativa cuando la tarea lo requiera, no el cuerpo del workflow. Los harnesses se anuncian como skills con nombre y descripción; el consumo real y la carga bajo demanda siguen sin prueba nativa.
+
+Los harnesses pueden referenciar agentes y skills existentes, sin incluir sus cuerpos ni conceder permisos. Relaciones recíprocas orquestador/harness no se recorren ni ejecutan. Referencias a harnesses desde especialistas, skills u otros harnesses se rechazan con `Harness references are only supported on the orchestrator.`. Las reglas autónomas mantienen su restricción; reglas dentro de harnesses se rechazan como en skills.
+
+La indicación de uso por el orquestador es un contrato de prompt, no una restricción nativa de lectura: no se agregan permisos `skill` ni se garantiza ocultación a otros agentes. Cargar un harness no autoriza cambios ni obliga a recorrer todos los roles. No hay motor de ejecución, precarga permanente del cuerpo, selección de modelos ni nueva configuración.
+
+La fixture `feature-development` demuestra objetivos, pasos, verificaciones y aprobaciones. Detiene ante un check fallido, sin reintentos automáticos; no resuelve Q06 ni constituye el catálogo de producción. El catálogo completo de tres harnesses corresponde a la etapa 7. No se modifica `AGENTS.md` ni el registro de skills de este repositorio para registrar fixtures como skills activas.
 
 Instalación y hooks se declaran no soportados. Agentes, skills, reglas, subagentes, delegación y permisos se declaran no verificados en runtime: los tests de bytes no sustituyen descubrimiento, cumplimiento del prompt ni enforcement real. La CLI conserva su comportamiento anterior y no instala.
 

@@ -63,11 +63,6 @@ test('requires explicit roots and registers without changing existing registry b
   expect(() => openCodeRoot('project', { project: 'relative' })).toThrow();
 });
 
-test.each(['harnesses'] as const)('rejects unsupported %s without partial generation', (kind) => {
-  const component = core().skills[0]!;
-  expect(() => opencodeAdapter.generate({ ...core(), [kind]: [component] }, 'project')).toThrow('Harness rendering is not implemented.');
-});
-
 test('rejects unknown roles, unsafe names, duplicate outputs and missing references', () => {
   const value = core();
   expect(() => opencodeAdapter.generate({ ...value, agents: [{ ...value.agents[0]!, name: 'build' }] }, 'project')).toThrow();

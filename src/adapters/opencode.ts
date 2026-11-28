@@ -14,9 +14,13 @@ function id(name: string): string {
 function validateScope(scope: InstallationScope): void {
   if (scope !== 'project' && scope !== 'global') throw new Error('Unknown installation scope.');
 }
+function harnessId(name: string): string {
+  id(name);
+  return `koard-harness-${name}`;
+}
 function validateCore(core: CoreDefinition): void {
-  if (core.harnesses.length) throw new Error('Harness rendering is not implemented.');
-  for (const kind of ['rules', 'agents', 'skills'] as const) {
+  const skillIds = new Set<string>();
+  for (const kind of ['rules', 'harnesses', 'agents', 'skills'] as const) {
     const names = new Set<string>();
     for (const entry of core[kind]) {
       id(entry.name);
@@ -26,15 +30,22 @@ function validateCore(core: CoreDefinition): void {
       if (kind === 'rules' && Object.values(entry.references).some((names) => names.length)) {
         throw new Error('OpenCode rule bodies must be standalone.');
       }
-      if (entry.references.harnesses.length) throw new Error('Harness rendering is not implemented.');
-      if (kind === 'skills' && entry.references.rules.length) throw new Error('Rule references are only supported on agents.');
-      for (const target of ['agents', 'skills', 'rules'] as const) {
+      if (entry.references.harnesses.length && (kind !== 'agents' || entry.name !== 'orchestrator')) {
+        throw new Error('Harness references are only supported on the orchestrator.');
+      }
+      if ((kind === 'skills' || kind === 'harnesses') && entry.references.rules.length) throw new Error('Rule references are only supported on agents.');
+      for (const target of ['agents', 'skills', 'rules', 'harnesses'] as const) {
         for (const name of entry.references[target]) {
           if (!core[target].some((candidate) => candidate.name === name)) throw new Error(`Missing ${target} reference "${name}".`);
         }
       }
-      if (kind === 'skills' && Object.keys(entry.metadata ?? {}).some((key) => key.startsWith('opencode/'))) {
-        throw new Error('Native OpenCode skill controls are not accepted in Core metadata.');
+      if (kind === 'skills' || kind === 'harnesses') {
+        if (Object.keys(entry.metadata ?? {}).some((key) => key.startsWith('opencode/'))) {
+          throw new Error('Native OpenCode skill controls are not accepted in Core metadata.');
+        }
+        const skillId = kind === 'harnesses' ? harnessId(entry.name) : id(entry.name);
+        if (skillIds.has(skillId)) throw new Error('Duplicate OpenCode skill destination.');
+        skillIds.add(skillId);
       }
     }
   }
@@ -43,6 +54,7 @@ function references(entry: CoreComponent): string {
   const lines: string[] = [];
   if (entry.references.agents.length) lines.push(`- Agents: ${[...entry.references.agents].sort(compare).map((name) => `\`${id(name)}\``).join(', ')}.`);
   if (entry.references.skills.length) lines.push(`- Skills: ${[...entry.references.skills].sort(compare).map((name) => `\`${id(name)}\``).join(', ')}. Load a skill with the native skill tool only when needed.`);
+  if (entry.references.harnesses.length) lines.push(`- Harnesses: ${[...entry.references.harnesses].sort(compare).map((name) => `\`${harnessId(name)}\``).join(', ')}. Load the matching harness with the native skill tool only when the task calls for it; do not load every harness.`);
   return lines.length ? `\n## Core references\n\n${lines.join('\n')}\n` : '';
 }
 function markdown(header: Record<string, unknown>, body: string): string {
@@ -58,7 +70,7 @@ export const opencodeAdapter: ProviderAdapter = {
     return {
       installation: capability('unsupported', 'Generation only; installation is not implemented.', 'config'),
       customAgents: capability('unverified', 'V2 Markdown generated; native discovery is not tested.', 'agents'),
-      skills: capability('unverified', 'V2 skill files generated for lazy discovery; runtime not tested.', 'skills'),
+      skills: capability('unverified', 'V2 skills and harness skills generated for lazy discovery; runtime not tested.', 'skills'),
       subagents: capability('unverified', 'Explicit primary/subagent modes generated; runtime not tested.', 'agents'),
       nativeDelegation: capability('unverified', 'Only the kit orchestrator receives delegation allows; runtime not tested.', 'agents'),
       rules: capability('unverified', 'Direct standalone rules embedded in agent prompts; runtime compliance is not tested.', 'agents'),
@@ -87,13 +99,19 @@ export const opencodeAdapter: ProviderAdapter = {
       return { path: `agents/${id(entry.name)}.md`, sources: [entry.source, ...rules.map((rule) => rule.source)],
         content: markdown({ description: entry.description, mode: orchestrator ? 'primary' : 'subagent', permissions }, body) };
     });
-    for (const entry of core.skills) {
-      const header: Record<string, unknown> = { name: id(entry.name), description: entry.description };
-      if (entry.license !== undefined) header.license = entry.license;
-      if (entry.compatibility !== undefined) header.compatibility = entry.compatibility;
-      if (entry.metadata !== undefined) header.metadata = Object.fromEntries(Object.entries(entry.metadata).sort(([a], [b]) => compare(a, b)));
-      files.push({ path: `skills/${id(entry.name)}/SKILL.md`, sources: [entry.source],
-        content: markdown(header, entry.body + references(entry)) });
+    for (const kind of ['skills', 'harnesses'] as const) {
+      for (const entry of core[kind]) {
+        const skillId = kind === 'harnesses' ? harnessId(entry.name) : id(entry.name);
+        const header: Record<string, unknown> = { name: skillId, description: entry.description };
+        if (entry.license !== undefined) header.license = entry.license;
+        if (entry.compatibility !== undefined) header.compatibility = entry.compatibility;
+        if (entry.metadata !== undefined) header.metadata = Object.fromEntries(Object.entries(entry.metadata).sort(([a], [b]) => compare(a, b)));
+        const policy = kind === 'harnesses'
+          ? `${entry.body.endsWith('\n') ? '' : '\n'}\n## Harness contract\n\nFor the orchestrator: use this workflow only for the authorized task. Referenced agents are optional roles, not a required pipeline. This skill does not grant delegation permissions.\n`
+          : '';
+        files.push({ path: `skills/${skillId}/SKILL.md`, sources: [entry.source],
+          content: markdown(header, entry.body + policy + references(entry)) });
+      }
     }
     return { files: files.sort((a, b) => compare(a.path, b.path)), warnings: [
       'OpenCode V2 discovery and permission enforcement have not been runtime-verified.',

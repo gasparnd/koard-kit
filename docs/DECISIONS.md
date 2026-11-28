@@ -29,6 +29,10 @@ Actualizado: 2026-11-28. “Aprobado” refleja acuerdos explícitos de la conve
 
 Aprobada con “perfecto, sigamos con la inrofporacion del prompt. Basase en como estan escritos en gentle ai”: incorporar al prompt de cada agente únicamente las reglas que referencia explícitamente, sin tocar `AGENTS.md`. Adaptar composición por secciones de la revisión D14, no su infraestructura. Orden estable por nombre, contenido literal y procedencia; sin expansión recursiva. Este incremento usa fixtures representativas, no adelanta el catálogo completo ni la decisión de harnesses.
 
+### D20 — Harnesses como skills bajo demanda
+
+Aprobada con “Si” a la propuesta de representar harnesses como skills cargadas por el orquestador cuando la tarea corresponda. Definen objetivo, pasos, verificaciones y aprobaciones; sin pipeline obligatorio de especialistas, motor de ejecución ni cuerpos precargados permanentemente. OpenCode usa IDs `koard-harness-<name>` y rechaza colisiones con skills. La representación no resuelve los reintentos Q06 ni certifica carga nativa; el catálogo completo sigue en etapa 7.
+
 ## Pendientes antes de implementar
 
 Resolver cada punto antes de la etapa que dependa de él; no requiere decidir detalles de publicación para empezar a diseñar tests locales.
