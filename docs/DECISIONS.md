@@ -20,7 +20,6 @@ Actualizado: 2026-11-28. “Aprobado” refleja acuerdos explícitos de la conve
 | D12 | Dependencias concretas aprobadas | Node 24, TypeScript 7.0.2, Commander 15.1.0, Clack Prompts 1.9.0, Vitest 5.1.2, yaml 2.9.1 y tipos Node 24 (resueltos a 24.19.4). Instalación local autorizada; versiones exactas y lockfile. |
 | D13 | Licencia MIT para koard-kit | Aprobada el 2026-11-28 con “Si MIT”. Se agrega LICENSE y se sincronizan los metadatos del paquete; conservar avisos de terceros al adaptar contenido. El paquete permanece privado; no autoriza publicación. |
 | D14 | Gentle AI v5.0.0 como base fija | Aprobada con “Si”; tag anotado `342eac518753bf1a1cf4c3d140dfb6704898a135`, commit `4716b3cbca158c35c3b316dbd517f54e5f240f97`, verificados por API oficial el 2026-11-28. Referencia reproducible, no dependencia de runtime. Tag sin firma. |
-
 | D15 | Manifiestos y selección explícita (Q04) | Aprobada el 2026-11-28: proyecto en `<proyecto>/.koard-kit/manifest.json`; global en `~/.koard-kit/manifest.json`. `update` y `uninstall` requieren selección explícita de alcance y herramientas, también sin interacción; nunca inferir qué instalación modificar. Sin registro central de proyectos. |
 | D16 | Commits locales por unidad coherente | Aprobados el 2026-11-28 para evitar acumular muchos cambios en un solo commit. Mantener código, tests y documentación de cada comportamiento juntos. Por el momento no hacer push ni cambiar de rama; conservar `develop` y no reescribir commits existentes. |
 
