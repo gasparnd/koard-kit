@@ -71,3 +71,9 @@ Primer incremento (`0a09814`): [plan puro de instrucciones compartidas](INSTALLA
 Segundo incremento (`6d4a8dc`): esquema de manifiesto, raíces explícitas, selección de herramientas, ownership y colisiones léxicas. RED 38 → GREEN 38; 48 sondas independientes añadidas, 170 tests totales/tipos/build pasan. Evaluación nativa `medium`, `under_budget`, sin nueva revisión.
 
 Tercer incremento: planificador de solo lectura para destinos, symlinks, conflictos y snapshots. RED 12 → GREEN 12 pruebas de integración aisladas; 15 sondas independientes adicionales incorporadas, sin bloqueadores. Pasan 197 tests, tipos y build en Node 24/macOS. No hay escrituras de instalación ni persistencia de manifiestos; estas corresponden a etapas posteriores. No se certificaron Linux/Windows ni runtimes de proveedores. La siguiente etapa es el primer adaptador OpenCode y su recorrido de instalación; sus pruebas nativas y versiones objetivo siguen sujetas a Q02.
+
+## Etapa 4: primer incremento, no completada
+
+Se implementó el [renderizador OpenCode V2](OPENCODE_ADAPTER.md) para agentes y skills, con IDs `koard-*`, modos explícitos y delegación limitada dentro del kit según D18. Registro interno y raíces explícitas; sin cambios en la CLI ni configuración ajena. RED 9 → GREEN 9; cinco sondas independientes incorporadas, sin bloqueadores. Pasan 211 tests, tipos y build en Node 24/macOS.
+
+Pendientes: representación de reglas/harnesses (sin degradación silenciosa), resolución global automática, instalación/persistencia, repetición de instalación y smoke nativo con versión registrada. Las capacidades de runtime siguen no verificadas. Las pruebas de generación no completan la etapa 4 ni el MVP.

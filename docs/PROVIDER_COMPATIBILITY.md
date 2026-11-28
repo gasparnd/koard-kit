@@ -3,6 +3,8 @@
 Evidencia documental consultada el 2026-11-26; consolidada el 2026-11-27.
 No se ejecutaron pruebas en los runtimes. Las versiones mínimas y la matriz de sistemas operativos siguen pendientes. “Documentado” no significa certificado por koard-kit.
 
+Actualización 2026-11-28: [primer renderizador OpenCode V2](OPENCODE_ADAPTER.md), con golden files y permisos de delegación dentro del kit (D18). Descubrimiento, enforcement y versión mínima siguen sin certificación nativa. No instala ni modifica configuración real.
+
 ## Destinos del MVP
 
 | Destino | Agentes y rutas documentadas | Skills | Alcances |

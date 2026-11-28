@@ -1,6 +1,6 @@
 # Contrato mínimo del Core
 
-Estado: implementado y probado con fixtures; todavía no hay catálogo de agentes ni adaptadores nativos distribuibles. El parser no descubre ni abre archivos: recibe su contenido como datos.
+Estado: implementado y probado con fixtures; existe un primer [renderizador OpenCode V2](OPENCODE_ADAPTER.md), pero todavía no hay catálogo completo ni instalación nativa. El parser no descubre ni abre archivos: recibe su contenido como datos.
 
 ## Entrada y salida
 
@@ -35,9 +35,9 @@ La misma palabra puede identificar un agente y una skill; la categoría desambig
 
 Cada capacidad contiene `status` (`supported`, `unsupported`, `unverified`) y `reason`; puede incluir `minimumVersion` y `documentation`. Para cada alcance se declaran instalación, agentes personalizados, skills, subagentes, delegación nativa, reglas, hooks y permisos.
 
-`createAdapterRegistry(adapters)` rechaza IDs vacíos o duplicados, lista en orden estable y falla explícitamente ante IDs desconocidos. No está limitado a los cuatro IDs del wizard. La integración del selector con adaptadores reales será parte de las próximas etapas; hoy no se registra ningún adaptador productivo ni se anuncia soporte ficticio.
+`createAdapterRegistry(adapters)` rechaza IDs vacíos o duplicados, lista en orden estable y falla explícitamente ante IDs desconocidos. No está limitado a los cuatro IDs del wizard. `createDefaultAdapterRegistry()` registra el renderizador OpenCode; no conecta todavía el selector de la CLI con una instalación real. El renderizador rechaza reglas/harnesses pendientes y no anuncia capacidades nativas certificadas.
 
-Las interfaces readonly y la ausencia de I/O son contratos de implementación, no un sandbox que pueda impedir efectos laterales de código JavaScript arbitrario. Antes de escribir, el futuro planificador deberá validar rutas, capacidades, colisiones y ownership; un `GeneratedFile` por sí solo no autoriza escritura.
+Las interfaces readonly y la ausencia de I/O son contratos de implementación, no un sandbox que pueda impedir efectos laterales de código JavaScript arbitrario. El planificador valida rutas, colisiones y ownership; la futura instalación debe comprobar además capacidades y revalidar antes de escribir. Un `GeneratedFile` por sí solo no autoriza escritura.
 
 ## Verificación
 
