@@ -41,7 +41,7 @@ Los pasos se registran en `src/setup/steps.ts`; `runWizard` los ejecuta secuenci
 
 ## Límites de seguridad
 
-Esta entrega no escribe en configuraciones globales ni de proyecto. Los tests usan directorios temporales y variables de entorno aisladas. El paquete es privado y usa `UNLICENSED` provisionalmente hasta acordar la licencia y publicación; no se copió contenido sustancial de Gentle AI en el código.
+Esta entrega no escribe en configuraciones globales ni de proyecto. Los tests usan directorios temporales y variables de entorno aisladas. El proyecto usa la [licencia MIT](LICENSE) y el paquete permanece privado hasta autorizar su publicación; no se copió contenido sustancial de Gentle AI en el código. Al reutilizarlo, se conservarán sus avisos de copyright y licencia.
 
 Los destinos previstos son Codex, Claude Code, Copilot en VS Code y OpenCode. Usar Copilot como proveedor de OpenCode no requiere otro adaptador.
 
