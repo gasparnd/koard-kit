@@ -64,6 +64,10 @@ Pasan chequeo de tipos, compilación y 54 tests (25 existentes y 29 nuevos). RED
 
 La evaluación nativa devolvió `medium`, `review_due=false` (`under_budget`): no requirió iniciar otra revisión. No equivale a un review aprobado ni a autorización para publicar. Los límites de la matriz de compatibilidad siguen pendientes de pruebas en runtimes reales.
 
-## Etapa 3: en curso
+## Etapa 3: comprobaciones funcionales
 
-Primer incremento: [plan puro de instrucciones compartidas](INSTALLATION_PLANNING.md), con consentimiento ligado al archivo, ownership por checksum y preservación literal del texto ajeno. RED observado: 23 fallos y un caso sin cambios ya satisfecho; GREEN: 24 pruebas nuevas. Verificación independiente sin bloqueadores: seis pruebas adicionales incorporadas. Pasan 84 tests totales, tipos y build. Manifiesto, validación de rutas y planificación de destinos siguen pendientes; no hay escrituras de instalación.
+Primer incremento (`0a09814`): [plan puro de instrucciones compartidas](INSTALLATION_PLANNING.md), con consentimiento ligado al archivo, ownership por checksum y preservación literal del texto ajeno. RED observado: 23 fallos y un caso sin cambios ya satisfecho; GREEN: 24 pruebas nuevas. Verificación independiente sin bloqueadores: seis pruebas adicionales incorporadas, 84 tests totales. La revisión adicional de claridad quedó incompleta tras un reintento; el usuario autorizó avanzar dejándola pendiente, sin declararla aprobada.
+
+Segundo incremento (`6d4a8dc`): esquema de manifiesto, raíces explícitas, selección de herramientas, ownership y colisiones léxicas. RED 38 → GREEN 38; 48 sondas independientes añadidas, 170 tests totales/tipos/build pasan. Evaluación nativa `medium`, `under_budget`, sin nueva revisión.
+
+Tercer incremento: planificador de solo lectura para destinos, symlinks, conflictos y snapshots. RED 12 → GREEN 12 pruebas de integración aisladas; 15 sondas independientes adicionales incorporadas, sin bloqueadores. Pasan 197 tests, tipos y build en Node 24/macOS. No hay escrituras de instalación ni persistencia de manifiestos; estas corresponden a etapas posteriores. No se certificaron Linux/Windows ni runtimes de proveedores. La siguiente etapa es el primer adaptador OpenCode y su recorrido de instalación; sus pruebas nativas y versiones objetivo siguen sujetas a Q02.

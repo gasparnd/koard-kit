@@ -1,6 +1,6 @@
 # Planificación de instalación
 
-Estado: servicios en memoria de la etapa 3. No instalan archivos ni conectan el wizard con adaptadores reales. Lectura segura de destinos, persistencia y aplicación siguen pendientes.
+Estado: contratos en memoria y planificación de solo lectura de la etapa 3. No instalan archivos ni conectan el wizard con adaptadores reales. Persistencia y aplicación siguen pendientes.
 
 ## Manifiesto y selección explícita
 
@@ -11,6 +11,16 @@ Se rechazan campos desconocidos, esquemas no soportados, ownership inválido, ch
 `manifestLocation` requiere raíz explícita según el alcance: `<proyecto>/.koard-kit/manifest.json` o `<home>/.koard-kit/manifest.json`. No consulta el home real ni busca proyectos. `selectInstallationTools` exige alcance coincidente y selección no vacía de herramientas instaladas, sin duplicados; rechaza operaciones nuevas cuando hay recuperación pendiente. Aceptar un manifiesto pendiente permite inspeccionarlo, no recuperar ni aplicar cambios automáticamente.
 
 No hay migración de esquemas ni persistencia aún. Estos contratos no prueban procedencia del manifiesto ni autorizan escrituras; la futura carga/aplicación debe preservar sus controles de filesystem y comprobar el snapshot justo antes de modificar archivos.
+
+## Plan de destinos sin escrituras
+
+`createInstallationPlan` recibe contexto de raíces, herramientas seleccionadas, intención (`setup`, `update`, `uninstall`), JSON del manifiesto anterior o `null`, archivos deseados y consentimientos por destino. Reutiliza el parser del manifiesto para validar propuestas y detectar colisiones con archivos retenidos, incluso de herramientas no seleccionadas. `update`/`uninstall` requieren manifiesto y selección explícita; `uninstall` no acepta archivos deseados.
+
+Devuelve operaciones ordenadas (`create`, `replace`, `remove`, `unchanged`) o conflictos. Si hay un conflicto, la lista de operaciones queda vacía: no se ofrece aplicar un subconjunto silenciosamente. Los archivos ajenos no se adoptan aunque coincidan sus bytes. Un archivo administrado modificado o eliminado manualmente genera conflicto. No se altera contenido con propietarios fuera de la selección; los archivos compartidos que aún tienen otros propietarios se conservan.
+
+La lectura inspecciona los segmentos desde la raíz del filesystem y rechaza symlinks, aliases de mayúsculas/Unicode, padres que no sean directorios, archivos con hardlinks y contenido no UTF-8. Las raíces deben existir y ser rutas normalizadas sin symlinks. La apertura usa `O_NOFOLLOW` y contrasta el descriptor leído; no se escriben archivos, directorios ni manifiestos. Las pruebas usan raíces temporales canónicas, nunca configuraciones reales.
+
+`revalidatePlan` vuelve a leer destinos y contrasta sus checksums con los snapshots del plan; rechaza planes conflictivos. No bloquea el filesystem: no elimina carreras con procesos concurrentes ni autoriza una escritura posterior. La futura aplicación debe controlar nuevamente destinos, identidad/permisos, cambios concurrentes y recuperación. Tampoco se implementan aún limpieza de directorios, actualización del ownership en disco ni una transacción de instalación.
 
 ## Instrucciones compartidas
 
