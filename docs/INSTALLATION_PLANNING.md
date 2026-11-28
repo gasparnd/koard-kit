@@ -1,6 +1,16 @@
 # Planificación de instalación
 
-Estado: primer servicio puro de la etapa 3. No instala archivos ni conecta el wizard con adaptadores reales. Manifiesto persistente, validación de destinos y aplicación siguen pendientes.
+Estado: servicios en memoria de la etapa 3. No instalan archivos ni conectan el wizard con adaptadores reales. Lectura segura de destinos, persistencia y aplicación siguen pendientes.
+
+## Manifiesto y selección explícita
+
+`parseManifest(json, context)` valida el esquema 1 y devuelve un manifiesto ordenado. El contexto aporta alcance y raíces absolutas confiables, que deben coincidir exactamente con el documento; nunca se eligen destinos desde un manifiesto sin contrastarlos. Se registran versiones CLI/Core, herramientas, archivos (`root`, `path`, `tools`, `ownership`, `checksum`), directorios creados y estado `recovery` (`clean` o `pending`). El checksum de ownership `block` corresponde únicamente al bloque; el de `file`, al archivo completo.
+
+Se rechazan campos desconocidos, esquemas no soportados, ownership inválido, checksums que no sean SHA-256 hexadecimal, rutas relativas inseguras y colisiones de archivos/directorios. Las colisiones se comparan conservadoramente sin distinguir mayúsculas y normalizando Unicode NFC, incluso entre raíces diferentes. Esta validación es léxica: todavía no resuelve symlinks ni certifica soporte de todas las plataformas.
+
+`manifestLocation` requiere raíz explícita según el alcance: `<proyecto>/.koard-kit/manifest.json` o `<home>/.koard-kit/manifest.json`. No consulta el home real ni busca proyectos. `selectInstallationTools` exige alcance coincidente y selección no vacía de herramientas instaladas, sin duplicados; rechaza operaciones nuevas cuando hay recuperación pendiente. Aceptar un manifiesto pendiente permite inspeccionarlo, no recuperar ni aplicar cambios automáticamente.
+
+No hay migración de esquemas ni persistencia aún. Estos contratos no prueban procedencia del manifiesto ni autorizan escrituras; la futura carga/aplicación debe preservar sus controles de filesystem y comprobar el snapshot justo antes de modificar archivos.
 
 ## Instrucciones compartidas
 
