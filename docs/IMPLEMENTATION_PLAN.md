@@ -1,6 +1,6 @@
 # Plan incremental de implementación
 
-Estado: **aprobado explícitamente el 2026-11-27**. Se autoriza implementación dentro del plan y ajustes necesarios de `.gitignore`. Resolver las decisiones que bloqueen cada etapa antes de comenzarla; nuevas dependencias, operaciones destructivas, commits y publicación conservan su aprobación separada.
+Estado: **aprobado explícitamente el 2026-11-27**. Se autoriza implementación dentro del plan y ajustes necesarios de `.gitignore`. Resolver las decisiones que bloqueen cada etapa antes de comenzarla; nuevas dependencias, operaciones destructivas y publicación conservan su aprobación separada. Desde el 2026-11-28 se autorizan commits locales por unidad coherente en `develop`, sin push ni cambios de rama (D16). Q04 quedó resuelta en D15; Q05 sigue bloqueando la política de instrucciones compartidas.
 
 ## Secuencia y criterios de aceptación
 

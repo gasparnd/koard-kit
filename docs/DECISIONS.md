@@ -10,7 +10,7 @@ Actualizado: 2026-11-28. “Aprobado” refleja acuerdos explícitos de la conve
 | D02 | Gentle AI como referencia de agentes, skills, ODD y TDD | Adaptar principios y contenido pertinente, no adoptar todo su ecosistema. |
 | D03 | Orquestador con implementación inline y delegación por razones | Reemplaza el requisito inicial de coordinación exclusiva; tamaño no obliga a delegar. |
 | D04 | Copilot en VS Code y como proveedor dentro de OpenCode | No incluir Copilot CLI ni cloud; el segundo caso usa el adaptador OpenCode. |
-| D05 | Autonomía dentro de un plan aprobado | Implementar, probar, refactorizar y corregir; pedir permiso para alcance, nuevas dependencias, operaciones destructivas, commits, push y publicación. |
+| D05 | Autonomía dentro de un plan aprobado | Implementar, probar, refactorizar y corregir; pedir permiso para alcance, nuevas dependencias, operaciones destructivas, push y publicación. Los commits locales están autorizados según D16. |
 | D06 | Un repositorio, paquete y tres capas | Core, adaptadores y CLI/servicios; evita monorepo y runtime propio. |
 | D07 | TypeScript, Node, Commander, Clack, Vitest y `tsc` | Usar bibliotecas acotadas y compilación simple; parser YAML real, sin Zod ni bundler inicial. Versiones y parser concretos aprobados posteriormente en D12. |
 | D08 | CLI y Core con una versión SemVer | Simplifica compatibilidad y distribución; `update` reconcilia assets empaquetados, el gestor actualiza el ejecutable. |
@@ -21,6 +21,9 @@ Actualizado: 2026-11-28. “Aprobado” refleja acuerdos explícitos de la conve
 | D13 | Licencia MIT para koard-kit | Aprobada el 2026-11-28 con “Si MIT”. Se agrega LICENSE y se sincronizan los metadatos del paquete; conservar avisos de terceros al adaptar contenido. El paquete permanece privado; no autoriza publicación. |
 | D14 | Gentle AI v5.0.0 como base fija | Aprobada con “Si”; tag anotado `342eac518753bf1a1cf4c3d140dfb6704898a135`, commit `4716b3cbca158c35c3b316dbd517f54e5f240f97`, verificados por API oficial el 2026-11-28. Referencia reproducible, no dependencia de runtime. Tag sin firma. |
 
+| D15 | Manifiestos y selección explícita (Q04) | Aprobada el 2026-11-28: proyecto en `<proyecto>/.koard-kit/manifest.json`; global en `~/.koard-kit/manifest.json`. `update` y `uninstall` requieren selección explícita de alcance y herramientas, también sin interacción; nunca inferir qué instalación modificar. Sin registro central de proyectos. |
+| D16 | Commits locales por unidad coherente | Aprobados el 2026-11-28 para evitar acumular muchos cambios en un solo commit. Mantener código, tests y documentación de cada comportamiento juntos. Por el momento no hacer push ni cambiar de rama; conservar `develop` y no reescribir commits existentes. |
+
 ## Pendientes antes de implementar
 
 Resolver cada punto antes de la etapa que dependa de él; no requiere decidir detalles de publicación para empezar a diseñar tests locales.
@@ -28,7 +31,6 @@ Resolver cada punto antes de la etapa que dependa de él; no requiere decidir de
 | ID | Decisión pendiente | Propuesta o evidencia | Bloquea |
 | --- | --- | --- | --- |
 | Q02 | Versión/harness objetivo de VS Code y mínimos de runtimes | La documentación actual no equivale a validación en versiones instaladas | Certificación de adaptadores |
-| Q04 | Ubicación de manifiestos y selección de instalación | Distinguir global/proyecto sin inferir qué instalación desea actualizar o eliminar el usuario | Ciclo de vida |
 | Q05 | Ownership de instrucciones compartidas | Preferir archivos propios e inclusiones; definir consentimiento y preservación de fragmentos antes de editar archivos ajenos | Instalador |
 | Q06 | Límite de reintentos y validaciones por harness | Reintentos finitos y bloqueo explicado; no copiar toda la máquina RDD | Harnesses |
 | Q07 | Plataformas de distribución iniciales | macOS para Homebrew; confirmar alcance de Linux/Windows y pruebas NPM | CI y distribución |
@@ -61,6 +63,8 @@ Los enlaces usan la revisión fija; no se descarga contenido upstream durante in
 7. El usuario aprobó el conjunto de dependencias (D12), cerrando Q01. Q02–Q08 permanecen abiertas. Los scripts de instalación de dependencias se desactivaron; la caché de NPM se ubicó fuera del repositorio.
 8. El usuario aprobó MIT (D13), resolviendo la parte de licencia de Q03. La revisión upstream sigue pendiente; no se autorizaron commits ni publicación.
 9. Se aprobó v5.0.0 (D14), cerrando Q03; referencia fijada a su commit. La etapa 2 implementa contratos y fixtures propios, no copia un catálogo upstream ni cambia las autorizaciones del proyecto.
+
+10. El usuario aprobó Q04 y commits locales: “Si, lo apruebo. Tambien te pido que crees commits para no tener un solo commt con muchos cambios pero no hagas push ni cambios de rama por el momento”. D15 y D16 registran el alcance; Q05 sigue pendiente.
 
 ## Comprobación del entorno para Q01
 

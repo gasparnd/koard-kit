@@ -77,7 +77,9 @@ Propuesta de implementación que deberá demostrar sus propiedades con tests:
 
 Registrar `schemaVersion`, `cliVersion`, `coreVersion`, alcance, herramientas, raíces de instalación y archivos administrados con checksums SHA-256; incluir directorios creados y estado de recuperación si resulta necesario. CLI y Core comparten versión en el MVP.
 
-No confiar en rutas del manifiesto sin validarlas. Rechazar esquemas desconocidos antes de modificar archivos. La ubicación exacta, ownership de fragmentos y mecanismo de recuperación se cerrarán antes del instalador. No adoptar archivos preexistentes solo porque su contenido coincida.
+Ubicaciones aprobadas: `<proyecto>/.koard-kit/manifest.json` para proyecto y `~/.koard-kit/manifest.json` para global, sin registro central de proyectos. `update` y `uninstall` requieren selección explícita de alcance y herramientas; sin interacción también se exige esa selección, sin inferir qué instalación modificar.
+
+No confiar en rutas del manifiesto sin validarlas. Rechazar esquemas desconocidos antes de modificar archivos. Ownership de fragmentos y mecanismo de recuperación se cerrarán antes del instalador. No adoptar archivos preexistentes solo porque su contenido coincida.
 
 ## Actualización y distribución
 
