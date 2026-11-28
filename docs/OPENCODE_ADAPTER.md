@@ -1,6 +1,6 @@
 # Primer incremento del adaptador OpenCode V2
 
-Estado: renderizador puro registrado internamente, probado con fixtures; no instala archivos ni distribuye todavía un catálogo completo. No hay certificación de runtime ni compatibilidad V1.
+Estado: renderizador puro registrado internamente, probado con fixtures. Un [servicio interno](INSTALLATION_PLANNING.md#servicio-inicial-opencode) conecta generación con instalación inicial y manifiesto usando Core suministrado y raíces explícitas. La CLI no instala ni distribuye todavía un catálogo completo. No hay certificación de runtime ni compatibilidad V1.
 
 ## Generación y destinos
 

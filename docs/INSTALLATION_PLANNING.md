@@ -1,6 +1,6 @@
 # Planificación de instalación
 
-Estado: contratos en memoria y planificación de solo lectura de la etapa 3. No instalan archivos ni conectan el wizard con adaptadores reales. Persistencia y aplicación siguen pendientes.
+Estado: contratos y planificación de solo lectura de la etapa 3, más un servicio interno de instalación inicial OpenCode. El wizard todavía no instala; update/uninstall y recuperación automática tras reiniciar siguen pendientes.
 
 ## Manifiesto y selección explícita
 
@@ -10,7 +10,7 @@ Se rechazan campos desconocidos, esquemas no soportados, ownership inválido, ch
 
 `manifestLocation` requiere raíz explícita según el alcance: `<proyecto>/.koard-kit/manifest.json` o `<home>/.koard-kit/manifest.json`. No consulta el home real ni busca proyectos. `selectInstallationTools` exige alcance coincidente y selección no vacía de herramientas instaladas, sin duplicados; rechaza operaciones nuevas cuando hay recuperación pendiente. Aceptar un manifiesto pendiente permite inspeccionarlo, no recuperar ni aplicar cambios automáticamente.
 
-No hay migración de esquemas ni persistencia aún. Estos contratos no prueban procedencia del manifiesto ni autorizan escrituras; la futura carga/aplicación debe preservar sus controles de filesystem y comprobar el snapshot justo antes de modificar archivos.
+No hay migración de esquemas. Estos contratos no prueban procedencia del manifiesto ni autorizan escrituras; el servicio inicial carga y persiste con controles físicos y revalidación. No usar el parser como autorización para escribir.
 
 ## Plan de destinos sin escrituras
 
@@ -36,3 +36,19 @@ Devuelve `write`, `unchanged` o `conflict`; nunca escribe. Un plan `write` inclu
 - El texto exterior se conserva exactamente. Bloques nuevos usan LF; se reconocen bloques CRLF y su reemplazo normaliza únicamente el bloque administrado. Retirarlo no elimina el archivo, aunque quede vacío.
 
 Las pruebas unitarias operan sobre strings en memoria; no leen ni escriben configuraciones reales. La CLI conserva sus limitaciones actuales de instalación, update y uninstall.
+
+## Servicio inicial OpenCode
+
+`prepareOpenCodeInstallation({ core, scope, root, version, globalDirectory? })` recibe Core suministrado y una raíz existente explícita: proyecto para `project`, home para `global`. Proyecto usa `.opencode`; global exige un subdirectorio relativo seguro como `.config/opencode`. Destinos globales fuera del home suministrado no están implementados. No consulta HOME, XDG, credenciales ni descubre un catálogo.
+
+La preparación no escribe: devuelve `plan`, archivos generados, advertencias y `apply({ signal?, onProgress? })`. El plan público es una copia; modificarlo no cambia las operaciones retenidas. Los conflictos bloquean toda aplicación. `onProgress(path)` informa cada destino publicado; un error del observador también activa rollback. `AbortSignal` se comprueba antes de mutar y entre operaciones.
+
+Solo crea una instalación nueva o reconoce una repetición idéntica. Una instalación distinta, cambios de versión o de catálogo requieren update y se rechazan; no reemplaza, elimina ni adopta archivos preexistentes. No modifica `AGENTS.md`, configuración nativa ni bloques compartidos. La CLI sigue unavailable porque no hay catálogo distribuible ni certificación nativa.
+
+Antes de crear destinos, reserva exclusivamente `.koard-kit/pending.json`, con identificador de transacción y destinos/checksums. Su existencia, incluso si está incompleto, bloquea nuevas aplicaciones; no se borra por antigüedad. El manifiesto y journal usan una lectura de control separada con los mismos controles físicos del snapshot, sin permitir `.koard-kit` en outputs administrados.
+
+Cada archivo se escribe y sincroniza en un temporal vecino, y se publica mediante enlace exclusivo, sin sobrescribir un destino que aparezca después del plan. Directorios nuevos usan modo 0700 y archivos 0600, sujetos al sistema. Se revalidan contenido e identidad de los archivos nuevos antes del manifiesto final; este registra versiones, checksums y directorios creados del proveedor. El directorio de control pertenece al servicio y no se registra como directorio administrado del proveedor.
+
+Ante error/cancelación, se retiran solo creaciones cuya identidad y contenido siguen verificables y directorios propios vacíos. Si todo se revierte, se elimina la reserva; puede quedar el directorio de control vacío. Si hay cambios externos, rollback incompleto o caída abrupta, conserva evidencia y bloquea con recuperación pendiente. Tras publicar el manifiesto, un fallo de limpieza también mantiene el bloqueo: no revierte una instalación ya comprometida. No hay comando de recuperación automática; no borrar manualmente el journal para saltarse el bloqueo sin inspección.
+
+Límites: exclusión cooperativa entre instancias del kit, no sandbox ante reemplazos hostiles de ancestros. No hay atomicidad multiarchivo ni garantía de recuperación ante pérdida de energía. La publicación requiere enlaces duros locales y `O_NOFOLLOW`; plataformas sin este flag se rechazan. No se certifican filesystems de red ni Windows/Linux. Ver [flags y enlaces de Node 24](https://nodejs.org/docs/latest-v24.x/api/fs.html). Tests aislados en macOS no prueban descubrimiento ni enforcement OpenCode.

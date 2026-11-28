@@ -2,12 +2,22 @@ import { createHash } from 'node:crypto';
 import { constants } from 'node:fs';
 import { lstat, open, readdir } from 'node:fs/promises';
 import { join, parse, relative, sep } from 'node:path';
-import { destinationKey, managedDestination } from './paths.js';
+import { destinationKey, managedDestination, validateRoot } from './paths.js';
 
 export const contentChecksum = (content: string): string => createHash('sha256').update(content, 'utf8').digest('hex');
 
 export async function readSnapshot(root: string, path: string): Promise<{ content: string | null; checksum: string | null }> {
-  const destination = managedDestination(root, path);
+  return readDestination(root, managedDestination(root, path));
+}
+
+export async function readControlSnapshot(root: string, name: string) {
+  validateRoot(root);
+  const stagedManifest = /^manifest\.json\.koard-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.tmp$/;
+  if (name !== 'manifest.json' && name !== 'pending.json' && !stagedManifest.test(name)) throw new Error('Invalid control file.');
+  return readDestination(root, join(root, '.koard-kit', name));
+}
+
+async function readDestination(root: string, destination: string): Promise<{ content: string | null; checksum: string | null }> {
   let parent = parse(destination).root;
   const parts = relative(parent, destination).split(sep);
   for (let index = 0; index < parts.length; index++) {
