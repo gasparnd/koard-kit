@@ -1,0 +1,84 @@
+import { Command, CommanderError } from 'commander';
+import { providers } from './setup/context.js';
+import type { SetupPrompts } from './setup/context.js';
+import { createSetupSteps } from './setup/steps.js';
+import { runWizard } from './setup/wizard.js';
+
+export interface CliOptions {
+  version: string;
+  stdout(text: string): void;
+  stderr(text: string): void;
+  interactive: boolean;
+  prompts: SetupPrompts;
+}
+
+export async function runCli(args: string[], options: CliOptions): Promise<number> {
+  let exitCode = 0;
+  const program = new Command()
+    .name('koard-kit')
+    .usage('[options] [command]')
+    .description('Configure AI engineering tools. Installation is not available in this development build.')
+    .helpOption(false)
+    .option('-h, --help', 'display help for command')
+    .option('-V, --version', 'output the version number')
+    .exitOverride()
+    .configureOutput({ writeOut: options.stdout, writeErr: options.stderr });
+
+  function showRequestedInfo(command: Command): boolean {
+    if (program.opts().version) {
+      options.stdout(`${options.version}\n`);
+      return true;
+    }
+    if (program.opts().help || command.opts().help) {
+      command.outputHelp();
+      return true;
+    }
+    return false;
+  }
+
+  program.argument('[command]').action((command?: string) => {
+    if (command) program.error(`error: unknown command '${command}'`, { code: 'commander.unknownCommand' });
+    showRequestedInfo(program);
+  });
+
+  function addCommand(name: string, description: string, action: () => void | Promise<void>) {
+    const command = program.command(name)
+      .description(description)
+      .helpOption(false)
+      .option('-h, --help', 'display help for command');
+    command.action(async () => {
+      if (!showRequestedInfo(command)) await action();
+    });
+  }
+
+  // Ordinary options let Commander validate all arguments before help/version exit.
+  addCommand('setup', 'Collect tools and scope interactively; no files are installed yet', async () => {
+    if (!options.interactive) throw new Error('Setup requires an interactive terminal.');
+    const result = await runWizard(createSetupSteps(options.prompts));
+    if (result.status === 'cancelled') {
+      options.stderr('Setup cancelled. No files were changed.\n');
+      exitCode = 130;
+      return;
+    }
+    const labels = result.context.providers.map((id) => providers.find((provider) => provider.value === id)?.label ?? id);
+    options.stdout(`Tools: ${labels.join(', ')}\nScope: ${result.context.scope}\n`);
+    options.stderr('Installation is not implemented yet. No files were changed.\n');
+    exitCode = 1;
+  });
+
+  for (const command of ['update', 'uninstall']) {
+    addCommand(command, `${command === 'update' ? 'Update' : 'Remove'} managed configuration (not implemented yet)`, () => {
+      options.stderr(`${command} is not implemented yet. No files were changed.\n`);
+      exitCode = 1;
+    });
+  }
+
+  try {
+    await program.parseAsync(args.length === 0 ? ['--help'] : args, { from: 'user' });
+    return exitCode;
+  } catch (error) {
+    if (error instanceof CommanderError) return error.exitCode;
+    options.stderr(`${error instanceof Error ? error.message : 'Command failed.'}\n`);
+    return 1;
+  }
+}

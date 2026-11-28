@@ -1,12 +1,12 @@
 # Plan incremental de implementación
 
-Estado: **propuesto, pendiente de aprobación explícita**. Aprobar arquitectura y redactar estos documentos no autoriza código de producción, instalación de dependencias, commits ni publicación.
+Estado: **aprobado explícitamente el 2026-11-27**. Se autoriza implementación dentro del plan y ajustes necesarios de `.gitignore`. Resolver las decisiones que bloqueen cada etapa antes de comenzarla; nuevas dependencias, operaciones destructivas, commits y publicación conservan su aprobación separada.
 
 ## Secuencia y criterios de aceptación
 
 | Etapa | Entrega | Criterios de aceptación | Requisitos |
 | --- | --- | --- | --- |
-| 0 | Cierre de discovery | Resolver bloqueos de DECISIONS.md; fijar versiones, licencia y revisión de referencia; aprobar este plan | P1–P12 |
+| 0 | Cierre de discovery | Plan aprobado; resolver bloqueos de DECISIONS.md antes de la etapa afectada | P1–P12 |
 | 1 | Fundamentos CLI | Help/version y comandos probados por interfaz pública; wizard extensible con prompts sustituibles; cancelación sin escribir | P1,P2,P4 |
 | 2 | Core y contratos mínimos | Definiciones validadas, errores por referencias inexistentes, registro de adaptadores, generación determinista sin I/O de escritura | P3,P9 |
 | 3 | Planificador y manifiesto | Tests de rutas, conflictos, ownership, esquemas desconocidos y estado de recuperación; home real intacto | P5,P11 |
@@ -39,17 +39,19 @@ Las pruebas de filesystem usan raíces temporales y home/configuración aislados
 
 ## Quality gates previstos
 
-Chequeo de tipos separado de Vitest, suite pertinente, compilación y revisión de cambios. Los comandos exactos se definirán al crear `package.json`; hoy no hay runner instalado ni resultados de ejecución del producto.
+Chequeo de tipos separado de Vitest, suite pertinente, compilación y revisión de cambios. Comandos actuales: `npm run typecheck`, `npm test` (compila y ejecuta la suite), `npm run test:unit` y `npm run test:integration`. Los resultados observados de la etapa 1 están en `odd/tasks/cli-foundations.md`.
 
 Los gates automáticos detectan errores comprobables; no garantizan que un modelo siga una instrucción Markdown. Si falta evidencia, la entrega queda explícitamente pendiente.
 
 ## Aprobaciones
 
-- Antes de etapa 1: aprobación explícita de este plan y cierre de decisiones que condicionen esa etapa.
+- Etapa 1: plan, versiones y dependencias concretas aprobados; requisitos Q01 y Q09 resueltos.
 - Durante ejecución: cambios de alcance, nuevas dependencias y operaciones destructivas requieren autorización.
 - Commits, push, releases y publicación requieren autorización explícita independiente.
 - Si una herramienta no soporta el comportamiento necesario, presentar la limitación y alternativa antes de implementarla.
 
 ## Estado inicial
 
-Solo se redactó documentación. No hay implementación, dependencias instaladas, pruebas funcionales ejecutadas ni paquetes publicados. El siguiente paso es revisar [decisiones pendientes](DECISIONS.md#pendientes-antes-de-implementar) y aprobar el plan cuando sus condiciones estén claras.
+La etapa 1 tiene dependencias instaladas y CLI implementada: ayuda/versión, comandos, wizard extensible y cancelación. Chequeo de tipos, build y 25 tests pasan; una verificación independiente probó el wizard en PTY y confirmó la corrección de opciones desconocidas. Instalación/update/uninstall todavía no escriben configuraciones y devuelven una limitación explícita. El empaquetado solo se comprobó con `npm pack --dry-run`, no mediante publicación o instalación del paquete.
+
+La revisión nativa adicional, consentida por el usuario, cerró sin hallazgos en sus cuatro perspectivas y con confirmación nativa de cierre; esta actualización documental de estado es posterior al candidato revisado. No se realizaron commits ni publicación. Para adaptar el Core en la etapa 2 debe cerrarse Q03 en [decisiones pendientes](DECISIONS.md#pendientes-antes-de-implementar): referencia inmutable de Gentle AI y licencia del proyecto.

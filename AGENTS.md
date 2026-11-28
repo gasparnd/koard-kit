@@ -2,7 +2,7 @@
 
 ## Current authorization
 
-The user approved the architecture, technology direction, and creation of the planning documents. Production implementation is not authorized until the user explicitly approves the implementation plan. Do not interpret documentation approval as permission to install dependencies, commit, push, or publish.
+The user approved the architecture, technology direction, planning documents, and implementation plan. In-scope implementation may proceed once decisions blocking its stage are resolved. Necessary `.gitignore` additions are authorized. New dependencies, destructive operations, commits, push, and publication still require explicit approval.
 
 ## Sources of truth
 
@@ -40,7 +40,7 @@ Use observed RED → GREEN → REFACTOR for meaningful runnable behavior tests. 
 
 Use temporary isolated roots for filesystem tests, including HOME and configuration paths. Never modify real provider configuration or inherit real credentials in tests. Provider documentation is not runtime validation.
 
-No package manifest or test runner is installed yet. Do not claim that tests, builds, or releases have passed. Once implementation is approved, document actual commands with the package setup. For passive documentation changes, use structural readback and link/consistency checks rather than artificial RED tests.
+Use Node 24. Run `npm run typecheck` for static checks and `npm test` for build plus the complete suite. `npm run test:unit` and `npm run test:integration` provide focused checks. The CLI currently collects setup choices without installing files; update and uninstall are explicit unavailable commands. Do not claim the MVP or a release is complete. For passive documentation changes, use structural readback and link/consistency checks rather than artificial RED tests.
 
 ## Human approval
 

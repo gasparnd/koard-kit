@@ -1,0 +1,24 @@
+import { isCancel, multiselect, select } from '@clack/prompts';
+import { providers } from './context.js';
+import type { InstallationScope, Provider, SetupPrompts } from './context.js';
+
+export const terminalPrompts: SetupPrompts = {
+  async selectProviders() {
+    const result = await multiselect<Provider>({
+      message: 'Select tools to configure',
+      options: [...providers],
+      required: true,
+    });
+    return isCancel(result) ? null : result;
+  },
+  async selectScope() {
+    const result = await select<InstallationScope>({
+      message: 'Select installation scope',
+      options: [
+        { value: 'global', label: 'Global (current user)' },
+        { value: 'project', label: 'Project (current directory)' },
+      ],
+    });
+    return isCancel(result) ? null : result;
+  },
+};

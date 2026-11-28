@@ -18,9 +18,9 @@ Estructura orientativa: `src/commands`, `src/setup`, `src/adapters`, `src/servic
 
 ## Stack aprobado
 
-TypeScript y Node.js; Commander para comandos; Clack para interacción; Vitest para pruebas; `tsc` para compilación y chequeo estático. JavaScript compilado distribuido como paquete ESM. Un parser YAML real leerá metadatos: paquete y versión pendientes de aprobación. Sin bundler ni Zod inicialmente.
+TypeScript y Node.js; Commander para comandos; Clack para interacción; Vitest para pruebas; `tsc` para compilación y chequeo estático. JavaScript compilado distribuido como paquete ESM. Se aprobó `yaml` 2.9.1 para leer metadatos en la siguiente etapa. Sin bundler ni Zod inicialmente.
 
-Fijar versiones mínimas de Node, dependencias y runtimes antes de implementar. El soporte nativo de TypeScript de Node no reemplaza la distribución de JavaScript compilado. Vitest no reemplaza el chequeo de tipos.
+Los fundamentos utilizan Node 24 y dependencias exactas en `package.json`/`package-lock.json`; las versiones mínimas de runtimes se cerrarán antes de sus adaptadores. El soporte nativo de TypeScript de Node no reemplaza la distribución de JavaScript compilado. Vitest no reemplaza el chequeo de tipos.
 
 ## Contratos propuestos
 

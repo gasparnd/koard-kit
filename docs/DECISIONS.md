@@ -12,10 +12,12 @@ Actualizado: 2026-11-27. “Aprobado” refleja acuerdos explícitos de la conve
 | D04 | Copilot en VS Code y como proveedor dentro de OpenCode | No incluir Copilot CLI ni cloud; el segundo caso usa el adaptador OpenCode. |
 | D05 | Autonomía dentro de un plan aprobado | Implementar, probar, refactorizar y corregir; pedir permiso para alcance, nuevas dependencias, operaciones destructivas, commits, push y publicación. |
 | D06 | Un repositorio, paquete y tres capas | Core, adaptadores y CLI/servicios; evita monorepo y runtime propio. |
-| D07 | TypeScript, Node, Commander, Clack, Vitest y `tsc` | Usar bibliotecas acotadas y compilación simple; parser YAML real, sin Zod ni bundler inicial. Versiones y parser concretos pendientes. |
+| D07 | TypeScript, Node, Commander, Clack, Vitest y `tsc` | Usar bibliotecas acotadas y compilación simple; parser YAML real, sin Zod ni bundler inicial. Versiones y parser concretos aprobados posteriormente en D12. |
 | D08 | CLI y Core con una versión SemVer | Simplifica compatibilidad y distribución; `update` reconcilia assets empaquetados, el gestor actualiza el ejecutable. |
 | D09 | Plan previo, manifiesto y checksums | Preservar configuraciones y detectar modificaciones; recuperación sin prometer atomicidad multiarchivo. |
-| D10 | Redactar los seis documentos antes de implementar | Autorizado el 2026-11-27. El plan de implementación sigue pendiente de aprobación. |
+| D10 | Redactar los seis documentos antes de implementar | Autorizado el 2026-11-27; documentos creados antes de aprobar el plan. |
+| D11 | Plan incremental aprobado y `.gitignore` autorizado | El usuario respondió: “Si y si tienes que agregar algo al gitignore azlo”. Resolver bloqueos por etapa; no implica permiso de commits ni publicación. |
+| D12 | Dependencias concretas aprobadas | Node 24, TypeScript 7.0.2, Commander 15.1.0, Clack Prompts 1.9.0, Vitest 5.1.2, yaml 2.9.1 y tipos Node 24 (resueltos a 24.19.4). Instalación local autorizada; versiones exactas y lockfile. |
 
 ## Pendientes antes de implementar
 
@@ -23,7 +25,6 @@ Resolver cada punto antes de la etapa que dependa de él; no requiere decidir de
 
 | ID | Decisión pendiente | Propuesta o evidencia | Bloquea |
 | --- | --- | --- | --- |
-| Q01 | Versión mínima de Node y dependencias concretas | Elegir una LTS soportada compatible con las versiones verificadas; aprobar parser YAML | Fundamentos |
 | Q02 | Versión/harness objetivo de VS Code y mínimos de runtimes | La documentación actual no equivale a validación en versiones instaladas | Certificación de adaptadores |
 | Q03 | Revisión exacta de Gentle AI y licencia propia | Usar referencia inmutable; MIT upstream exige conservar avisos para reutilización sustancial | Adaptación de contenido |
 | Q04 | Ubicación de manifiestos y selección de instalación | Distinguir global/proyecto sin inferir qué instalación desea actualizar o eliminar el usuario | Ciclo de vida |
@@ -31,7 +32,6 @@ Resolver cada punto antes de la etapa que dependa de él; no requiere decidir de
 | Q06 | Límite de reintentos y validaciones por harness | Reintentos finitos y bloqueo explicado; no copiar toda la máquina RDD | Harnesses |
 | Q07 | Plataformas de distribución iniciales | macOS para Homebrew; confirmar alcance de Linux/Windows y pruebas NPM | CI y distribución |
 | Q08 | Identidad NPM/GitHub/tap y consulta de versiones | No asumir disponibilidad del nombre ni cuentas; chequeo remoto informativo y tolerante a falta de red | Publicación y aviso de actualización |
-| Q09 | Aprobación del plan incremental | Revisar IMPLEMENTATION_PLAN.md; autorización separada del acuerdo arquitectónico | Código de producción |
 
 ## Referencia Gentle AI
 
@@ -56,3 +56,9 @@ Los enlaces a `main` son evidencia de investigación, no una dependencia mutable
 3. La prohibición inicial de implementación directa del orquestador quedó reemplazada por D03.
 4. “GitHub Copilot” se concretó en VS Code y proveedor dentro de OpenCode, no CLI/cloud.
 5. Se aprobaron autonomía, arquitectura, stack y documentación; no código de producción ni commits.
+6. Posteriormente se aprobó el plan de implementación y agregar lo necesario a `.gitignore` (D11); Q09 queda resuelta. Las aprobaciones separadas y Q01–Q08 siguen vigentes.
+7. El usuario aprobó el conjunto de dependencias (D12), cerrando Q01. Q02–Q08 permanecen abiertas. Los scripts de instalación de dependencias se desactivaron; la caché de NPM se ubicó fuera del repositorio.
+
+## Comprobación del entorno para Q01
+
+Node local: `v24.21.0`; NPM: `11.19.0`. Los metadatos del [registro NPM](https://registry.npmjs.org/) indican que las versiones elegidas admiten Node 24: Commander requiere `>=22.12.0`, Clack `>=20.12.0`, Vitest `^22.12.0 || ^24.0.0 || >=26.0.0`, TypeScript `>=16.20.0` y YAML `>=14.6`. Se instalaron 48 paquetes contando transitivas y opcionales; los resultados observados se registran en `odd/tasks/cli-foundations.md`.

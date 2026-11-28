@@ -1,7 +1,7 @@
 # koard-kit — Requisitos del producto
 
-Estado: arquitectura y stack aprobados; documentación inicial para revisión.
-Fecha: 2026-11-27. La implementación de producción todavía no está autorizada.
+Estado: arquitectura, stack y plan incremental aprobados.
+Fecha: 2026-11-27. La implementación está autorizada dentro del plan, una vez resueltas las decisiones que bloqueen cada etapa.
 
 ## Objetivo
 
@@ -69,6 +69,6 @@ La evaluación posterior comparará tareas equivalentes con y sin kit: tokens, c
 
 - [Arquitectura](ARCHITECTURE.md): límites, formatos y seguridad.
 - [Compatibilidad](PROVIDER_COMPATIBILITY.md): evidencia y restricciones por herramienta.
-- [Plan](IMPLEMENTATION_PLAN.md): entregas y criterios de aceptación; pendiente de aprobación.
+- [Plan](IMPLEMENTATION_PLAN.md): entregas y criterios de aceptación aprobados.
 - [Decisiones](DECISIONS.md): acuerdos, propuestas y asuntos abiertos.
 - [Instrucciones del repositorio](../AGENTS.md): comportamiento de los agentes que trabajan aquí.

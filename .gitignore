@@ -1,0 +1,15 @@
+# Dependencies and generated output
+node_modules/
+/dist/
+/coverage/
+*.tsbuildinfo
+
+# Local environment files; keep shareable examples
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Local OS files and package-manager logs
+.DS_Store
+npm-debug.log*
