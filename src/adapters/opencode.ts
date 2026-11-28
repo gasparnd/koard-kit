@@ -15,16 +15,20 @@ function validateScope(scope: InstallationScope): void {
   if (scope !== 'project' && scope !== 'global') throw new Error('Unknown installation scope.');
 }
 function validateCore(core: CoreDefinition): void {
-  if (core.rules.length || core.harnesses.length) throw new Error('Rule and harness rendering is not implemented.');
-  for (const kind of ['agents', 'skills'] as const) {
+  if (core.harnesses.length) throw new Error('Harness rendering is not implemented.');
+  for (const kind of ['rules', 'agents', 'skills'] as const) {
     const names = new Set<string>();
     for (const entry of core[kind]) {
       id(entry.name);
       if (names.has(entry.name)) throw new Error('Duplicate OpenCode component name.');
       names.add(entry.name);
       if (kind === 'agents' && !roles.has(entry.name)) throw new Error(`Unsupported OpenCode role "${entry.name}".`);
-      if (entry.references.rules.length || entry.references.harnesses.length) throw new Error('Rule and harness rendering is not implemented.');
-      for (const target of ['agents', 'skills'] as const) {
+      if (kind === 'rules' && Object.values(entry.references).some((names) => names.length)) {
+        throw new Error('OpenCode rule bodies must be standalone.');
+      }
+      if (entry.references.harnesses.length) throw new Error('Harness rendering is not implemented.');
+      if (kind === 'skills' && entry.references.rules.length) throw new Error('Rule references are only supported on agents.');
+      for (const target of ['agents', 'skills', 'rules'] as const) {
         for (const name of entry.references[target]) {
           if (!core[target].some((candidate) => candidate.name === name)) throw new Error(`Missing ${target} reference "${name}".`);
         }
@@ -57,7 +61,7 @@ export const opencodeAdapter: ProviderAdapter = {
       skills: capability('unverified', 'V2 skill files generated for lazy discovery; runtime not tested.', 'skills'),
       subagents: capability('unverified', 'Explicit primary/subagent modes generated; runtime not tested.', 'agents'),
       nativeDelegation: capability('unverified', 'Only the kit orchestrator receives delegation allows; runtime not tested.', 'agents'),
-      rules: capability('unsupported', 'Rule and harness rendering is not implemented.', 'instructions'),
+      rules: capability('unverified', 'Direct standalone rules embedded in agent prompts; runtime compliance is not tested.', 'agents'),
       hooks: capability('unsupported', 'No plugins or hooks are generated.', 'build/plugins'),
       toolPermissions: capability('unverified', 'V2 subagent rules generated; enforcement and user overrides are not tested.', 'permissions'),
     };
@@ -76,8 +80,11 @@ export const opencodeAdapter: ProviderAdapter = {
       const policy = orchestrator
         ? 'Work inline by default. Delegate only when the approved task and applicable rules justify it. Do not run every specialist by default.'
         : 'Do not delegate. Complete the assigned scope and report back to the orchestrator.';
-      const body = `${entry.body}${entry.body.endsWith('\n') ? '' : '\n'}\n## Delegation\n\n${policy}\n${references(entry)}`;
-      return { path: `agents/${id(entry.name)}.md`, sources: [entry.source],
+      const rules = [...new Set(entry.references.rules)].sort(compare)
+        .map((name) => core.rules.find((rule) => rule.name === name)!);
+      const ruleBody = rules.map((rule) => `\n<!-- koard-kit:rule:${rule.name}:start -->\n${rule.body}${rule.body.endsWith('\n') ? '' : '\n'}<!-- koard-kit:rule:${rule.name}:end -->\n`).join('');
+      const body = `${entry.body}${entry.body.endsWith('\n') ? '' : '\n'}\n## Delegation\n\n${policy}\n${references(entry)}${ruleBody}`;
+      return { path: `agents/${id(entry.name)}.md`, sources: [entry.source, ...rules.map((rule) => rule.source)],
         content: markdown({ description: entry.description, mode: orchestrator ? 'primary' : 'subagent', permissions }, body) };
     });
     for (const entry of core.skills) {

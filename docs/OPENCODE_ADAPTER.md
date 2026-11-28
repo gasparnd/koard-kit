@@ -25,9 +25,19 @@ Skills en `skills/koard-<name>/SKILL.md`, con nombre/ID prefijado, descripción,
 
 Referencias a agentes y skills se expresan por sus IDs nativos, sin expandir ni precargar sus cuerpos. Las skills se solicitan por la herramienta nativa cuando son necesarias. Orden de archivos, referencias, permisos y metadatos estable; contenido/procedencia reproducibles.
 
-Reglas y harnesses todavía se rechazan con `Rule and harness rendering is not implemented.`; no se devuelve un resultado parcial ni se los presenta como activos. Definir su representación es el siguiente punto de decisión. El catálogo de ingeniería completo corresponde a la etapa 7.
+## Reglas en el prompt
 
-Instalación, reglas y hooks se declaran no soportados en este incremento. Agentes, skills, subagentes, delegación y permisos se declaran no verificados en runtime: los tests de bytes no sustituyen el descubrimiento ni enforcement real. La CLI conserva su comportamiento anterior y no instala.
+Un agente con `rules: [authorization, test-discipline]` recibe los cuerpos de esas reglas después de su cuerpo propio, política de delegación y referencias. Se incluyen una sola vez, ordenados por nombre, entre marcadores `<!-- koard-kit:rule:<name>:start -->` y `<!-- koard-kit:rule:<name>:end -->`. Se preservan los encabezados y contenido literal; los marcadores son límites editoriales, no controles de seguridad ni bloques compartidos de instalación.
+
+No se emiten archivos de reglas ni se modifica `AGENTS.md`. Las reglas no referenciadas no aparecen en ningún prompt. `sources` contiene primero el agente y luego las reglas incluidas, en el mismo orden. El cambio de una regla se refleja en todos los agentes que la referencian al regenerarlos.
+
+La composición adapta el enfoque explícito de una pasada de [Gentle AI v5.0.0](https://github.com/Gentleman-Programming/gentle-ai/blob/4716b3cbca158c35c3b316dbd517f54e5f240f97/internal/components/agentguidance/orchestrator.go), no su motor de plantillas. No evalúa placeholders, instrucciones o inclusiones dentro del texto. Las fixtures de autorización y test-first siguen su estilo de condiciones, acciones y evidencia; procedencia y MIT en [avisos](../THIRD_PARTY_NOTICES.md). No importan RDD, Engram, CodeGraph, modelos ni autorización automática de commits.
+
+Este incremento admite reglas autónomas: cualquier referencia dentro de una regla falla con `OpenCode rule bodies must be standalone.`. Reglas referenciadas desde skills fallan con `Rule references are only supported on agents.`. No hay expansión transitiva ni fallback silencioso. Las referencias inexistentes y nombres duplicados se rechazan antes de devolver archivos.
+
+Harnesses siguen rechazados con `Harness rendering is not implemented.`; definir su representación sigue pendiente. El catálogo de ingeniería completo corresponde a la etapa 7: estas fixtures no son un catálogo instalado.
+
+Instalación y hooks se declaran no soportados. Agentes, skills, reglas, subagentes, delegación y permisos se declaran no verificados en runtime: los tests de bytes no sustituyen descubrimiento, cumplimiento del prompt ni enforcement real. La CLI conserva su comportamiento anterior y no instala.
 
 ## Evidencia
 

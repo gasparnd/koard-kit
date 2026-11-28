@@ -25,7 +25,7 @@ Esto implementa un subconjunto explícito del frontmatter de Agent Skills, con r
 
 ## Referencias sin expansión
 
-Las referencias representan relaciones, no inclusiones de texto ni ejecución. Un agente puede nombrar un harness que también lo nombra: esa relación recíproca es válida y no se expande recursivamente. No existe un mecanismo `include`, de modo que no se leen archivos recursivamente ni se generan ciclos de inclusión.
+En el parser, las referencias representan relaciones, no inclusiones de texto ni ejecución. Un agente puede nombrar un harness que también lo nombra: esa relación recíproca es válida y no se expande recursivamente. No existe un mecanismo `include`, de modo que no se leen archivos recursivamente ni se generan ciclos de inclusión. El adaptador OpenCode compone explícitamente los cuerpos de reglas autónomas referenciadas directamente por agentes; no modifica este contrato del parser ni expande otras relaciones.
 
 La misma palabra puede identificar un agente y una skill; la categoría desambigua. Dos componentes con el mismo nombre dentro de una categoría son un error.
 
@@ -35,7 +35,7 @@ La misma palabra puede identificar un agente y una skill; la categoría desambig
 
 Cada capacidad contiene `status` (`supported`, `unsupported`, `unverified`) y `reason`; puede incluir `minimumVersion` y `documentation`. Para cada alcance se declaran instalación, agentes personalizados, skills, subagentes, delegación nativa, reglas, hooks y permisos.
 
-`createAdapterRegistry(adapters)` rechaza IDs vacíos o duplicados, lista en orden estable y falla explícitamente ante IDs desconocidos. No está limitado a los cuatro IDs del wizard. `createDefaultAdapterRegistry()` registra el renderizador OpenCode; no conecta todavía el selector de la CLI con una instalación real. El renderizador rechaza reglas/harnesses pendientes y no anuncia capacidades nativas certificadas.
+`createAdapterRegistry(adapters)` rechaza IDs vacíos o duplicados, lista en orden estable y falla explícitamente ante IDs desconocidos. No está limitado a los cuatro IDs del wizard. `createDefaultAdapterRegistry()` registra el renderizador OpenCode; no conecta todavía el selector de la CLI con una instalación real. El renderizador admite reglas directas en agentes, rechaza harnesses y relaciones de reglas no implementadas, y no anuncia capacidades nativas certificadas.
 
 Las interfaces readonly y la ausencia de I/O son contratos de implementación, no un sandbox que pueda impedir efectos laterales de código JavaScript arbitrario. El planificador valida rutas, colisiones y ownership; la futura instalación debe comprobar además capacidades y revalidar antes de escribir. Un `GeneratedFile` por sí solo no autoriza escritura.
 

@@ -9,10 +9,16 @@ The annotated tag object is `342eac518753bf1a1cf4c3d140dfb6704898a135`.
 The tag-to-commit relationship was checked through GitHub's API on 2026-11-28;
 the tag is unsigned. This is a reproducible source reference, not a signature verification.
 
-Gentle AI informs the planned ODD, TDD, and delegation methodology. It is not
-a runtime dependency of koard-kit. The current Core fixtures are original test
-data, not shipped adaptations of upstream agents or skills. Future substantial
-adaptations must identify their source files and retain the applicable notices.
+Gentle AI informs the ODD, TDD, and delegation methodology. It is not
+a runtime dependency of koard-kit. The original Core fixtures remain test data.
+The rule fixtures in `tests/fixtures/opencode/rules/` adapt authorization and
+test-first guidance from the pinned revision's `internal/components/agentguidance/routing.go`
+and `internal/assets/opencode/agents/gentle-ai-worker.md`.
+Explicit one-pass composition is informed by `internal/components/agentguidance/orchestrator.go`
+and `internal/assets/skills/_shared/odd-orchestrator-sections.md` at that same revision.
+These are representative test fixtures, not an installed agent catalog.
+The MIT notice below applies to this adapted material. Future substantial
+adaptations must also identify their source files and retain applicable notices.
 No affiliation or endorsement is implied.
 
 License source:

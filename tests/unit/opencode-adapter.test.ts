@@ -63,9 +63,9 @@ test('requires explicit roots and registers without changing existing registry b
   expect(() => openCodeRoot('project', { project: 'relative' })).toThrow();
 });
 
-test.each(['rules', 'harnesses'] as const)('rejects unsupported %s without partial generation', (kind) => {
+test.each(['harnesses'] as const)('rejects unsupported %s without partial generation', (kind) => {
   const component = core().skills[0]!;
-  expect(() => opencodeAdapter.generate({ ...core(), [kind]: [component] }, 'project')).toThrow('Rule and harness rendering is not implemented.');
+  expect(() => opencodeAdapter.generate({ ...core(), [kind]: [component] }, 'project')).toThrow('Harness rendering is not implemented.');
 });
 
 test('rejects unknown roles, unsafe names, duplicate outputs and missing references', () => {
@@ -83,7 +83,7 @@ test('reports unsupported installation and unverified runtime capabilities', () 
   for (const scope of ['project', 'global'] as const) {
     const caps = opencodeAdapter.capabilities(scope);
     expect(caps.installation.status).toBe('unsupported');
-    expect(caps.rules.status).toBe('unsupported');
+    expect(caps.rules.status).toBe('unverified');
     expect(caps.hooks.status).toBe('unsupported');
     for (const key of ['customAgents', 'skills', 'subagents', 'nativeDelegation', 'toolPermissions'] as const) expect(caps[key].status).toBe('unverified');
   }

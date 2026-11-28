@@ -42,6 +42,8 @@ Agentes en Markdown con frontmatter YAML: identificador, descripción y referenc
 
 Los adaptadores convierten a formatos nativos, por ejemplo TOML para agentes Codex. Mantener orden, saltos de línea y serialización estables; no agregar timestamps al contenido generado. La identidad de archivos compartidos entre herramientas debe resolverse en el plan, no con “última escritura gana”.
 
+D19 concreta la representación OpenCode de reglas: incorporar literalmente solo reglas autónomas referenciadas por cada agente, en una pasada y con procedencia. Esto ocurre en el adaptador, no en el parser; no agrega expansión recursiva, lectura dinámica ni modificaciones de instrucciones compartidas.
+
 Preferir descubrimiento nativo de skills bajo demanda. Si un runtime exige precarga o no permite asignación explícita, registrar la diferencia de consumo de contexto; no afirmar equivalencia silenciosa.
 
 ## ODD, TDD y delegación

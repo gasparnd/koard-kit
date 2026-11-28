@@ -25,6 +25,10 @@ Actualizado: 2026-11-28. “Aprobado” refleja acuerdos explícitos de la conve
 | D17 | Ownership de instrucciones compartidas (Q05) | Aprobada con “Si”: usar archivos propios por defecto. Cuando sea necesario modificar instrucciones compartidas, pedir consentimiento explícito y administrar únicamente un bloque delimitado, preservando el resto. Aprobar esta política no concede consentimiento para editar un archivo compartido concreto. |
 | D18 | Roles y delegación OpenCode dentro del kit | Aprobados `koard-orchestrator` como principal y `koard-architect`, `koard-developer`, `koard-qa`, `koard-reviewer` como subagentes. Solo el orquestador puede usar delegación nativa dentro del kit cuando las reglas lo justifiquen; especialistas no delegan. El usuario confirmó que no se modifican agentes externos, modelos ni agente predeterminado. Permisos generados sujetos a validación nativa y precedencia de configuración. |
 
+### D19 — Reglas directas en prompts OpenCode
+
+Aprobada con “perfecto, sigamos con la inrofporacion del prompt. Basase en como estan escritos en gentle ai”: incorporar al prompt de cada agente únicamente las reglas que referencia explícitamente, sin tocar `AGENTS.md`. Adaptar composición por secciones de la revisión D14, no su infraestructura. Orden estable por nombre, contenido literal y procedencia; sin expansión recursiva. Este incremento usa fixtures representativas, no adelanta el catálogo completo ni la decisión de harnesses.
+
 ## Pendientes antes de implementar
 
 Resolver cada punto antes de la etapa que dependa de él; no requiere decidir detalles de publicación para empezar a diseñar tests locales.
