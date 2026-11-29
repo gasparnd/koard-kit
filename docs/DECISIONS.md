@@ -37,6 +37,10 @@ Aprobada con “Si” a la propuesta de representar harnesses como skills cargad
 
 Aprobada con “si”: “una ronda de corrección dentro del alcance aprobado y una nueva comprobación. Si sigue fallando, detener esa tarea y presentar el bloqueo, sin ciclos indefinidos”. Aplica a la verificación del resultado implementado, no al RED esperado de TDD. No amplía alcance ni permisos; una comprobación no disponible o una acción denegada no autoriza reintentos indefinidos. Q06 queda resuelta para los harnesses del catálogo.
 
+### D22 — Primera referencia nativa OpenCode (Q02 parcial)
+
+Aprobada con “si” a usar la versión instalada de OpenCode como primera referencia, con pruebas aisladas, sin tocar configuración real ni usar credenciales. El binario confirmó `opencode v2.2.6` en macOS ARM. Es una versión objetivo de prueba, no una versión mínima certificada. El smoke quedó bloqueado antes del descubrimiento bajo el sandbox; ver [evidencia y límites](PROVIDER_COMPATIBILITY.md#prueba-aislada-de-opencode-226). Q02 sigue pendiente para certificación y demás runtimes.
+
 ## Pendientes antes de implementar
 
 Resolver cada punto antes de la etapa que dependa de él; no requiere decidir detalles de publicación para empezar a diseñar tests locales.

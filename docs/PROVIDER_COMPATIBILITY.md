@@ -1,9 +1,20 @@
 # Compatibilidad de herramientas
 
 Evidencia documental consultada el 2026-11-26; consolidada el 2026-11-27.
-No se ejecutaron pruebas en los runtimes. Las versiones mínimas y la matriz de sistemas operativos siguen pendientes. “Documentado” no significa certificado por koard-kit.
+Las versiones mínimas y la matriz de sistemas operativos siguen pendientes. “Documentado” no significa certificado por koard-kit. El intento aislado de OpenCode 2.2.6 descrito abajo no completó el descubrimiento nativo.
 
 Actualización 2026-11-28: [primer renderizador OpenCode V2](OPENCODE_ADAPTER.md), con golden files y permisos de delegación dentro del kit (D18). Descubrimiento, enforcement y versión mínima siguen sin certificación nativa. No instala ni modifica configuración real.
+
+## Prueba aislada de OpenCode 2.2.6
+
+El 2026-11-28 se confirmó `opencode v2.2.6` del binario instalado por Homebrew, en macOS ARM, como primera referencia autorizada (D22). No certifica una versión mínima ni compatibilidad completa.
+
+- Entorno limpio con `env -i`, HOME/XDG/TMPDIR temporales y sandbox sin red, sin lectura del HOME real ni rutas de configuración del sistema seleccionadas, y escrituras limitadas al temporal. Una lectura de un archivo existente del repositorio y una escucha loopback devolvieron `EPERM`; no se usaron credenciales ni sesiones existentes.
+- El loader y servicio de instalación actuales generaron los nueve archivos del catálogo en el proyecto temporal: cinco agentes y cuatro skills, incluido el harness.
+- `opencode debug agents --standalone` terminó con código 1 y stdout vacío: `EPERM: operation not permitted, posix_spawn` al intentar iniciar otro proceso OpenCode. No se redujeron las restricciones. La causa precisa dentro del sandbox no se determinó.
+- No quedó demostrado descubrimiento, parsing nativo, modos, permisos, carga de skills ni enforcement. El fallo previo al descubrimiento no demuestra incompatibilidad del catálogo. No se ejecutó la variante global ni llamadas a modelos.
+
+Siguiente comprobación pendiente: establecer un mecanismo de inspección nativa que respete el aislamiento autorizado. La generación e instalación aisladas no sustituyen esa evidencia; la CLI sigue sin instalar.
 
 ## Destinos del MVP
 
