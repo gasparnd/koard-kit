@@ -5,6 +5,7 @@ import { createSetupSteps } from './setup/steps.js';
 import { runWizard } from './setup/wizard.js';
 import { installProject } from './setup/install.js';
 import { uninstallProject } from './setup/uninstall.js';
+import { updateProject } from './setup/update.js';
 
 export interface CliOptions {
   version: string;
@@ -20,7 +21,7 @@ export async function runCli(args: string[], options: CliOptions): Promise<numbe
   const program = new Command()
     .name('koard-kit')
     .usage('[options] [command]')
-    .description('Configure AI engineering tools. OpenCode project setup and uninstall are available; native compatibility is not verified.')
+    .description('Configure AI engineering tools. OpenCode project setup, update and uninstall are available; native compatibility is not verified.')
     .helpOption(false)
     .option('-h, --help', 'display help for command')
     .option('-V, --version', 'output the version number')
@@ -85,12 +86,19 @@ export async function runCli(args: string[], options: CliOptions): Promise<numbe
     exitCode = await uninstallProject(options);
   });
 
-  for (const command of ['update']) {
-    addCommand(command, 'Update managed configuration (not implemented yet)', () => {
-      options.stderr(`${command} is not implemented yet. No files were changed.\n`);
-      exitCode = 1;
-    });
-  }
+  addCommand('update', 'Preview and confirm OpenCode project changes from the bundled catalog (interactive)', async () => {
+    if (!options.interactive) throw new Error('Update requires an interactive terminal.');
+    const result = await runWizard(createSetupSteps(options.prompts));
+    if (result.status === 'cancelled') {
+      options.stderr('Update cancelled. No files were changed.\n');
+      exitCode = 130;
+      return;
+    }
+    if (result.context.scope !== 'project' || result.context.providers.length !== 1 || result.context.providers[0] !== 'opencode') {
+      throw new Error('Only OpenCode project update is available. No files were changed.');
+    }
+    exitCode = await updateProject(options);
+  });
 
   try {
     await program.parseAsync(args.length === 0 ? ['--help'] : args, { from: 'user' });

@@ -6,6 +6,7 @@ import { parseManifest, selectInstallationTools } from './manifest.js';
 import { createInstallationPlan, revalidatePlan } from './planner.js';
 import { contentChecksum, readControlSnapshot, readSnapshot } from './snapshot.js';
 import { validateRoot } from './paths.js';
+import { assertOpenCodeOwnership } from './opencode-ownership.js';
 
 interface ApplyOptions {
   signal?: AbortSignal;
@@ -25,11 +26,7 @@ export async function prepareOpenCodeUninstallation(input: { root: string; scope
   if (previous.content === null) throw new Error('No project installation manifest found.');
   const manifest = parseManifest(previous.content, context);
   selectInstallationTools(manifest, scope, tools);
-  if (manifest.tools.length !== 1 || manifest.files.length === 0 || manifest.files.some((file) =>
-    file.root !== 'installation' || file.ownership !== 'file' || file.tools.length !== 1 || file.tools[0] !== 'opencode' ||
-    !/^\.opencode\/(?:agents\/koard-[a-z][a-z0-9-]*\.md|skills\/koard-[a-z][a-z0-9-]*\/SKILL\.md)$/.test(file.path))) {
-    throw new Error('Unsupported OpenCode installation.');
-  }
+  assertOpenCodeOwnership(manifest);
   const plan = await createInstallationPlan({ context, tools, intent: 'uninstall', manifest: previous.content, desired: [] });
   async function unchangedManifest() {
     if ((await control('manifest.json')).checksum !== previous.checksum) throw new Error('Manifest snapshot changed.');

@@ -49,6 +49,10 @@ Aprobada con “Si” a conectar `setup` solo para OpenCode por proyecto, con vi
 
 Aprobado con “Dale” a implementar `uninstall` seguro de OpenCode por proyecto: vista previa, confirmación y eliminación únicamente de archivos propios sin modificaciones, preservando lo ajeno. Se exige selección explícita de herramienta y alcance. Un conflicto bloquea toda la operación, sin forzar ni retirar un subconjunto; global y demás herramientas siguen fuera de este incremento.
 
+### D25 — Update seguro desde el catálogo empaquetado
+
+Aprobado con “vamos con eso” a `update` seguro para OpenCode por proyecto: comparar instalación y catálogo incluido en la CLI, mostrar cambios, confirmar, preservar archivos modificados o ajenos, actualizar manifiesto y revertir ante fallos cuando sea seguro. No actualiza el ejecutable ni descarga contenido. Selección explícita de OpenCode y Project; conflictos bloquean toda la operación, sin force. La recuperación automática tras interrupciones sigue pendiente.
+
 ## Pendientes antes de implementar
 
 Resolver cada punto antes de la etapa que dependa de él; no requiere decidir detalles de publicación para empezar a diseñar tests locales.

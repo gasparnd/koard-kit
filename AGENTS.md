@@ -40,7 +40,7 @@ Use observed RED → GREEN → REFACTOR for meaningful runnable behavior tests. 
 
 Use temporary isolated roots for filesystem tests, including HOME and configuration paths. Never modify real provider configuration or inherit real credentials in tests. Provider documentation is not runtime validation.
 
-Use Node 24. Run `npm run typecheck` for static checks and `npm test` for build plus the complete suite. `npm run test:unit` and `npm run test:integration` provide focused checks. The CLI supports initial OpenCode project setup and uninstall with preview and confirmation; global, other tools and update are explicitly unavailable. Native compatibility remains unverified. Do not claim the MVP or a release is complete. For passive documentation changes, use structural readback and link/consistency checks rather than artificial RED tests.
+Use Node 24. Run `npm run typecheck` for static checks and `npm test` for build plus the complete suite. `npm run test:unit` and `npm run test:integration` provide focused checks. The CLI supports OpenCode project setup, update and uninstall with preview and confirmation; global and other tools are explicitly unavailable. Native compatibility remains unverified. Do not claim the MVP or a release is complete. For passive documentation changes, use structural readback and link/consistency checks rather than artificial RED tests.
 
 ## Human approval
 

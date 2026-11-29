@@ -90,10 +90,16 @@ Sexto incremento (D23): setup interactivo OpenCode por proyecto con catálogo re
 
 Evidencia: RED 9 → GREEN 18 en pruebas focalizadas; 243 tests, tipos y build pasan. Verificación independiente: 24 sondas, nueve diferenciales de comandos y cuatro comparaciones de ayuda frente a `dbf39dc`. PTY aislado con dimensiones explícitas confirma No por defecto → 130 sin archivos, Sí → instalación 0 y repetición → sin cambios 0. Los fallos iniciales de preparación de probes/PTY se corrigieron sin cambios funcionales; no son evidencia de fallos del producto. Esta prueba CLI no certifica el runtime OpenCode.
 
-Pendientes: completar el catálogo aprobado, resolución global automática, demás herramientas desde CLI, update y recuperación automática tras reiniciar, y smoke nativo con versión registrada. Las capacidades de runtime siguen no verificadas. Estos incrementos no completan la etapa 4 ni el MVP.
+Pendientes: completar el catálogo aprobado, resolución global automática, demás herramientas desde CLI, recuperación automática tras reiniciar y smoke nativo con versión registrada. Las capacidades de runtime siguen no verificadas. Estos incrementos no completan la etapa 4 ni el MVP.
 
 ## Etapa 5: uninstall inicial
 
 D24 incorpora desinstalación OpenCode por proyecto con selección explícita, plan, confirmación negativa por defecto, manifiesto y journal de recuperación. Los conflictos bloquean toda la operación; archivos ajenos y directorios se conservan. Update, global y recuperación automática siguen pendientes. Pruebas iniciales: RED 8 → GREEN 8 del servicio y RED 4 → GREEN 4 de CLI; suite de 255 tests, tipos y build pasan antes de verificación independiente.
 
 Verificación independiente: 34 sondas, tres escenarios PTY y nueve diferenciales. Detectó un cambio de permisos durante aplicación que no se contrastaba antes del borrado; regresión RED → GREEN, comparación de permisos añadida y recheck limitado aprobado. Resultado final: 256 tests, tipos y build pasan; S1–S4 verificados sin bloqueos pendientes. Sin instalación ni desinstalación en configuraciones reales.
+
+## Etapa 5: update inicial
+
+D25 conecta actualización OpenCode por proyecto desde el catálogo empaquetado: selección explícita, plan de cambios y confirmación negativa por defecto. Reutiliza generación, planificación y validación; comparte el guard de ownership con uninstall. Reserva journal con backups y restaura cambios propios verificables ante error, conservando evidencia si la recuperación es incierta. Global, descarga del ejecutable y recuperación automática quedan fuera. RED 8 → GREEN 8; 264 tests, tipos y build pasan antes de verificación independiente.
+
+Verificación independiente: 35 sondas y nueve diferenciales; se completaron las comprobaciones pendientes de PTY y fallos sin correcciones de producto. Trece pruebas focalizadas cubren rollback tras crear/reemplazar/retirar, escritura parcial, limpieza posterior al commit y reserva concurrente. PTY desde 0.0.9: No → 130 sin cambios, Sí → 0 y manifiesto 0.1.0, repetición → 0 sin cambios. Resultado final: 269 tests, tipos y build pasan, S1–S4 verificados. Los errores iniciales de fixtures/harness fueron de preparación de las sondas, no defectos del producto.

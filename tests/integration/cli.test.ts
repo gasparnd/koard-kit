@@ -71,11 +71,11 @@ test.each(['setup', 'update', 'uninstall'])('%s has help without running its act
   expect(result.stderr).toBe('');
 });
 
-test.each(['update'])('%s reports unavailable persistence honestly', (command) => {
+test.each(['update'])('%s rejects non-interactive use without inferring selection', (command) => {
   const result = run(command);
   expect(result.status).toBe(1);
   expect(result.stdout).toBe('');
-  expect(result.stderr).toContain(`${command} is not implemented yet. No files were changed.`);
+  expect(result.stderr).toContain('Update requires an interactive terminal.');
 });
 
 test('rejects non-interactive uninstall without inferring selection', () => {

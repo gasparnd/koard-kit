@@ -23,6 +23,7 @@ export interface SetupPrompts {
   selectScope(): Promise<InstallationScope | null>;
   confirmInstallation?(): Promise<boolean | null>;
   confirmUninstallation?(): Promise<boolean | null>;
+  confirmUpdate?(): Promise<boolean | null>;
 }
 
 export type SetupResult =
