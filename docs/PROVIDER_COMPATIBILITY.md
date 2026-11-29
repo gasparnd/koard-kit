@@ -16,6 +16,18 @@ El 2026-11-28 se confirmó `opencode v2.2.6` del binario instalado por Homebrew,
 
 Siguiente comprobación pendiente: establecer un mecanismo de inspección nativa que respete el aislamiento autorizado. La generación e instalación aisladas no sustituyen esa evidencia. D23 permite continuar con setup OpenCode por proyecto desde CLI, mostrando esta limitación antes de confirmar.
 
+### Diagnóstico posterior — 2026-11-29
+
+**La validación nativa continúa bloqueada; no se ejecutó OpenCode en este intento.** El perfil exacto del ensayo anterior no quedó conservado y su temporal fue eliminado. No se atribuye el `posix_spawn` anterior a una causa determinada.
+
+Se identificó el ejecutable directo de Homebrew 2.2.6 como un archivo Mach-O ARM64, sin invocar el wrapper ambiental. La versión del paquete no sustituye una nueva comprobación de versión en ejecución.
+
+Un perfil nuevo de sandbox con denegación por defecto permitió únicamente el temporal, lecturas acotadas de binarios/bibliotecas y ejecución de procesos específicos; no habilitó red, lectura del HOME real ni escrituras fuera del temporal. No es una reproducción exacta del perfil anterior. Antes de invocar OpenCode, el proceso de control debía comprobar lectura/escritura local y rechazo de lectura del repositorio y de escucha loopback.
+
+El proceso de control terminó con código 134 (`SIGABRT`), sin stdout ni stderr y antes de validar esas condiciones. La operación concreta que provocó el aborto sigue desconocida. Se omitieron versión, ayuda, rutas y descubrimiento de OpenCode; no se ampliaron permisos ni se usaron modelos, credenciales o sesiones existentes. No quedaron procesos de la sonda activos.
+
+Para continuar se necesita un entorno aislado operativo y controles de contención aprobados. Descubrir agentes o inspeccionar permisos no demostraría por sí solo enforcement ni carga efectiva del harness. Las pruebas autenticadas conservan su autorización separada. El recorrido de lifecycle ya probado por la CLI no certifica estas capacidades nativas.
+
 ## Destinos del MVP
 
 | Destino | Agentes y rutas documentadas | Skills | Alcances |
