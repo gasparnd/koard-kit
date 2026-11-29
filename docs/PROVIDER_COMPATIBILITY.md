@@ -1,7 +1,7 @@
 # Compatibilidad de herramientas
 
 Evidencia documental consultada el 2026-11-26; consolidada el 2026-11-27.
-Las versiones mínimas y la matriz de sistemas operativos siguen pendientes. “Documentado” no significa certificado por koard-kit. El intento aislado de OpenCode 2.2.6 descrito abajo no completó el descubrimiento nativo.
+Las versiones mínimas y la matriz de sistemas operativos siguen pendientes. “Documentado” no significa certificado por koard-kit. El intento aislado de OpenCode 2.2.6 no completó el descubrimiento; la prueba posterior autorizada del 2026-11-29 confirmó agentes y parsing de permisos, no skills ni enforcement.
 
 Actualización 2026-11-28: [primer renderizador OpenCode V2](OPENCODE_ADAPTER.md), con golden files y permisos de delegación dentro del kit (D18). Descubrimiento, enforcement y versión mínima siguen sin certificación nativa. No instala ni modifica configuración real.
 
@@ -27,6 +27,21 @@ Un perfil nuevo de sandbox con denegación por defecto permitió únicamente el 
 El proceso de control terminó con código 134 (`SIGABRT`), sin stdout ni stderr y antes de validar esas condiciones. La operación concreta que provocó el aborto sigue desconocida. Se omitieron versión, ayuda, rutas y descubrimiento de OpenCode; no se ampliaron permisos ni se usaron modelos, credenciales o sesiones existentes. No quedaron procesos de la sonda activos.
 
 Para continuar se necesita un entorno aislado operativo y controles de contención aprobados. Descubrir agentes o inspeccionar permisos no demostraría por sí solo enforcement ni carga efectiva del harness. Las pruebas autenticadas conservan su autorización separada. El recorrido de lifecycle ya probado por la CLI no certifica estas capacidades nativas.
+
+### Prueba local autorizada — 2026-11-29
+
+**Descubrimiento de agentes confirmado; skills y enforcement siguen sin verificar.** El usuario seleccionó un proyecto local existente y autorizó ejecutar OpenCode con su configuración habitual, sin invocar modelos ni reutilizar sesiones. Este ensayo no fue aislado del entorno global y no sustituye la prueba de sandbox anterior.
+
+- Entorno observado: macOS 26.0.1 ARM64, Node 24.21.0 y `opencode v2.2.6`, usando el ejecutable directo de Homebrew, no el wrapper ambiental. `debug agents --standalone` inició un servidor privado y terminó con código 0.
+- Se compiló koard-kit 0.1.0 y se extrajo su paquete local producido por `npm pack --ignore-scripts`. La ejecución fuera del árbol fuente reutilizó `node_modules` mediante un enlace desde el temporal: demuestra contenido y ejecución del paquete, **no una instalación independiente de dependencias**. No hubo publicación ni cambios en las dependencias del proyecto de prueba.
+- PTY 40×160, selección explícita OpenCode/Project: setup con No predeterminado → 130; setup con Sí → 0 y nueve archivos administrados. Repetición → 0 sin cambios. Update con No → 130 y con Sí → 0 sin cambios porque catálogo y versión eran idénticos; no fue una prueba de migración entre versiones. Uninstall con No → 130; con Sí → 0 y eliminación de los nueve archivos y manifiesto. Repetición y operaciones canceladas conservaron bytes y mtime de los archivos administrados.
+- Antes de instalar y después de desinstalar, el listado nativo no contenía agentes `koard-*`. Durante la instalación aparecieron los cinco: `koard-orchestrator` como `primary`, y architect/developer/qa/reviewer como `subagent`. Las reglas nativas mostraron deny general de delegación y cuatro allows específicos únicamente en el orquestador. No se ejecutaron delegaciones: **parsing no equivale a enforcement**.
+- `opencode api --standalone get '/api/skill?location[directory]=<project>'` devolvió código 0, ubicación correcta y `data: []`. Una comprobación con logs debug tampoco mostró carga o rechazo de los cuatro nombres del kit. Las rutas y cabeceras instaladas son compatibles con la documentación; no se demostró su registro ni carga efectiva.
+- El código publicado de [Skill.list en v2.2.6](https://github.com/anomalyco/opencode/blob/v2.2.6/packages/core/src/skill.ts) enumera el registro; el [plugin de skills](https://github.com/anomalyco/opencode/blob/v2.2.6/packages/core/src/config/plugin/skill.ts) realiza descubrimiento y registro por separado. El [handler de skills](https://github.com/anomalyco/opencode/blob/v2.2.6/packages/server/src/handlers/skill.ts) no espera la activación de plugins; el [listado de agentes](https://github.com/anomalyco/opencode/blob/v2.2.6/packages/server/src/handlers/agent.ts) sí. El código permite observar registros vacíos durante la inicialización asíncrona, pero no demuestra que esa sea la causa del resultado observado.
+- Después de desinstalar se intentó comprobar esa secuencia en un mismo servidor temporal, ligado a loopback con puerto dinámico. La petición HTTP directa a agentes devolvió 401; una comprobación mediante el cliente nativo con `--server` también falló. No se modificó autenticación ni se buscaron credenciales para continuar. Ambos servidores temporales fueron detenidos. Las llamadas separadas con `--standalone` no constituyen prueba de ordenamiento dentro de una misma instancia.
+- El diff de archivos rastreados y los hashes de archivos sin seguimiento bajo `src` permanecieron iguales. No se ejecutó el backend. Apareció un directorio `.atl/` que no existía en el inventario inicial; se conservó sin atribuir su creación a un componente determinado. Uninstall conservó los directorios vacíos `.opencode` y `.koard-kit` por diseño.
+
+Pendiente: demostrar registro/carga de skills y harness, enforcement de delegación y compatibilidad independiente de configuración global. No se crearon ni retomaron sesiones mediante los comandos de prueba, ni se enviaron prompts a modelos. No se certifica el MVP, una versión mínima o soporte global.
 
 ## Destinos del MVP
 
