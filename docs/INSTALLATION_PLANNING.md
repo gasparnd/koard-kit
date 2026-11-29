@@ -1,6 +1,6 @@
 # Planificación de instalación
 
-Estado: contratos y planificación de solo lectura de la etapa 3, más un servicio interno de instalación inicial OpenCode. El wizard todavía no instala; update/uninstall y recuperación automática tras reiniciar siguen pendientes.
+Estado: contratos y planificación de la etapa 3, servicio de instalación inicial OpenCode y wizard limitado a OpenCode por proyecto con confirmación. Global desde CLI, update/uninstall y recuperación automática tras reiniciar siguen pendientes.
 
 ## Manifiesto y selección explícita
 
@@ -35,7 +35,7 @@ Devuelve `write`, `unchanged` o `conflict`; nunca escribe. Un plan `write` inclu
 - Marcadores duplicados, incompletos o anidados, cuerpos vacíos y cuerpos con marcadores reservados generan conflicto. Un bloque modificado o eliminado manualmente también genera conflicto.
 - El texto exterior se conserva exactamente. Bloques nuevos usan LF; se reconocen bloques CRLF y su reemplazo normaliza únicamente el bloque administrado. Retirarlo no elimina el archivo, aunque quede vacío.
 
-Las pruebas unitarias operan sobre strings en memoria; no leen ni escriben configuraciones reales. La CLI conserva sus limitaciones actuales de instalación, update y uninstall.
+Las pruebas unitarias operan sobre strings en memoria; no leen ni escriben configuraciones reales. Las pruebas de integración usan destinos temporales.
 
 ## Servicio inicial OpenCode
 
@@ -43,7 +43,17 @@ Las pruebas unitarias operan sobre strings en memoria; no leen ni escriben confi
 
 La preparación no escribe: devuelve `plan`, archivos generados, advertencias y `apply({ signal?, onProgress? })`. El plan público es una copia; modificarlo no cambia las operaciones retenidas. Los conflictos bloquean toda aplicación. `onProgress(path)` informa cada destino publicado; un error del observador también activa rollback. `AbortSignal` se comprueba antes de mutar y entre operaciones.
 
-Solo crea una instalación nueva o reconoce una repetición idéntica. Una instalación distinta, cambios de versión o de catálogo requieren update y se rechazan; no reemplaza, elimina ni adopta archivos preexistentes. No modifica `AGENTS.md`, configuración nativa ni bloques compartidos. La CLI sigue unavailable: el catálogo inicial se prueba con este servicio interno, pero faltan la integración pública y certificación nativa.
+Solo crea una instalación nueva o reconoce una repetición idéntica. Una instalación distinta, cambios de versión o de catálogo requieren update y se rechazan; no reemplaza, elimina ni adopta archivos preexistentes. No modifica `AGENTS.md`, configuración nativa ni bloques compartidos. La CLI conecta este servicio únicamente para OpenCode por proyecto (D23); falta certificación nativa.
+
+## Uso de setup desde la CLI
+
+Después de compilar con `npm run build`, ejecutar `node /ruta/al/paquete/dist/cli.js setup` desde el directorio de proyecto elegido, en una terminal interactiva. Seleccionar solamente OpenCode y alcance Project. Global, otras herramientas y selecciones mixtas se rechazan completas sin escribir. No hay modo no interactivo de instalación.
+
+El plan muestra raíz, versión, componentes, operaciones y rutas de manifiesto/journal, junto con advertencias de compatibilidad no verificada. Los conflictos bloquean antes de confirmar. La confirmación predeterminada es No: rechazarla o cancelarla devuelve 130 sin escribir; un error devuelve 1; instalación o repetición idéntica devuelve 0.
+
+El destino es el directorio actual explícito, no una raíz Git inferida. Se instalan nueve archivos bajo `.opencode/` y el manifiesto `.koard-kit/manifest.json`; las reglas se incorporan a los agentes y el harness se distribuye como skill. El servicio revalida el estado después de confirmar. No se modifica configuración ajena ni se elige agente predeterminado, modelo o credenciales.
+
+Update y uninstall siguen no disponibles. Una interrupción abrupta durante aplicación puede dejar recuperación pendiente; no hay recuperación automática tras reiniciar y no se debe borrar el journal para forzar otra instalación. La cancelación sin escrituras se garantiza antes de aplicar, no ante la terminación forzada del proceso.
 
 Antes de crear destinos, reserva exclusivamente `.koard-kit/pending.json`, con identificador de transacción y destinos/checksums. Su existencia, incluso si está incompleto, bloquea nuevas aplicaciones; no se borra por antigüedad. El manifiesto y journal usan una lectura de control separada con los mismos controles físicos del snapshot, sin permitir `.koard-kit` en outputs administrados.
 

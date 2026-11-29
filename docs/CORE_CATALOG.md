@@ -15,7 +15,7 @@ D21 permite una ronda de corrección y una nueva verificación, siempre dentro d
 
 `loadBundledCore()` lee una lista explícita de assets relativos al paquete y reutiliza `parseCore`; no descubre configuración, descarga contenido ni consulta HOME. La misma ruta relativa funciona desde `src/core` y `dist/core`. Errores de lectura o referencias inválidas rechazan la carga completa. `package.json` incluye `core/` y `THIRD_PARTY_NOTICES.md`, además de `dist/`.
 
-Las pruebas cargan el catálogo, generan OpenCode y lo instalan/reinstalan en un directorio temporal. No convierten las fixtures en assets de producción ni prueban el runtime. La CLI sigue sin instalar: su integración y smoke nativo requieren trabajo adicional. El paquete permanece privado; no se publicó ni instaló en configuración real.
+Las pruebas cargan el catálogo, generan OpenCode y lo instalan/reinstalan en un directorio temporal. No convierten las fixtures en assets de producción ni prueban el runtime. La CLI ofrece setup inicial OpenCode por proyecto con vista previa y confirmación (D23); el smoke nativo sigue pendiente. El paquete permanece privado; no se publicó ni instaló en configuración real durante las pruebas.
 
 Pendientes del catálogo completo: planning, system-design, architecture, clean-code, debugging, testing, refactoring, code-review, security; reglas de arquitectura, testing, dependencias, errores y mantenibilidad; harnesses bug-fixing y refactoring. Mantenerlos explícitamente pendientes, sin registrar skills inexistentes.
 

@@ -3,6 +3,7 @@ import { providers } from './setup/context.js';
 import type { SetupPrompts } from './setup/context.js';
 import { createSetupSteps } from './setup/steps.js';
 import { runWizard } from './setup/wizard.js';
+import { installProject } from './setup/install.js';
 
 export interface CliOptions {
   version: string;
@@ -10,6 +11,7 @@ export interface CliOptions {
   stderr(text: string): void;
   interactive: boolean;
   prompts: SetupPrompts;
+  cwd?: string;
 }
 
 export async function runCli(args: string[], options: CliOptions): Promise<number> {
@@ -17,7 +19,7 @@ export async function runCli(args: string[], options: CliOptions): Promise<numbe
   const program = new Command()
     .name('koard-kit')
     .usage('[options] [command]')
-    .description('Configure AI engineering tools. Installation is not available in this development build.')
+    .description('Configure AI engineering tools. Only OpenCode project setup is available; native compatibility is not verified.')
     .helpOption(false)
     .option('-h, --help', 'display help for command')
     .option('-V, --version', 'output the version number')
@@ -52,7 +54,7 @@ export async function runCli(args: string[], options: CliOptions): Promise<numbe
   }
 
   // Ordinary options let Commander validate all arguments before help/version exit.
-  addCommand('setup', 'Collect tools and scope interactively; no files are installed yet', async () => {
+  addCommand('setup', 'Preview and confirm initial OpenCode project installation (interactive)', async () => {
     if (!options.interactive) throw new Error('Setup requires an interactive terminal.');
     const result = await runWizard(createSetupSteps(options.prompts));
     if (result.status === 'cancelled') {
@@ -62,8 +64,10 @@ export async function runCli(args: string[], options: CliOptions): Promise<numbe
     }
     const labels = result.context.providers.map((id) => providers.find((provider) => provider.value === id)?.label ?? id);
     options.stdout(`Tools: ${labels.join(', ')}\nScope: ${result.context.scope}\n`);
-    options.stderr('Installation is not implemented yet. No files were changed.\n');
-    exitCode = 1;
+    if (result.context.scope !== 'project' || result.context.providers.length !== 1 || result.context.providers[0] !== 'opencode') {
+      throw new Error('Only OpenCode project installation is available. No files were changed.');
+    }
+    exitCode = await installProject(options);
   });
 
   for (const command of ['update', 'uninstall']) {

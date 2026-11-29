@@ -1,6 +1,6 @@
 # Primer incremento del adaptador OpenCode V2
 
-Estado: renderizador puro registrado internamente, probado con fixtures. Un [servicio interno](INSTALLATION_PLANNING.md#servicio-inicial-opencode) conecta generación con instalación inicial y manifiesto usando Core suministrado y raíces explícitas. La CLI no instala ni distribuye todavía un catálogo completo. No hay certificación de runtime ni compatibilidad V1.
+Estado: renderizador puro registrado internamente, probado con fixtures. Un [servicio interno](INSTALLATION_PLANNING.md#servicio-inicial-opencode) conecta generación con instalación inicial y manifiesto usando Core suministrado y raíces explícitas. La CLI instala el catálogo mínimo OpenCode por proyecto con confirmación (D23), no el catálogo completo. No hay certificación de runtime ni compatibilidad V1.
 
 ## Generación y destinos
 
@@ -47,7 +47,7 @@ La indicación de uso por el orquestador es un contrato de prompt, no una restri
 
 La fixture original `feature-development` demuestra objetivos, pasos, verificaciones y aprobaciones sin reintentos. El [catálogo real inicial](CORE_CATALOG.md) incorpora por separado el límite aprobado en D21/Q06. El catálogo completo de tres harnesses corresponde a la etapa 7. No se modifica `AGENTS.md` ni el registro de skills de este repositorio para registrar fixtures o assets distribuibles como skills activas de este checkout.
 
-Instalación y hooks se declaran no soportados. Agentes, skills, reglas, subagentes, delegación y permisos se declaran no verificados en runtime: los tests de bytes no sustituyen descubrimiento, cumplimiento del prompt ni enforcement real. La CLI conserva su comportamiento anterior y no instala.
+Instalación y hooks se declaran no soportados por el renderizador puro. El servicio separado implementa instalación inicial y la CLI lo usa para OpenCode por proyecto. Agentes, skills, reglas, subagentes, delegación y permisos se declaran no verificados en runtime: los tests de bytes no sustituyen descubrimiento, cumplimiento del prompt ni enforcement real.
 
 ## Evidencia
 

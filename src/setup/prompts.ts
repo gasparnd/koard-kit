@@ -1,8 +1,12 @@
-import { isCancel, multiselect, select } from '@clack/prompts';
+import { confirm, isCancel, multiselect, select } from '@clack/prompts';
 import { providers } from './context.js';
 import type { InstallationScope, Provider, SetupPrompts } from './context.js';
 
 export const terminalPrompts: SetupPrompts = {
+  async confirmInstallation() {
+    const result = await confirm({ message: 'Apply this installation plan?', initialValue: false });
+    return isCancel(result) ? null : result;
+  },
   async selectProviders() {
     const result = await multiselect<Provider>({
       message: 'Select tools to configure',

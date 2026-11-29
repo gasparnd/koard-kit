@@ -21,6 +21,7 @@ export interface SetupStep {
 export interface SetupPrompts {
   selectProviders(): Promise<Provider[] | null>;
   selectScope(): Promise<InstallationScope | null>;
+  confirmInstallation?(): Promise<boolean | null>;
 }
 
 export type SetupResult =

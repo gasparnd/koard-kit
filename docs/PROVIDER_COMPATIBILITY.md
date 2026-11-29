@@ -14,7 +14,7 @@ El 2026-11-28 se confirmó `opencode v2.2.6` del binario instalado por Homebrew,
 - `opencode debug agents --standalone` terminó con código 1 y stdout vacío: `EPERM: operation not permitted, posix_spawn` al intentar iniciar otro proceso OpenCode. No se redujeron las restricciones. La causa precisa dentro del sandbox no se determinó.
 - No quedó demostrado descubrimiento, parsing nativo, modos, permisos, carga de skills ni enforcement. El fallo previo al descubrimiento no demuestra incompatibilidad del catálogo. No se ejecutó la variante global ni llamadas a modelos.
 
-Siguiente comprobación pendiente: establecer un mecanismo de inspección nativa que respete el aislamiento autorizado. La generación e instalación aisladas no sustituyen esa evidencia; la CLI sigue sin instalar.
+Siguiente comprobación pendiente: establecer un mecanismo de inspección nativa que respete el aislamiento autorizado. La generación e instalación aisladas no sustituyen esa evidencia. D23 permite continuar con setup OpenCode por proyecto desde CLI, mostrando esta limitación antes de confirmar.
 
 ## Destinos del MVP
 

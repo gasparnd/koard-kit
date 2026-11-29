@@ -35,7 +35,7 @@ La misma palabra puede identificar un agente y una skill; la categoría desambig
 
 Cada capacidad contiene `status` (`supported`, `unsupported`, `unverified`) y `reason`; puede incluir `minimumVersion` y `documentation`. Para cada alcance se declaran instalación, agentes personalizados, skills, subagentes, delegación nativa, reglas, hooks y permisos.
 
-`createAdapterRegistry(adapters)` rechaza IDs vacíos o duplicados, lista en orden estable y falla explícitamente ante IDs desconocidos. No está limitado a los cuatro IDs del wizard. `createDefaultAdapterRegistry()` registra el renderizador OpenCode; no conecta todavía el selector de la CLI con una instalación real. El renderizador admite reglas directas en agentes y harnesses como skills bajo demanda; rechaza relaciones no implementadas y colisiones de destinos, y no anuncia capacidades nativas certificadas.
+`createAdapterRegistry(adapters)` rechaza IDs vacíos o duplicados, lista en orden estable y falla explícitamente ante IDs desconocidos. No está limitado a los cuatro IDs del wizard. `createDefaultAdapterRegistry()` registra el renderizador OpenCode; la CLI conecta únicamente OpenCode por proyecto mediante el servicio de instalación. El renderizador admite reglas directas en agentes y harnesses como skills bajo demanda; rechaza relaciones no implementadas y colisiones de destinos, y no anuncia capacidades nativas certificadas.
 
 Las interfaces readonly y la ausencia de I/O son contratos de implementación, no un sandbox que pueda impedir efectos laterales de código JavaScript arbitrario. El planificador valida rutas, colisiones y ownership; la futura instalación debe comprobar además capacidades y revalidar antes de escribir. Un `GeneratedFile` por sí solo no autoriza escritura.
 

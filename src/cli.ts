@@ -11,4 +11,5 @@ process.exitCode = await runCli(process.argv.slice(2), {
   stderr: (text) => { process.stderr.write(text); },
   interactive: Boolean(process.stdin.isTTY && process.stdout.isTTY),
   prompts: terminalPrompts,
+  cwd: process.cwd(),
 });

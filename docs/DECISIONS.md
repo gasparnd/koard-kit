@@ -41,6 +41,10 @@ Aprobada con “si”: “una ronda de corrección dentro del alcance aprobado y
 
 Aprobada con “si” a usar la versión instalada de OpenCode como primera referencia, con pruebas aisladas, sin tocar configuración real ni usar credenciales. El binario confirmó `opencode v2.2.6` en macOS ARM. Es una versión objetivo de prueba, no una versión mínima certificada. El smoke quedó bloqueado antes del descubrimiento bajo el sandbox; ver [evidencia y límites](PROVIDER_COMPATIBILITY.md#prueba-aislada-de-opencode-226). Q02 sigue pendiente para certificación y demás runtimes.
 
+### D23 — CLI inicial limitada a OpenCode por proyecto
+
+Aprobada con “Si” a conectar `setup` solo para OpenCode por proyecto, con vista previa y confirmación, dejando global y demás herramientas explícitamente no disponibles. Una selección mixta se rechaza completa, sin instalar el subconjunto soportado. La validación nativa sigue pendiente; continuar la integración no equivale a certificarla. Update y uninstall siguen fuera de este incremento.
+
 ## Pendientes antes de implementar
 
 Resolver cada punto antes de la etapa que dependa de él; no requiere decidir detalles de publicación para empezar a diseñar tests locales.

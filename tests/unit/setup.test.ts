@@ -62,7 +62,7 @@ test('reports collected choices without claiming installation success', async ()
   expect(code).toBe(1);
   expect(stdout.mock.calls.flat().join('')).toContain('Tools: Codex, OpenCode');
   expect(stdout.mock.calls.flat().join('')).toContain('Scope: project');
-  expect(stderr).toHaveBeenCalledWith('Installation is not implemented yet. No files were changed.\n');
+  expect(stderr).toHaveBeenCalledWith('Only OpenCode project installation is available. No files were changed.\n');
 });
 
 test.each(['selectProviders', 'selectScope'] as const)('returns cancellation exit code from %s', async (step) => {

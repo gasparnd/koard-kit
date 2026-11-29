@@ -86,4 +86,8 @@ Evidencia: RED 8 → GREEN 8, regresión de reemplazo externo RED → GREEN y fa
 
 Quinto incremento: [catálogo mínimo real](CORE_CATALOG.md) para el flujo de features: cinco roles, tres skills, tres reglas y un harness. Loader de assets del paquete reutiliza el parser; integración aislada con generación e instalación. Q06 resuelta en D21: una corrección y una nueva comprobación, luego bloqueo si vuelve a fallar. Las fixtures anteriores conservan sus casos de prueba y no son el catálogo.
 
-Pendientes: completar el catálogo aprobado, resolución global automática, instalación desde CLI, reemplazo/eliminación y recuperación automática tras reiniciar, y smoke nativo con versión registrada. Las capacidades de runtime siguen no verificadas. Estos incrementos no completan la etapa 4 ni el MVP.
+Sexto incremento (D23): setup interactivo OpenCode por proyecto con catálogo real, vista previa, advertencias y confirmación negativa por defecto. Rechaza global, otras herramientas y selecciones mixtas antes de escribir. Reutiliza el servicio para conflictos, revalidación, manifiesto y repetición idéntica; no cambia el instalador.
+
+Evidencia: RED 9 → GREEN 18 en pruebas focalizadas; 243 tests, tipos y build pasan. Verificación independiente: 24 sondas, nueve diferenciales de comandos y cuatro comparaciones de ayuda frente a `dbf39dc`. PTY aislado con dimensiones explícitas confirma No por defecto → 130 sin archivos, Sí → instalación 0 y repetición → sin cambios 0. Los fallos iniciales de preparación de probes/PTY se corrigieron sin cambios funcionales; no son evidencia de fallos del producto. Esta prueba CLI no certifica el runtime OpenCode.
+
+Pendientes: completar el catálogo aprobado, resolución global automática, demás herramientas desde CLI, reemplazo/eliminación y recuperación automática tras reiniciar, y smoke nativo con versión registrada. Las capacidades de runtime siguen no verificadas. Estos incrementos no completan la etapa 4 ni el MVP.
