@@ -43,7 +43,7 @@ Las pruebas unitarias operan sobre strings en memoria; no leen ni escriben confi
 
 La preparación no escribe: devuelve `plan`, archivos generados, advertencias y `apply({ signal?, onProgress? })`. El plan público es una copia; modificarlo no cambia las operaciones retenidas. Los conflictos bloquean toda aplicación. `onProgress(path)` informa cada destino publicado; un error del observador también activa rollback. `AbortSignal` se comprueba antes de mutar y entre operaciones.
 
-Solo crea una instalación nueva o reconoce una repetición idéntica. Una instalación distinta, cambios de versión o de catálogo requieren update y se rechazan; no reemplaza, elimina ni adopta archivos preexistentes. No modifica `AGENTS.md`, configuración nativa ni bloques compartidos. La CLI sigue unavailable porque no hay catálogo distribuible ni certificación nativa.
+Solo crea una instalación nueva o reconoce una repetición idéntica. Una instalación distinta, cambios de versión o de catálogo requieren update y se rechazan; no reemplaza, elimina ni adopta archivos preexistentes. No modifica `AGENTS.md`, configuración nativa ni bloques compartidos. La CLI sigue unavailable: el catálogo inicial se prueba con este servicio interno, pero faltan la integración pública y certificación nativa.
 
 Antes de crear destinos, reserva exclusivamente `.koard-kit/pending.json`, con identificador de transacción y destinos/checksums. Su existencia, incluso si está incompleto, bloquea nuevas aplicaciones; no se borra por antigüedad. El manifiesto y journal usan una lectura de control separada con los mismos controles físicos del snapshot, sin permitir `.koard-kit` en outputs administrados.
 

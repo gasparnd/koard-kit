@@ -20,6 +20,10 @@ These are representative test fixtures, not an installed agent catalog.
 The harness fixture in `tests/fixtures/opencode/harnesses/feature-development.md`
 also adapts the pinned routing and worker guidance into an original, bounded
 workflow example, without automatic commits, retry machinery, or runtime services.
+The production subset in `core/` adapts the same pinned methodology and the
+worker, explorer, and verifier contracts under `internal/assets/opencode/agents/`
+into koard-kit's five roles, common rules, three skills, and feature harness.
+It excludes upstream infrastructure and automatic delivery authorization.
 The MIT notice below applies to this adapted material. Future substantial
 adaptations must also identify their source files and retain applicable notices.
 No affiliation or endorsement is implied.

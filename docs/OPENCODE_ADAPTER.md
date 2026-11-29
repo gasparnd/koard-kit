@@ -45,7 +45,7 @@ Los harnesses pueden referenciar agentes y skills existentes, sin incluir sus cu
 
 La indicación de uso por el orquestador es un contrato de prompt, no una restricción nativa de lectura: no se agregan permisos `skill` ni se garantiza ocultación a otros agentes. Cargar un harness no autoriza cambios ni obliga a recorrer todos los roles. No hay motor de ejecución, precarga permanente del cuerpo, selección de modelos ni nueva configuración.
 
-La fixture `feature-development` demuestra objetivos, pasos, verificaciones y aprobaciones. Detiene ante un check fallido, sin reintentos automáticos; no resuelve Q06 ni constituye el catálogo de producción. El catálogo completo de tres harnesses corresponde a la etapa 7. No se modifica `AGENTS.md` ni el registro de skills de este repositorio para registrar fixtures como skills activas.
+La fixture original `feature-development` demuestra objetivos, pasos, verificaciones y aprobaciones sin reintentos. El [catálogo real inicial](CORE_CATALOG.md) incorpora por separado el límite aprobado en D21/Q06. El catálogo completo de tres harnesses corresponde a la etapa 7. No se modifica `AGENTS.md` ni el registro de skills de este repositorio para registrar fixtures o assets distribuibles como skills activas de este checkout.
 
 Instalación y hooks se declaran no soportados. Agentes, skills, reglas, subagentes, delegación y permisos se declaran no verificados en runtime: los tests de bytes no sustituyen descubrimiento, cumplimiento del prompt ni enforcement real. La CLI conserva su comportamiento anterior y no instala.
 

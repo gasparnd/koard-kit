@@ -33,6 +33,10 @@ Aprobada con “perfecto, sigamos con la inrofporacion del prompt. Basase en com
 
 Aprobada con “Si” a la propuesta de representar harnesses como skills cargadas por el orquestador cuando la tarea corresponda. Definen objetivo, pasos, verificaciones y aprobaciones; sin pipeline obligatorio de especialistas, motor de ejecución ni cuerpos precargados permanentemente. OpenCode usa IDs `koard-harness-<name>` y rechaza colisiones con skills. La representación no resuelve los reintentos Q06 ni certifica carga nativa; el catálogo completo sigue en etapa 7.
 
+### D21 — Correcciones acotadas de verificación (Q06)
+
+Aprobada con “si”: “una ronda de corrección dentro del alcance aprobado y una nueva comprobación. Si sigue fallando, detener esa tarea y presentar el bloqueo, sin ciclos indefinidos”. Aplica a la verificación del resultado implementado, no al RED esperado de TDD. No amplía alcance ni permisos; una comprobación no disponible o una acción denegada no autoriza reintentos indefinidos. Q06 queda resuelta para los harnesses del catálogo.
+
 ## Pendientes antes de implementar
 
 Resolver cada punto antes de la etapa que dependa de él; no requiere decidir detalles de publicación para empezar a diseñar tests locales.
@@ -40,7 +44,6 @@ Resolver cada punto antes de la etapa que dependa de él; no requiere decidir de
 | ID | Decisión pendiente | Propuesta o evidencia | Bloquea |
 | --- | --- | --- | --- |
 | Q02 | Versión/harness objetivo de VS Code y mínimos de runtimes | La documentación actual no equivale a validación en versiones instaladas | Certificación de adaptadores |
-| Q06 | Límite de reintentos y validaciones por harness | Reintentos finitos y bloqueo explicado; no copiar toda la máquina RDD | Harnesses |
 | Q07 | Plataformas de distribución iniciales | macOS para Homebrew; confirmar alcance de Linux/Windows y pruebas NPM | CI y distribución |
 | Q08 | Identidad NPM/GitHub/tap y consulta de versiones | No asumir disponibilidad del nombre ni cuentas; chequeo remoto informativo y tolerante a falta de red | Publicación y aviso de actualización |
 

@@ -84,4 +84,6 @@ Cuarto incremento: servicio interno de instalación inicial OpenCode con Core y 
 
 Evidencia: RED 8 → GREEN 8, regresión de reemplazo externo RED → GREEN y fallo de publicación del manifiesto RED → GREEN. Verificación independiente detectó ese último bloqueo: el temporal de control usaba el lector de archivos administrados; se corrigió con allowlist de temporales y recheck limitado exitoso. Sin bloqueadores pendientes dentro del alcance inicial; recuperación automática y prueba nativa siguen pendientes.
 
-Pendientes: catálogo de harnesses y reintentos Q06, resolución global automática, instalación desde CLI, reemplazo/eliminación y recuperación automática tras reiniciar, y smoke nativo con versión registrada. Las capacidades de runtime siguen no verificadas. Estos incrementos no completan la etapa 4 ni el MVP.
+Quinto incremento: [catálogo mínimo real](CORE_CATALOG.md) para el flujo de features: cinco roles, tres skills, tres reglas y un harness. Loader de assets del paquete reutiliza el parser; integración aislada con generación e instalación. Q06 resuelta en D21: una corrección y una nueva comprobación, luego bloqueo si vuelve a fallar. Las fixtures anteriores conservan sus casos de prueba y no son el catálogo.
+
+Pendientes: completar el catálogo aprobado, resolución global automática, instalación desde CLI, reemplazo/eliminación y recuperación automática tras reiniciar, y smoke nativo con versión registrada. Las capacidades de runtime siguen no verificadas. Estos incrementos no completan la etapa 4 ni el MVP.

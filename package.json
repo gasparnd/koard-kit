@@ -12,7 +12,9 @@
     "koard-kit": "dist/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "core",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

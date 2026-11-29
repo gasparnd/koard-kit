@@ -63,7 +63,7 @@ El tamaño por sí solo no obliga a delegar. Un agente delegado recibe alcance, 
 
 TDD aplicable: ejecutar una prueba que falle por la causa esperada (RED), implementar lo mínimo (GREEN), refactorizar conservando pruebas verdes. Proteger el comportamiento existente afectado. Si no existe una prueba significativa ejecutable, explicar la excepción y usar comprobaciones proporcionales; nunca inventar RED ni resultados.
 
-Los harnesses definen reintentos acotados y puntos de aprobación; el límite numérico queda pendiente. Hooks o permisos nativos pueden reforzar controles donde se verifiquen, pero no se construye un motor para imponer el protocolo.
+Los harnesses definen puntos de aprobación y aplican D21: una ronda de corrección dentro del alcance aprobado y una nueva comprobación; si vuelve a fallar, detener la tarea y presentar el bloqueo. No confundir el RED esperado de TDD con un fallo de verificación final. Hooks o permisos nativos pueden reforzar controles donde se verifiquen, pero no se construye un motor para imponer el protocolo.
 
 ## Seguridad del ciclo de vida
 
