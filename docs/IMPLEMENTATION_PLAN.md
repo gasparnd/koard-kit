@@ -90,4 +90,10 @@ Sexto incremento (D23): setup interactivo OpenCode por proyecto con catálogo re
 
 Evidencia: RED 9 → GREEN 18 en pruebas focalizadas; 243 tests, tipos y build pasan. Verificación independiente: 24 sondas, nueve diferenciales de comandos y cuatro comparaciones de ayuda frente a `dbf39dc`. PTY aislado con dimensiones explícitas confirma No por defecto → 130 sin archivos, Sí → instalación 0 y repetición → sin cambios 0. Los fallos iniciales de preparación de probes/PTY se corrigieron sin cambios funcionales; no son evidencia de fallos del producto. Esta prueba CLI no certifica el runtime OpenCode.
 
-Pendientes: completar el catálogo aprobado, resolución global automática, demás herramientas desde CLI, reemplazo/eliminación y recuperación automática tras reiniciar, y smoke nativo con versión registrada. Las capacidades de runtime siguen no verificadas. Estos incrementos no completan la etapa 4 ni el MVP.
+Pendientes: completar el catálogo aprobado, resolución global automática, demás herramientas desde CLI, update y recuperación automática tras reiniciar, y smoke nativo con versión registrada. Las capacidades de runtime siguen no verificadas. Estos incrementos no completan la etapa 4 ni el MVP.
+
+## Etapa 5: uninstall inicial
+
+D24 incorpora desinstalación OpenCode por proyecto con selección explícita, plan, confirmación negativa por defecto, manifiesto y journal de recuperación. Los conflictos bloquean toda la operación; archivos ajenos y directorios se conservan. Update, global y recuperación automática siguen pendientes. Pruebas iniciales: RED 8 → GREEN 8 del servicio y RED 4 → GREEN 4 de CLI; suite de 255 tests, tipos y build pasan antes de verificación independiente.
+
+Verificación independiente: 34 sondas, tres escenarios PTY y nueve diferenciales. Detectó un cambio de permisos durante aplicación que no se contrastaba antes del borrado; regresión RED → GREEN, comparación de permisos añadida y recheck limitado aprobado. Resultado final: 256 tests, tipos y build pasan; S1–S4 verificados sin bloqueos pendientes. Sin instalación ni desinstalación en configuraciones reales.

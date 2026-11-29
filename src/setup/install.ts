@@ -12,7 +12,7 @@ export async function installProject(options: CliOptions): Promise<number> {
   });
   options.stdout(`Project: ${options.cwd}\nVersion: ${options.version}\n`);
   options.stdout(`Components: ${core.agents.length} agents, ${core.skills.length} skills, ${core.rules.length} embedded rules, ${core.harnesses.length} harness\n`);
-  options.stderr('Native OpenCode compatibility is not verified. Global setup, other tools, update and uninstall are unavailable.\n');
+  options.stderr('Native OpenCode compatibility is not verified. Global setup, other tools and update are unavailable.\n');
   for (const warning of prepared.warnings) options.stderr(`Warning: ${warning}\n`);
   for (const conflict of prepared.plan.conflicts) options.stderr(`Conflict: ${conflict.path}: ${conflict.reason}\n`);
   if (prepared.plan.conflicts.length) return 1;

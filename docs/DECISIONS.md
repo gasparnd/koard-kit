@@ -45,6 +45,10 @@ Aprobada con “si” a usar la versión instalada de OpenCode como primera refe
 
 Aprobada con “Si” a conectar `setup` solo para OpenCode por proyecto, con vista previa y confirmación, dejando global y demás herramientas explícitamente no disponibles. Una selección mixta se rechaza completa, sin instalar el subconjunto soportado. La validación nativa sigue pendiente; continuar la integración no equivale a certificarla. Update y uninstall siguen fuera de este incremento.
 
+### D24 — Uninstall seguro por proyecto
+
+Aprobado con “Dale” a implementar `uninstall` seguro de OpenCode por proyecto: vista previa, confirmación y eliminación únicamente de archivos propios sin modificaciones, preservando lo ajeno. Se exige selección explícita de herramienta y alcance. Un conflicto bloquea toda la operación, sin forzar ni retirar un subconjunto; global y demás herramientas siguen fuera de este incremento.
+
 ## Pendientes antes de implementar
 
 Resolver cada punto antes de la etapa que dependa de él; no requiere decidir detalles de publicación para empezar a diseñar tests locales.

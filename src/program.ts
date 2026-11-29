@@ -4,6 +4,7 @@ import type { SetupPrompts } from './setup/context.js';
 import { createSetupSteps } from './setup/steps.js';
 import { runWizard } from './setup/wizard.js';
 import { installProject } from './setup/install.js';
+import { uninstallProject } from './setup/uninstall.js';
 
 export interface CliOptions {
   version: string;
@@ -19,7 +20,7 @@ export async function runCli(args: string[], options: CliOptions): Promise<numbe
   const program = new Command()
     .name('koard-kit')
     .usage('[options] [command]')
-    .description('Configure AI engineering tools. Only OpenCode project setup is available; native compatibility is not verified.')
+    .description('Configure AI engineering tools. OpenCode project setup and uninstall are available; native compatibility is not verified.')
     .helpOption(false)
     .option('-h, --help', 'display help for command')
     .option('-V, --version', 'output the version number')
@@ -70,8 +71,22 @@ export async function runCli(args: string[], options: CliOptions): Promise<numbe
     exitCode = await installProject(options);
   });
 
-  for (const command of ['update', 'uninstall']) {
-    addCommand(command, `${command === 'update' ? 'Update' : 'Remove'} managed configuration (not implemented yet)`, () => {
+  addCommand('uninstall', 'Preview and confirm removal of unchanged OpenCode project files (interactive)', async () => {
+    if (!options.interactive) throw new Error('Uninstall requires an interactive terminal.');
+    const result = await runWizard(createSetupSteps(options.prompts));
+    if (result.status === 'cancelled') {
+      options.stderr('Uninstall cancelled. No files were changed.\n');
+      exitCode = 130;
+      return;
+    }
+    if (result.context.scope !== 'project' || result.context.providers.length !== 1 || result.context.providers[0] !== 'opencode') {
+      throw new Error('Only OpenCode project uninstallation is available. No files were changed.');
+    }
+    exitCode = await uninstallProject(options);
+  });
+
+  for (const command of ['update']) {
+    addCommand(command, 'Update managed configuration (not implemented yet)', () => {
       options.stderr(`${command} is not implemented yet. No files were changed.\n`);
       exitCode = 1;
     });

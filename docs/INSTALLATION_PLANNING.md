@@ -1,6 +1,6 @@
 # Planificación de instalación
 
-Estado: contratos y planificación de la etapa 3, servicio de instalación inicial OpenCode y wizard limitado a OpenCode por proyecto con confirmación. Global desde CLI, update/uninstall y recuperación automática tras reiniciar siguen pendientes.
+Estado: planificación, instalación inicial y desinstalación OpenCode por proyecto con confirmación. Global desde CLI, update y recuperación automática tras reiniciar siguen pendientes.
 
 ## Manifiesto y selección explícita
 
@@ -53,7 +53,7 @@ El plan muestra raíz, versión, componentes, operaciones y rutas de manifiesto/
 
 El destino es el directorio actual explícito, no una raíz Git inferida. Se instalan nueve archivos bajo `.opencode/` y el manifiesto `.koard-kit/manifest.json`; las reglas se incorporan a los agentes y el harness se distribuye como skill. El servicio revalida el estado después de confirmar. No se modifica configuración ajena ni se elige agente predeterminado, modelo o credenciales.
 
-Update y uninstall siguen no disponibles. Una interrupción abrupta durante aplicación puede dejar recuperación pendiente; no hay recuperación automática tras reiniciar y no se debe borrar el journal para forzar otra instalación. La cancelación sin escrituras se garantiza antes de aplicar, no ante la terminación forzada del proceso.
+Update sigue no disponible. Una interrupción abrupta durante aplicación puede dejar recuperación pendiente; no hay recuperación automática tras reiniciar y no se debe borrar el journal para forzar otra instalación. La cancelación sin escrituras se garantiza antes de aplicar, no ante la terminación forzada del proceso.
 
 Antes de crear destinos, reserva exclusivamente `.koard-kit/pending.json`, con identificador de transacción y destinos/checksums. Su existencia, incluso si está incompleto, bloquea nuevas aplicaciones; no se borra por antigüedad. El manifiesto y journal usan una lectura de control separada con los mismos controles físicos del snapshot, sin permitir `.koard-kit` en outputs administrados.
 
@@ -62,3 +62,13 @@ Cada archivo se escribe y sincroniza en un temporal vecino, y se publica mediant
 Ante error/cancelación, se retiran solo creaciones cuya identidad y contenido siguen verificables y directorios propios vacíos. Si todo se revierte, se elimina la reserva; puede quedar el directorio de control vacío. Si hay cambios externos, rollback incompleto o caída abrupta, conserva evidencia y bloquea con recuperación pendiente. Tras publicar el manifiesto, un fallo de limpieza también mantiene el bloqueo: no revierte una instalación ya comprometida. No hay comando de recuperación automática; no borrar manualmente el journal para saltarse el bloqueo sin inspección.
 
 Límites: exclusión cooperativa entre instancias del kit, no sandbox ante reemplazos hostiles de ancestros. No hay atomicidad multiarchivo ni garantía de recuperación ante pérdida de energía. La publicación requiere enlaces duros locales y `O_NOFOLLOW`; plataformas sin este flag se rechazan. No se certifican filesystems de red ni Windows/Linux. Ver [flags y enlaces de Node 24](https://nodejs.org/docs/latest-v24.x/api/fs.html). Tests aislados en macOS no prueban descubrimiento ni enforcement OpenCode.
+
+## Uninstall OpenCode por proyecto
+
+Ejecutar `node /ruta/al/paquete/dist/cli.js uninstall` desde el proyecto en una terminal interactiva. Seleccionar exclusivamente OpenCode y Project; no se infiere la selección del manifiesto. La vista previa enumera los archivos y el manifiesto que se retirarán. La confirmación predeterminada es No. Cancelación/rechazo devuelve 130; éxito 0; conflicto o fallo 1. Sin manifiesto se informa error; no se adivinan archivos para eliminar.
+
+`prepareOpenCodeUninstallation({ root, scope, tools })` reutiliza el parser, planificador y snapshots. Solo acepta un manifiesto completo de OpenCode por proyecto, ownership de archivo y destinos `koard-*` bajo `.opencode/agents/` o `.opencode/skills/`. No soporta bloques compartidos ni manifiestos de varias herramientas. Un archivo faltante, modificado, enlazado o una ruta insegura bloquea el plan entero.
+
+Antes de borrar se reserva `.koard-kit/pending.json` de forma exclusiva y se sincronizan copias de contenido, permisos y manifiesto para recuperación. Se revalidan manifiesto, journal, checksums e identidad entre operaciones. El manifiesto se retira al final; ante fallo previo se restauran archivos retirados mediante creación exclusiva, nunca sobrescribiendo contenido que haya aparecido. Si no puede restaurar o limpiar con seguridad, queda recuperación pendiente y se bloquean nuevas operaciones. El journal puede contener los prompts instalados: mantener sus permisos restrictivos y no compartirlo sin revisión.
+
+Se conservan todos los directorios, incluso vacíos, y archivos ajenos. No hay borrado recursivo, opción force ni limpieza automática de evidencia. Los límites de concurrencia y pérdida de energía del servicio inicial también aplican aquí: no es una transacción atómica ni protege contra reemplazos hostiles entre comprobación y syscall. La recuperación tras reiniciar sigue siendo manual.
