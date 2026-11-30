@@ -4,14 +4,15 @@ Kit liviano de ingeniería asistida por IA. Su objetivo es generar agentes, skil
 
 ## Estado actual
 
-**Fundamentos de la CLI en desarrollo; todavía no instala configuraciones.**
+**Setup, update y uninstall disponibles por proyecto para OpenCode o Codex, una herramienta por instalación.** La ejecución nativa completa todavía no está certificada.
 
 - `--help`, `--version` y ayuda por comando disponibles.
 - `setup` permite elegir varias herramientas y alcance global/proyecto en una terminal interactiva.
-- El wizard recopila opciones, pero termina con código 1 indicando que la instalación aún no está implementada.
-- `update` y `uninstall` informan la misma limitación sin modificar archivos.
+- Global, otras herramientas y selecciones mixtas se rechazan sin escribir. No se puede agregar Codex a un manifiesto existente de OpenCode ni viceversa.
+- Los tres comandos muestran un plan y requieren confirmación, negativa por defecto. Un conflicto bloquea toda la operación.
+- `update` usa el catálogo incluido, sin descargas ni autoactualización del ejecutable. `uninstall` elimina solo archivos administrados sin cambios manuales y conserva directorios y contenido ajeno.
 - No hay publicación NPM/Homebrew ni compatibilidad certificada con runtimes todavía.
-- El parser del Core y el registro de adaptadores ya tienen contratos y pruebas con fixtures. No hay catálogo de agentes ni adaptadores nativos instalables todavía; ver [formato del Core](docs/CORE_FORMAT.md).
+- El catálogo mínimo contiene cinco roles, tres skills, tres reglas y un harness; ver [formato del Core](docs/CORE_FORMAT.md).
 
 ## Desarrollo local
 
@@ -32,9 +33,12 @@ node dist/cli.js setup
 
 En `setup`, seleccionar herramientas con espacio y confirmar con Enter; elegir el alcance con las flechas y Enter. Ctrl+C cancela. Si stdin o stdout no son una terminal, el comando falla explícitamente en lugar de quedar esperando.
 
+Ejecutar desde el proyecto de destino. Elegir **Codex → Project** u **OpenCode → Project**, revisar las rutas y confirmar. `update` y `uninstall` vuelven a pedir herramienta y alcance; no los deducen del manifiesto. Codex usa `.codex/agents` y `.agents/skills`, incluyendo la entrada explícita `$koard-orchestrator`. No se modifica `AGENTS.md`, configuración compartida, modelos, confianza del proyecto ni credenciales. Ver [límites de Codex](docs/CODEX_ADAPTER.md).
+
 | Resultado | Código de salida |
 | --- | --- |
 | Ayuda o versión | 0 |
+| Operación completada o instalación sin cambios | 0 |
 | Argumentos inválidos, error o funcionalidad aún no implementada | 1 |
 | Cancelación del wizard | 130 |
 
@@ -42,7 +46,7 @@ Los pasos se registran en `src/setup/steps.ts`; `runWizard` los ejecuta secuenci
 
 ## Límites de seguridad
 
-Esta entrega no escribe en configuraciones globales ni de proyecto. Los tests usan directorios temporales y variables de entorno aisladas. El proyecto usa la [licencia MIT](LICENSE) y el paquete permanece privado hasta autorizar su publicación; no se copió contenido sustancial de Gentle AI en el código. Al reutilizarlo, se conservarán sus avisos de copyright y licencia.
+Las escrituras de proyecto requieren confirmar el plan. Los tests usan directorios temporales; no necesitan cuentas, modelos ni credenciales. Los checksums, revalidación y journal protegen el ciclo de vida; una recuperación pendiente bloquea nuevas operaciones y no se resuelve automáticamente. El proyecto usa la [licencia MIT](LICENSE), conserva los [avisos de terceros](THIRD_PARTY_NOTICES.md) y el paquete permanece privado hasta autorizar su publicación.
 
 Los destinos previstos son Codex, Claude Code, Copilot en VS Code y OpenCode. Usar Copilot como proveedor de OpenCode no requiere otro adaptador.
 

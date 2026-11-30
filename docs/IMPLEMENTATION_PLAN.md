@@ -118,6 +118,8 @@ La prueba fue acotada mediante permisos temporales, sin shell, edición ni herra
 
 ## Adaptador Codex: generación inicial — 2026-11-30
 
+Actualización D27: se habilita el ciclo de vida por proyecto para una única herramienta, con servicios transaccionales compartidos y wrappers OpenCode preservados. Pruebas y progreso en `odd/tasks/codex-project-lifecycle.md`; no habilita combinaciones, alcance global ni certificación nativa. El historial de generación y pruebas parciales sigue abajo.
+
 D26 autoriza la entrada mediante skill explícita y límites de delegación por instrucciones. El [renderizador por proyecto](CODEX_ADAPTER.md) produce cuatro roles, la skill de orquestación y skills/harnesses del Core sin escritura ni cambios en servicios o CLI. La validación nativa y el alcance global siguen pendientes; no se cierra la etapa 6. CI permanece diferida por decisión del usuario.
 
 El intento nativo aislado posterior quedó bloqueado antes del descubrimiento: tanto el ejecutable con `--version` como un control `/usr/bin/true` terminaron con señal 6 bajo Seatbelt estricto. No se inició el servidor, no se usaron credenciales ni inferencia y no se ampliaron permisos. [Evidencia y límites](CODEX_ADAPTER.md#intento-aislado--2026-11-30).

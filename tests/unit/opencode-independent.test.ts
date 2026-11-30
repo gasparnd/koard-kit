@@ -61,7 +61,7 @@ test('rejection is exact and preserves inputs', () => {
 
 test('examples use explicit roots, registry and honest capabilities', () => {
   expect(createDefaultAdapterRegistry().get('opencode')).toBe(adapter);
-  expect(createDefaultAdapterRegistry().list().map(a => a.id)).toEqual(['opencode']);
+  expect(createDefaultAdapterRegistry().list().map(a => a.id)).toEqual(['codex', 'opencode']);
   expect(openCodeRoot('project', { project: '/isolated/project' })).toBe('/isolated/project/.opencode');
   expect(openCodeRoot('global', { globalConfig: '/isolated/config/opencode' })).toBe('/isolated/config/opencode');
   for (const root of [undefined, '', 'relative', '/a/../b', '/a\n']) expect(() => openCodeRoot('global', root === undefined ? {} : { globalConfig: root })).toThrowError(new Error('Expected an explicit normalized absolute root.'));

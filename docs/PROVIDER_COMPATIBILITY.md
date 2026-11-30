@@ -70,6 +70,8 @@ Pendientes: prueba negativa de delegación, carga de las otras skills, evaluaci�
 
 ## Codex 0.149.0 — adaptación aceptada
 
+Actualización D27: setup/update/uninstall por proyecto quedan habilitados para selección única de Codex mediante servicios compartidos, sin autenticación ni modelos. No habilita global ni mezcla con OpenCode; ejecución efectiva y delegación siguen sin verificar. El estado de renderizador sin CLI indicado en el historial siguiente corresponde al incremento anterior.
+
 El 2026-11-30 se verificaron versión y ayuda del binario local, sin inferencia. D26 acepta `$koard-orchestrator` como skill explícita y cuatro roles especialistas; “no delegar” es una instrucción, no una restricción nativa por rol. El [renderizador de proyecto](CODEX_ADAPTER.md) no modifica configuración compartida ni está habilitado en la CLI. Las pruebas aisladas confirmaron el [descubrimiento de las cinco skills](CODEX_ADAPTER.md#descubrimiento-nativo-de-skills--2026-11-30) y el [descubrimiento y parseo de los cuatro roles](CODEX_ADAPTER.md#descubrimiento-y-parseo-de-especialistas--2026-11-30), no su ejecución. Aplicación de instrucciones, política de invocación y delegación siguen sin verificar; no se certifica una versión mínima.
 
 ## Destinos del MVP

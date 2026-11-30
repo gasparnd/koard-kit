@@ -21,7 +21,7 @@ export async function runCli(args: string[], options: CliOptions): Promise<numbe
   const program = new Command()
     .name('koard-kit')
     .usage('[options] [command]')
-    .description('Configure AI engineering tools. OpenCode project setup, update and uninstall are available; native compatibility is not verified.')
+    .description('Configure AI engineering tools. OpenCode or Codex project setup, update and uninstall are available; native compatibility is not verified.')
     .helpOption(false)
     .option('-h, --help', 'display help for command')
     .option('-V, --version', 'output the version number')
@@ -56,7 +56,7 @@ export async function runCli(args: string[], options: CliOptions): Promise<numbe
   }
 
   // Ordinary options let Commander validate all arguments before help/version exit.
-  addCommand('setup', 'Preview and confirm initial OpenCode project installation (interactive)', async () => {
+  addCommand('setup', 'Preview and confirm initial OpenCode or Codex project installation (interactive)', async () => {
     if (!options.interactive) throw new Error('Setup requires an interactive terminal.');
     const result = await runWizard(createSetupSteps(options.prompts));
     if (result.status === 'cancelled') {
@@ -66,13 +66,14 @@ export async function runCli(args: string[], options: CliOptions): Promise<numbe
     }
     const labels = result.context.providers.map((id) => providers.find((provider) => provider.value === id)?.label ?? id);
     options.stdout(`Tools: ${labels.join(', ')}\nScope: ${result.context.scope}\n`);
-    if (result.context.scope !== 'project' || result.context.providers.length !== 1 || result.context.providers[0] !== 'opencode') {
-      throw new Error('Only OpenCode project installation is available. No files were changed.');
+    const tool = result.context.providers[0];
+    if (result.context.scope !== 'project' || result.context.providers.length !== 1 || (tool !== 'opencode' && tool !== 'codex')) {
+      throw new Error('Only single-tool OpenCode or Codex project installation is available. No files were changed.');
     }
-    exitCode = await installProject(options);
+    exitCode = await installProject(options, tool);
   });
 
-  addCommand('uninstall', 'Preview and confirm removal of unchanged OpenCode project files (interactive)', async () => {
+  addCommand('uninstall', 'Preview and confirm removal of unchanged OpenCode or Codex project files (interactive)', async () => {
     if (!options.interactive) throw new Error('Uninstall requires an interactive terminal.');
     const result = await runWizard(createSetupSteps(options.prompts));
     if (result.status === 'cancelled') {
@@ -80,13 +81,14 @@ export async function runCli(args: string[], options: CliOptions): Promise<numbe
       exitCode = 130;
       return;
     }
-    if (result.context.scope !== 'project' || result.context.providers.length !== 1 || result.context.providers[0] !== 'opencode') {
-      throw new Error('Only OpenCode project uninstallation is available. No files were changed.');
+    const tool = result.context.providers[0];
+    if (result.context.scope !== 'project' || result.context.providers.length !== 1 || (tool !== 'opencode' && tool !== 'codex')) {
+      throw new Error('Only single-tool OpenCode or Codex project uninstallation is available. No files were changed.');
     }
-    exitCode = await uninstallProject(options);
+    exitCode = await uninstallProject(options, tool);
   });
 
-  addCommand('update', 'Preview and confirm OpenCode project changes from the bundled catalog (interactive)', async () => {
+  addCommand('update', 'Preview and confirm OpenCode or Codex project changes from the bundled catalog (interactive)', async () => {
     if (!options.interactive) throw new Error('Update requires an interactive terminal.');
     const result = await runWizard(createSetupSteps(options.prompts));
     if (result.status === 'cancelled') {
@@ -94,10 +96,11 @@ export async function runCli(args: string[], options: CliOptions): Promise<numbe
       exitCode = 130;
       return;
     }
-    if (result.context.scope !== 'project' || result.context.providers.length !== 1 || result.context.providers[0] !== 'opencode') {
-      throw new Error('Only OpenCode project update is available. No files were changed.');
+    const tool = result.context.providers[0];
+    if (result.context.scope !== 'project' || result.context.providers.length !== 1 || (tool !== 'opencode' && tool !== 'codex')) {
+      throw new Error('Only single-tool OpenCode or Codex project update is available. No files were changed.');
     }
-    exitCode = await updateProject(options);
+    exitCode = await updateProject(options, tool);
   });
 
   try {

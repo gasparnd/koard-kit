@@ -57,6 +57,10 @@ Aprobado con “vamos con eso” a `update` seguro para OpenCode por proyecto: c
 
 Aprobada con “Si” el 2026-11-30: entrada del orquestador mediante `$koard-orchestrator`, como skill invocada explícitamente en la sesión principal; cuatro especialistas como roles TOML. En Codex 0.149.0, la prohibición de delegar desde especialistas se expresa únicamente mediante instrucciones, **no es enforcement nativo**. Se acepta esta diferencia sin modificar agentes externos, `AGENTS.md`, configuración compartida, modelos ni permisos globales. Primer incremento: renderizador puro por proyecto y tests; global, registro en servicios/CLI e instalación real quedan pendientes. La versión instalada es referencia de código/documentación, no mínimo certificado.
 
+### D27 — Ciclo de vida Codex por proyecto
+
+Aprobado con “dale” a “setup/update/uninstall de Codex por proyecto”, reutilizando los servicios existentes y pruebas temporales sin autenticación ni modelos. Se habilita una única herramienta seleccionada explícitamente, Codex u OpenCode, conservando preview, confirmación negativa por defecto, ownership, checksums, rollback y rechazo de cambios manuales. No habilita global, selecciones mixtas ni coexistencia en un mismo manifiesto. No modifica configuración compartida, confianza, modelos ni credenciales; no retoma el login bloqueado ni amplía los permisos de red rechazados. Ejecución y delegación nativas de Codex siguen sin verificar.
+
 ## Pendientes antes de implementar
 
 Resolver cada punto antes de la etapa que dependa de él; no requiere decidir detalles de publicación para empezar a diseñar tests locales.

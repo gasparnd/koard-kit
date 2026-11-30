@@ -54,7 +54,7 @@ const capability = (status: Capability['status'], reason: string): Capability =>
   status, reason, documentation: 'https://developers.openai.com/codex/agent-configuration/subagents',
 });
 
-/** Pure project-relative rendering; not registered with installation services. */
+/** Pure project-relative rendering; lifecycle writes belong to installation services. */
 export const codexAdapter: ProviderAdapter = {
   id: 'codex', name: 'Codex',
   capabilities(scope) {
@@ -62,7 +62,8 @@ export const codexAdapter: ProviderAdapter = {
     const native = (reason: string) => capability(scope === 'project' ? 'unverified' : 'unsupported',
       scope === 'project' ? reason : 'Global Codex generation is not implemented.');
     return {
-      installation: capability('unsupported', 'Generation only; Codex lifecycle services are not enabled.'),
+      installation: capability(scope === 'project' ? 'supported' : 'unsupported',
+        scope === 'project' ? 'Project setup, update and uninstall are available; native execution remains unverified.' : 'Global Codex installation is not implemented.'),
       customAgents: native('Four specialist TOML roles; orchestrator is an explicit skill, not a selectable primary agent.'),
       skills: native('Project skills and lazy harnesses generated; native loading has not been tested.'),
       subagents: native('Codex 0.149.0 role format; native spawning has not been tested.'),

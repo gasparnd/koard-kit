@@ -1,6 +1,6 @@
 # Renderizador Codex por proyecto
 
-El adaptador genera archivos en memoria, relativos a la raíz del proyecto. **No está habilitado en setup/update/uninstall ni instala configuración real.** D26 acepta una entrada mediante skill y restricciones de delegación solo por instrucciones.
+El adaptador genera archivos en memoria, relativos a la raíz del proyecto. **D27 habilita setup/update/uninstall por proyecto**, mediante servicios compartidos y confirmación explícita. D26 acepta una entrada mediante skill y restricciones de delegación solo por instrucciones; la ejecución nativa completa sigue sin verificar.
 
 ## Archivos generados
 
@@ -12,7 +12,13 @@ El adaptador genera archivos en memoria, relativos a la raíz del proyecto. **No
 | `.agents/skills/koard-<name>/SKILL.md` | Skills del catálogo bajo demanda |
 | `.agents/skills/koard-harness-<name>/SKILL.md` | Harnesses bajo demanda, sin pipeline obligatorio |
 
-El catálogo actual produce diez archivos. Las reglas referenciadas se incorporan directamente en las instrucciones del rol, con procedencia. Los cuerpos de skills y harnesses no se precargan en el orquestador. Se rechazan nombres inseguros, duplicados, referencias inexistentes y colisiones de destinos; la salida se ordena por ruta. No se generan `AGENTS.md`, overrides, perfiles ni `config.toml`; tampoco se cambia el registro predeterminado de adaptadores. El alcance global se rechaza explícitamente.
+El catálogo actual produce diez archivos. Las reglas referenciadas se incorporan directamente en las instrucciones del rol, con procedencia. Los cuerpos de skills y harnesses no se precargan en el orquestador. Se rechazan nombres inseguros, duplicados, referencias inexistentes y colisiones de destinos; la salida se ordena por ruta. No se generan `AGENTS.md`, overrides, perfiles ni `config.toml`. Codex está registrado junto con OpenCode; el alcance global se rechaza explícitamente.
+
+## Ciclo de vida de proyecto
+
+Ejecutar `koard-kit setup`, `koard-kit update` o `koard-kit uninstall` desde el destino; seleccionar solo Codex y Project. El plan se muestra antes de confirmar. La instalación mantiene `.koard-kit/manifest.json`; el journal `.koard-kit/pending.json` reserva la operación y bloquea trabajos posteriores si queda recuperación pendiente. No se modifica la confianza de Codex: el usuario administra esa decisión en el runtime.
+
+Se comparte la misma lógica transaccional con OpenCode sin cambiar el formato del manifiesto ni sus wrappers públicos. Los checksums y la revalidación protegen cambios manuales y carreras; un conflicto bloquea toda la operación. El ownership permite solo los cuatro roles, skills `koard-*` y `agents/openai.yaml` del orquestador. Update puede crear, reemplazar y retirar archivos propios obsoletos desde el catálogo empaquetado. Uninstall conserva directorios y archivos ajenos. No se adopta un manifiesto de otra herramienta ni se instala un subconjunto de una selección mixta.
 
 ## Límites y evidencia
 
@@ -26,7 +32,7 @@ El catálogo actual produce diez archivos. Las reglas referenciadas se incorpora
 
 Pruebas del renderizador: formato, cuerpos y procedencia, referencias bajo demanda, salida determinista, preservación del Core y errores de entrada. Se ejecutan con `npm exec -- vitest run tests/unit/codex-adapter.test.ts`; `npm run typecheck` y `npm test` cubren tipos y regresiones del proyecto.
 
-El siguiente incremento requiere validar carga nativa en un entorno aislado antes de conectar servicios de instalación. No usar `features list` como certificación: puede omitir roles inválidos con advertencias y su carga de configuración puede inicializar autenticación.
+El ciclo de vida tiene pruebas aisladas sin inferencia; las pruebas nativas parciales se detallan abajo. La ejecución efectiva, política de invocación y delegación siguen pendientes, independientemente de los servicios de instalación. No usar `features list` como certificación: puede omitir roles inválidos con advertencias y su carga de configuración puede inicializar autenticación.
 
 ### Intento aislado — 2026-11-30
 

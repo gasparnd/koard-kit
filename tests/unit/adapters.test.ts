@@ -3,6 +3,15 @@ import { expect, test } from 'vitest';
 import type { ProviderAdapter, ProviderCapabilities } from '../../src/adapters/adapter.js';
 import { createAdapterRegistry } from '../../src/adapters/registry.js';
 import { parseCore } from '../../src/core/parse.js';
+import { createDefaultAdapterRegistry } from '../../src/adapters/index.js';
+
+test('registers Codex project lifecycle without removing OpenCode', () => {
+  const registry = createDefaultAdapterRegistry();
+  expect(registry.list().map(adapter => adapter.id)).toEqual(['codex', 'opencode']);
+  expect(registry.get('codex').capabilities('project').installation.status).toBe('supported');
+  expect(registry.get('codex').capabilities('global').installation.status).toBe('unsupported');
+  expect(registry.get('codex').capabilities('project').nativeDelegation.status).toBe('unverified');
+});
 
 function fixtureAdapter(id: string): ProviderAdapter {
   return {

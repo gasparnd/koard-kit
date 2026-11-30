@@ -35,7 +35,7 @@ describe('Codex project renderer', () => {
     expect(result.files.some(file => /AGENTS|config\.toml|orchestrator\.toml/.test(file.path))).toBe(false);
     expect(result.warnings.join(' ')).toContain('not native enforcement');
     expect(codexAdapter.capabilities('project').toolPermissions.status).toBe('unsupported');
-    expect(codexAdapter.capabilities('project').installation.status).toBe('unsupported');
+    expect(codexAdapter.capabilities('project').installation.status).toBe('supported');
   });
 
   it('keeps lazy skills, harnesses and deterministic output without mutating Core', async () => {
