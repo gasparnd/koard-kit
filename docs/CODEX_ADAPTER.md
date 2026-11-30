@@ -27,3 +27,11 @@ El catálogo actual produce diez archivos. Las reglas referenciadas se incorpora
 Pruebas del renderizador: formato, cuerpos y procedencia, referencias bajo demanda, salida determinista, preservación del Core y errores de entrada. Se ejecutan con `npm exec -- vitest run tests/unit/codex-adapter.test.ts`; `npm run typecheck` y `npm test` cubren tipos y regresiones del proyecto.
 
 El siguiente incremento requiere validar carga nativa en un entorno aislado antes de conectar servicios de instalación. No usar `features list` como certificación: puede omitir roles inválidos con advertencias y su carga de configuración puede inicializar autenticación.
+
+### Intento aislado — 2026-11-30
+
+La prueba quedó bloqueada antes del descubrimiento. Se copió el ejecutable nativo ARM64 a un temporal con HOME, CODEX_HOME, XDG y TMPDIR vacíos; se aplicó Seatbelt con denegación por defecto, sin red, Mach lookup, acceso al HOME real ni escritura fuera del temporal. `codex --version` terminó con señal 6, sin stdout ni stderr. Un control independiente con `/usr/bin/true` y las mismas restricciones también terminó con señal 6. La causa no quedó identificada; el resultado no demuestra un defecto del adaptador ni de Codex.
+
+No se inició app-server, no se generaron archivos del kit en el destino, no se usaron credenciales ni se hicieron llamadas a modelos. No se ampliaron permisos. El temporal diagnóstico se conserva para investigar el arranque. Carga de roles, skills y política de invocación siguen sin validación nativa.
+
+La inspección del código fijado a 0.149.0 mostró que `skills/list` puede devolver nombres y rutas, pero no expone la política `allow_implicit_invocation`; tampoco se identificó un listado RPC de roles. App-server inicializa autenticación y almacenamiento incluso con transporte stdio. Antes de otro intento se necesita un entorno de aislamiento funcional; una respuesta de listado por sí sola no certificará todo el contrato.
