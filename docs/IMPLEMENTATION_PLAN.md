@@ -124,6 +124,8 @@ El intento nativo aislado posterior quedó bloqueado antes del descubrimiento: t
 
 El diagnóstico posterior resolvió el arranque de `--version` permitiendo lectura del directorio raíz literal y metadatos de los ancestros del temporal, sin lectura de sus descendientes. App-server ahora informa un bloqueo explícito al consultar `/etc/codex/requirements.toml`; no se concedió acceso a configuración de sistema. Hace falta resolver ese límite de autorización antes de continuar. [Diagnóstico](CODEX_ADAPTER.md#diagnóstico-del-arranque-aislado--2026-11-30).
 
+Tras autorizar únicamente la lectura del archivo de requisitos, Codex 0.149.0 descubrió las cinco skills del kit en el proyecto temporal, sin errores. Una repetición con confianza limitada al proyecto descartable terminó con código 0 y stderr vacío. No hubo inferencia ni instalación real. Roles, política de invocación y delegación siguen sin prueba nativa: `config/read` no expuso un registro de roles. [Evidencia](CODEX_ADAPTER.md#descubrimiento-nativo-de-skills--2026-11-30).
+
 ## Instalación independiente del paquete — 2026-11-30
 
 **Paquete local 0.1.0 comprobado fuera del árbol fuente, con dependencias propias.** En macOS ARM64, Node 24.21.0 y npm 11.19.0, se compiló el proyecto y se generó un tarball con `npm pack --ignore-scripts`. Se instaló en un consumidor temporal vacío con `npm install <tarball> --ignore-scripts --omit=dev --no-audit --no-fund`, usando HOME, configuración de npm, caché y TMPDIR temporales, entorno limpio y registro público explícito. No se usaron credenciales de npm, enlaces al `node_modules` de desarrollo, instalaciones globales ni publicación.

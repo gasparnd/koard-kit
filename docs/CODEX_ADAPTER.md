@@ -43,3 +43,19 @@ Se aisló una condición reproducible usando únicamente `/usr/bin/true`: permit
 Se generaron los diez archivos del kit únicamente en el proyecto temporal. El intento posterior de `app-server --stdio`, con almacenamiento de autenticación efímero y analytics desactivado, terminó con código 1 antes de responder a `initialize`: `Failed to read requirements file /etc/codex/requirements.toml: Operation not permitted (os error 1)`. El perfil mantuvo bloqueados la red, Mach lookup, el HOME real y la configuración de sistema. No hubo respuestas RPC ni solicitudes de inferencia.
 
 El bloqueo actual es concreto: Codex exige consultar los requisitos administrados del sistema, fuera del aislamiento autorizado. No se concedió acceso ni se ocultó ese archivo para simular su ausencia. Antes de continuar hace falta consentimiento para esa lectura o un entorno separado con configuración de sistema propia. Se conservan el perfil, scripts y resultados diagnósticos temporales; la carga nativa sigue pendiente.
+
+### Descubrimiento nativo de skills — 2026-11-30
+
+Con consentimiento explícito se permitió únicamente la lectura de `/etc/codex/requirements.toml` y su ruta canónica, más metadatos de sus ancestros para resolverla. No se habilitó escritura ni lectura de otros archivos de configuración del sistema. Red, Mach lookup, HOME real y Keychain permanecieron bloqueados; HOME/CODEX_HOME/XDG/TMPDIR siguieron siendo temporales y el almacenamiento de autenticación fue efímero.
+
+`app-server --stdio` respondió a `initialize`, `skills/list` y `config/read`, y terminó con código 0. Se comprobaron los cinco nombres esperados, rutas dentro del proyecto temporal, `scope: repo`, `enabled: true` y lista de errores vacía:
+
+- `koard-orchestrator`
+- `koard-odd`
+- `koard-delegation`
+- `koard-tdd`
+- `koard-harness-feature-development`
+
+El primer intento informó que el proyecto no era confiable, aunque las skills se descubrían. Se marcó como confiable exclusivamente el proyecto descartable en el CODEX_HOME temporal. La repetición devolvió las tres respuestas esperadas, código 0 y stderr vacío. Codex también materializó sus skills integradas dentro del CODEX_HOME temporal; no se confundieron con las cinco del kit.
+
+**Esto prueba descubrimiento, no ejecución de skills ni delegación.** `config/read` devolvió `agents: null`; no se interpreta como prueba de que los roles se cargaron ni como prueba de incompatibilidad. La API consultada tampoco expone `allow_implicit_invocation`. La carga efectiva de los cuatro especialistas, la aplicación de esa política y el recorrido de delegación siguen pendientes. No se enviaron solicitudes de creación de threads, turnos, login ni inferencia. Los scripts y resultados siguen en el temporal diagnóstico; no hubo instalación en un proyecto real ni habilitación en la CLI.

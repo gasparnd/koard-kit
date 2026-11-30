@@ -70,7 +70,7 @@ Pendientes: prueba negativa de delegación, carga de las otras skills, evaluaci�
 
 ## Codex 0.149.0 — adaptación aceptada
 
-El 2026-11-30 se verificaron versión y ayuda del binario local, sin inferencia. D26 acepta `$koard-orchestrator` como skill explícita y cuatro roles especialistas; “no delegar” es una instrucción, no una restricción nativa por rol. El [renderizador de proyecto](CODEX_ADAPTER.md) no modifica configuración compartida ni está habilitado en la CLI. Carga, descubrimiento y delegación reales siguen sin verificar; no se certifica una versión mínima.
+El 2026-11-30 se verificaron versión y ayuda del binario local, sin inferencia. D26 acepta `$koard-orchestrator` como skill explícita y cuatro roles especialistas; “no delegar” es una instrucción, no una restricción nativa por rol. El [renderizador de proyecto](CODEX_ADAPTER.md) no modifica configuración compartida ni está habilitado en la CLI. La prueba aislada posterior confirmó el [descubrimiento de las cinco skills](CODEX_ADAPTER.md#descubrimiento-nativo-de-skills--2026-11-30), no su ejecución. Roles, política de invocación y delegación siguen sin verificar; no se certifica una versión mínima.
 
 ## Destinos del MVP
 
