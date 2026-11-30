@@ -53,6 +53,10 @@ Aprobado con “Dale” a implementar `uninstall` seguro de OpenCode por proyect
 
 Aprobado con “vamos con eso” a `update` seguro para OpenCode por proyecto: comparar instalación y catálogo incluido en la CLI, mostrar cambios, confirmar, preservar archivos modificados o ajenos, actualizar manifiesto y revertir ante fallos cuando sea seguro. No actualiza el ejecutable ni descarga contenido. Selección explícita de OpenCode y Project; conflictos bloquean toda la operación, sin force. La recuperación automática tras interrupciones sigue pendiente.
 
+### D26 — Adaptación explícita de Codex
+
+Aprobada con “Si” el 2026-11-30: entrada del orquestador mediante `$koard-orchestrator`, como skill invocada explícitamente en la sesión principal; cuatro especialistas como roles TOML. En Codex 0.149.0, la prohibición de delegar desde especialistas se expresa únicamente mediante instrucciones, **no es enforcement nativo**. Se acepta esta diferencia sin modificar agentes externos, `AGENTS.md`, configuración compartida, modelos ni permisos globales. Primer incremento: renderizador puro por proyecto y tests; global, registro en servicios/CLI e instalación real quedan pendientes. La versión instalada es referencia de código/documentación, no mínimo certificado.
+
 ## Pendientes antes de implementar
 
 Resolver cada punto antes de la etapa que dependa de él; no requiere decidir detalles de publicación para empezar a diseñar tests locales.

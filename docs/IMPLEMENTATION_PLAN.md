@@ -116,6 +116,10 @@ Con autorización de GPT-5.6 Sol y autenticación humana en un perfil temporal s
 
 La prueba fue acotada mediante permisos temporales, sin shell, edición ni herramientas externas. No se observó una delegación prohibida rechazada: la respuesta del modelo sobre su inventario no reemplaza esa evidencia. Permanecen pendientes el caso negativo, las otras skills, una tarea real y la instalación independiente del paquete. [Detalle de evidencia y límites](PROVIDER_COMPATIBILITY.md#prueba-con-modelo-y-perfil-temporal--2026-11-30). No se cierra el MVP.
 
+## Adaptador Codex: generación inicial — 2026-11-30
+
+D26 autoriza la entrada mediante skill explícita y límites de delegación por instrucciones. El [renderizador por proyecto](CODEX_ADAPTER.md) produce cuatro roles, la skill de orquestación y skills/harnesses del Core sin escritura ni cambios en servicios o CLI. La validación nativa y el alcance global siguen pendientes; no se cierra la etapa 6. CI permanece diferida por decisión del usuario.
+
 ## Instalación independiente del paquete — 2026-11-30
 
 **Paquete local 0.1.0 comprobado fuera del árbol fuente, con dependencias propias.** En macOS ARM64, Node 24.21.0 y npm 11.19.0, se compiló el proyecto y se generó un tarball con `npm pack --ignore-scripts`. Se instaló en un consumidor temporal vacío con `npm install <tarball> --ignore-scripts --omit=dev --no-audit --no-fund`, usando HOME, configuración de npm, caché y TMPDIR temporales, entorno limpio y registro público explícito. No se usaron credenciales de npm, enlaces al `node_modules` de desarrollo, instalaciones globales ni publicación.

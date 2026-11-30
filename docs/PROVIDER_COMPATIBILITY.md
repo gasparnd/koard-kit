@@ -68,6 +68,10 @@ Se consumieron tokens en ambas sesiones. El costo informado como cero por el run
 
 Pendientes: prueba negativa de delegación, carga de las otras skills, evaluación de una tarea de ingeniería real, instalación independiente de dependencias, alcance global y otras herramientas. El resultado anterior de listado vacío no demuestra incompatibilidad de las dos skills que ahora se cargaron con éxito, ni esta prueba identifica por sí sola su causa. No se certifica el MVP ni una versión mínima.
 
+## Codex 0.149.0 — adaptación aceptada
+
+El 2026-11-30 se verificaron versión y ayuda del binario local, sin inferencia. D26 acepta `$koard-orchestrator` como skill explícita y cuatro roles especialistas; “no delegar” es una instrucción, no una restricción nativa por rol. El [renderizador de proyecto](CODEX_ADAPTER.md) no modifica configuración compartida ni está habilitado en la CLI. Carga, descubrimiento y delegación reales siguen sin verificar; no se certifica una versión mínima.
+
 ## Destinos del MVP
 
 | Destino | Agentes y rutas documentadas | Skills | Alcances |
