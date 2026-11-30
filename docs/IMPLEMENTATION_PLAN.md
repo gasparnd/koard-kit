@@ -122,6 +122,8 @@ D26 autoriza la entrada mediante skill explícita y límites de delegación por 
 
 El intento nativo aislado posterior quedó bloqueado antes del descubrimiento: tanto el ejecutable con `--version` como un control `/usr/bin/true` terminaron con señal 6 bajo Seatbelt estricto. No se inició el servidor, no se usaron credenciales ni inferencia y no se ampliaron permisos. [Evidencia y límites](CODEX_ADAPTER.md#intento-aislado--2026-11-30).
 
+El diagnóstico posterior resolvió el arranque de `--version` permitiendo lectura del directorio raíz literal y metadatos de los ancestros del temporal, sin lectura de sus descendientes. App-server ahora informa un bloqueo explícito al consultar `/etc/codex/requirements.toml`; no se concedió acceso a configuración de sistema. Hace falta resolver ese límite de autorización antes de continuar. [Diagnóstico](CODEX_ADAPTER.md#diagnóstico-del-arranque-aislado--2026-11-30).
+
 ## Instalación independiente del paquete — 2026-11-30
 
 **Paquete local 0.1.0 comprobado fuera del árbol fuente, con dependencias propias.** En macOS ARM64, Node 24.21.0 y npm 11.19.0, se compiló el proyecto y se generó un tarball con `npm pack --ignore-scripts`. Se instaló en un consumidor temporal vacío con `npm install <tarball> --ignore-scripts --omit=dev --no-audit --no-fund`, usando HOME, configuración de npm, caché y TMPDIR temporales, entorno limpio y registro público explícito. No se usaron credenciales de npm, enlaces al `node_modules` de desarrollo, instalaciones globales ni publicación.

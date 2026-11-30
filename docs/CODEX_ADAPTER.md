@@ -35,3 +35,11 @@ La prueba quedó bloqueada antes del descubrimiento. Se copió el ejecutable nat
 No se inició app-server, no se generaron archivos del kit en el destino, no se usaron credenciales ni se hicieron llamadas a modelos. No se ampliaron permisos. El temporal diagnóstico se conserva para investigar el arranque. Carga de roles, skills y política de invocación siguen sin validación nativa.
 
 La inspección del código fijado a 0.149.0 mostró que `skills/list` puede devolver nombres y rutas, pero no expone la política `allow_implicit_invocation`; tampoco se identificó un listado RPC de roles. App-server inicializa autenticación y almacenamiento incluso con transporte stdio. Antes de otro intento se necesita un entorno de aislamiento funcional; una respuesta de listado por sí sola no certificará todo el contrato.
+
+### Diagnóstico del arranque aislado — 2026-11-30
+
+Se aisló una condición reproducible usando únicamente `/usr/bin/true`: permitir `file-read-data` sobre el directorio raíz literal `/` resolvió la señal 6; permitir solo metadatos no alcanzó. Esto no concede lectura de sus descendientes. Con esa excepción y metadatos de los ancestros exactos del temporal, `codex --version` pasó con código 0 y stderr vacío bajo el perfil restrictivo. No se identificó qué componente interno requiere esa lectura.
+
+Se generaron los diez archivos del kit únicamente en el proyecto temporal. El intento posterior de `app-server --stdio`, con almacenamiento de autenticación efímero y analytics desactivado, terminó con código 1 antes de responder a `initialize`: `Failed to read requirements file /etc/codex/requirements.toml: Operation not permitted (os error 1)`. El perfil mantuvo bloqueados la red, Mach lookup, el HOME real y la configuración de sistema. No hubo respuestas RPC ni solicitudes de inferencia.
+
+El bloqueo actual es concreto: Codex exige consultar los requisitos administrados del sistema, fuera del aislamiento autorizado. No se concedió acceso ni se ocultó ese archivo para simular su ausencia. Antes de continuar hace falta consentimiento para esa lectura o un entorno separado con configuración de sistema propia. Se conservan el perfil, scripts y resultados diagnósticos temporales; la carga nativa sigue pendiente.
