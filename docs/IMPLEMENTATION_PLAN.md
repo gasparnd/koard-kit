@@ -126,6 +126,8 @@ El diagnóstico posterior resolvió el arranque de `--version` permitiendo lectu
 
 Tras autorizar únicamente la lectura del archivo de requisitos, Codex 0.149.0 descubrió las cinco skills del kit en el proyecto temporal, sin errores. Una repetición con confianza limitada al proyecto descartable terminó con código 0 y stderr vacío. No hubo inferencia ni instalación real. Roles, política de invocación y delegación siguen sin prueba nativa: `config/read` no expuso un registro de roles. [Evidencia](CODEX_ADAPTER.md#descubrimiento-nativo-de-skills--2026-11-30).
 
+La prueba posterior con duplicados controlados produjo cuatro diagnósticos nativos de colisión, demostrando descubrimiento y parseo de los originales de los cuatro especialistas. Se retiraron las copias, se preservaron los originales y el nuevo arranque terminó sin advertencias. No demuestra aplicación efectiva de instrucciones ni delegación; tampoco se usó inferencia. [Evidencia y límite](CODEX_ADAPTER.md#descubrimiento-y-parseo-de-especialistas--2026-11-30).
+
 ## Instalación independiente del paquete — 2026-11-30
 
 **Paquete local 0.1.0 comprobado fuera del árbol fuente, con dependencias propias.** En macOS ARM64, Node 24.21.0 y npm 11.19.0, se compiló el proyecto y se generó un tarball con `npm pack --ignore-scripts`. Se instaló en un consumidor temporal vacío con `npm install <tarball> --ignore-scripts --omit=dev --no-audit --no-fund`, usando HOME, configuración de npm, caché y TMPDIR temporales, entorno limpio y registro público explícito. No se usaron credenciales de npm, enlaces al `node_modules` de desarrollo, instalaciones globales ni publicación.
