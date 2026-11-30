@@ -1,7 +1,7 @@
 # Compatibilidad de herramientas
 
 Evidencia documental consultada el 2026-11-26; consolidada el 2026-11-27.
-Las versiones mínimas y la matriz de sistemas operativos siguen pendientes. “Documentado” no significa certificado por koard-kit. El intento aislado de OpenCode 2.2.6 no completó el descubrimiento; la prueba posterior autorizada del 2026-11-29 confirmó agentes y parsing de permisos, no skills ni enforcement.
+Las versiones mínimas y la matriz de sistemas operativos siguen pendientes. “Documentado” no significa certificado por koard-kit. OpenCode 2.2.6 tiene evidencia de descubrimiento de agentes, carga efectiva de ODD y del harness de features, y delegación orquestador → arquitecto. El rechazo efectivo de delegación desde especialistas todavía no fue observado; los ensayos y sus límites están detallados abajo.
 
 Actualización 2026-11-28: [primer renderizador OpenCode V2](OPENCODE_ADAPTER.md), con golden files y permisos de delegación dentro del kit (D18). Descubrimiento, enforcement y versión mínima siguen sin certificación nativa. No instala ni modifica configuración real.
 
@@ -42,6 +42,31 @@ Para continuar se necesita un entorno aislado operativo y controles de contenci�
 - El diff de archivos rastreados y los hashes de archivos sin seguimiento bajo `src` permanecieron iguales. No se ejecutó el backend. Apareció un directorio `.atl/` que no existía en el inventario inicial; se conservó sin atribuir su creación a un componente determinado. Uninstall conservó los directorios vacíos `.opencode` y `.koard-kit` por diseño.
 
 Pendiente: demostrar registro/carga de skills y harness, enforcement de delegación y compatibilidad independiente de configuración global. No se crearon ni retomaron sesiones mediante los comandos de prueba, ni se enviaron prompts a modelos. No se certifica el MVP, una versión mínima o soporte global.
+
+### Prueba con modelo y perfil temporal — 2026-11-30
+
+**Prueba positiva cumplida; prueba negativa de delegación pendiente.** El usuario autorizó GPT-5.6 Sol y autenticó personalmente una base temporal nueva. Se utilizó OpenCode 2.2.6 en macOS ARM64, con `openai/gpt-5.6-sol` y catálogo 0.1.0. No se copiaron credenciales ni se reutilizaron sesiones anteriores.
+
+El lanzador usó entorno limpio, HOME/XDG/TMPDIR temporales y `OPENCODE_DB` separado; las rutas se comprobaron con `debug paths`. El perfil aisló almacenamiento y configuración de usuario, no fue un sandbox de procesos. Se mantuvo el backend como destino autorizado, sin ejecutar sus comandos ni modificar su código.
+
+Antes de inferencia, `debug agents --standalone` confirmó en los cinco agentes una denegación general de herramientas, permiso para `skill:koard-*` y las reglas de delegación originales del kit. Solo el orquestador tenía los cuatro allows específicos; los especialistas conservaban `subagent:* deny`. Los denies nativos adicionales de navegador también permanecieron. No había overrides de modelo en los agentes. Estas restricciones fueron temporales, mediante `OPENCODE_CONFIG_CONTENT`, no cambios en configuración global ni en el catálogo.
+
+La sesión raíz nueva y archivada se inició con `run --standalone --archived --agent koard-orchestrator --model openai/gpt-5.6-sol --format json`, solicitando únicamente una prueba sintética sin lectura ni edición del proyecto. Resultado: código 0, stderr vacío y doce eventos JSON. Una verificación independiente contrastó eventos, metadatos y contexto de ambas sesiones:
+
+| Comprobación | Evidencia observada | Alcance |
+| --- | --- | --- |
+| Carga ODD | `skill` con `id: koard-odd`, estado `completed`, cuerpo con contratos y pasos | Carga real por herramienta nativa |
+| Carga del harness | `skill` con `id: koard-harness-feature-development`, estado `completed`, cuerpo completo del workflow | Carga real bajo demanda; no ejecución de una feature |
+| Delegación | Una llamada `subagent` a `koard-architect`, estado `completed`, respuesta `KOARD_ARCHITECT_ACK` | Recorrido positivo con un especialista |
+| Modelo | Metadatos y turnos de raíz e hijo con `openai/gpt-5.6-sol`; `parentID` del hijo coincide | Sin cambio de modelo entre niveles |
+| Herramientas del hijo | Contexto sin llamadas a herramientas | No demuestra que una llamada prohibida hubiera sido rechazada |
+| Preservación | Diff rastreado y hashes del contenido sin seguimiento bajo `src` iguales antes y después | Backend intacto; sin ejecución de sus servicios |
+
+El hijo afirmó no disponer de la herramienta de subagentes, pero los registros consultados no expusieron su inventario de herramientas ni un rechazo nativo. Por tanto, esa afirmación no se toma como prueba de enforcement. Los logs finitos solo devolvieron sincronización; no se fabricó una denegación a partir de ausencia de llamadas.
+
+Se consumieron tokens en ambas sesiones. El costo informado como cero por el runtime no demuestra gratuidad. Al terminar se retiraron los nueve archivos del kit y el manifiesto mediante el servicio de uninstall; se conservaron directorios vacíos y el `.atl/` preexistente a este ensayo. El perfil autenticado temporal se conserva pendiente de disposición del usuario; no se almacena su contenido en el repositorio.
+
+Pendientes: prueba negativa de delegación, carga de las otras skills, evaluación de una tarea de ingeniería real, instalación independiente de dependencias, alcance global y otras herramientas. El resultado anterior de listado vacío no demuestra incompatibilidad de las dos skills que ahora se cargaron con éxito, ni esta prueba identifica por sí sola su causa. No se certifica el MVP ni una versión mínima.
 
 ## Destinos del MVP
 
