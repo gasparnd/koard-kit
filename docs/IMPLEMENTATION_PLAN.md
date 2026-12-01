@@ -130,6 +130,10 @@ Tras autorizar únicamente la lectura del archivo de requisitos, Codex 0.149.0 d
 
 La prueba posterior con duplicados controlados produjo cuatro diagnósticos nativos de colisión, demostrando descubrimiento y parseo de los originales de los cuatro especialistas. Se retiraron las copias, se preservaron los originales y el nuevo arranque terminó sin advertencias. No demuestra aplicación efectiva de instrucciones ni delegación; tampoco se usó inferencia. [Evidencia y límite](CODEX_ADAPTER.md#descubrimiento-y-parseo-de-especialistas--2026-11-30).
 
+## Adaptador Claude: generación inicial — 2026-11-30
+
+D28 acepta el [renderizador puro por proyecto](CLAUDE_ADAPTER.md), la entrada principal explícita y el límite de delegación cuando se invoca como subagente. Se generan nueve archivos sin tocar configuración real, sin registro en CLI ni servicios. Las pruebas verifican generación, no runtime. Continúan pendientes instalación, validación nativa, alcance global y certificación de la etapa 6; CI permanece diferida.
+
 ## Instalación independiente del paquete — 2026-11-30
 
 **Paquete local 0.1.0 comprobado fuera del árbol fuente, con dependencias propias.** En macOS ARM64, Node 24.21.0 y npm 11.19.0, se compiló el proyecto y se generó un tarball con `npm pack --ignore-scripts`. Se instaló en un consumidor temporal vacío con `npm install <tarball> --ignore-scripts --omit=dev --no-audit --no-fund`, usando HOME, configuración de npm, caché y TMPDIR temporales, entorno limpio y registro público explícito. No se usaron credenciales de npm, enlaces al `node_modules` de desarrollo, instalaciones globales ni publicación.

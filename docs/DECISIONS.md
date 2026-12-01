@@ -61,6 +61,10 @@ Aprobada con “Si” el 2026-11-30: entrada del orquestador mediante `$koard-or
 
 Aprobado con “dale” a “setup/update/uninstall de Codex por proyecto”, reutilizando los servicios existentes y pruebas temporales sin autenticación ni modelos. Se habilita una única herramienta seleccionada explícitamente, Codex u OpenCode, conservando preview, confirmación negativa por defecto, ownership, checksums, rollback y rechazo de cambios manuales. No habilita global, selecciones mixtas ni coexistencia en un mismo manifiesto. No modifica configuración compartida, confianza, modelos ni credenciales; no retoma el login bloqueado ni amplía los permisos de red rechazados. Ejecución y delegación nativas de Codex siguen sin verificar.
 
+### D28 — Renderizador Claude con entrada principal explícita
+
+Aprobado con “si” a “¿Aceptás esa entrada explícita y su limitación para implementar primero el renderizador con pruebas, sin habilitar todavía la instalación?”. Entrada prevista: `claude --agent koard-orchestrator`; cinco agentes Markdown y skills/harnesses bajo demanda. La lista `Agent(...)` restringe tipos solo en el hilo principal; si el orquestador se invoca como subagente, la lista se ignora. Se acepta advertir y pedir detención mediante instrucciones, sin presentarlo como enforcement nativo. Los especialistas declaran denegación de Agent. Sin cambios en configuración compartida, modelos, confianza ni credenciales. Global, servicios/CLI y pruebas nativas quedan fuera. Ver [representación y evidencia](CLAUDE_ADAPTER.md).
+
 ## Pendientes antes de implementar
 
 Resolver cada punto antes de la etapa que dependa de él; no requiere decidir detalles de publicación para empezar a diseñar tests locales.

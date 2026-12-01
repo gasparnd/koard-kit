@@ -5,6 +5,10 @@ Las versiones mínimas y la matriz de sistemas operativos siguen pendientes. “
 
 Actualización 2026-11-28: [primer renderizador OpenCode V2](OPENCODE_ADAPTER.md), con golden files y permisos de delegación dentro del kit (D18). Descubrimiento, enforcement y versión mínima siguen sin certificación nativa. No instala ni modifica configuración real.
 
+## Claude Code — renderizador por proyecto
+
+D28 incorpora [generación pura de cinco agentes y cuatro skills](CLAUDE_ADAPTER.md), con entrada explícita `claude --agent koard-orchestrator`. Las restricciones de tipos delegables solo aplican al hilo principal; no se certifica esa restricción cuando el orquestador es un subagente. Los especialistas declaran denegación de Agent. Documentación consultada el 2026-11-30; descubrimiento, ejecución, carga de skills y enforcement siguen sin prueba nativa. Sin instalación, registro CLI ni versión mínima certificada.
+
 ## Prueba aislada de OpenCode 2.2.6
 
 El 2026-11-28 se confirmó `opencode v2.2.6` del binario instalado por Homebrew, en macOS ARM, como primera referencia autorizada (D22). No certifica una versión mínima ni compatibilidad completa.
