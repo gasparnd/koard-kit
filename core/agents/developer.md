@@ -2,7 +2,7 @@
 name: developer
 description: Implement a bounded authorized change with tests and evidence.
 license: MIT
-skills: [tdd]
+skills: [tdd, clean-code, debugging, refactoring]
 rules: [engineering, git, security]
 ---
 # Developer

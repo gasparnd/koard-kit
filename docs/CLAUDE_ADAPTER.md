@@ -1,5 +1,7 @@
 # Claude Code por proyecto
 
+Actualización del catálogo — 2026-12-01: se generan veinte archivos (cinco agentes, doce skills y tres harnesses). La evidencia nativa y la instalación manual descritas abajo corresponden al catálogo mínimo de nueve archivos; no certifican los componentes nuevos ni autorizan actualizar esa instalación. Ver [catálogo actual](CORE_CATALOG.md).
+
 **D29 habilita setup/update/uninstall por proyecto**, reutilizando los servicios transaccionales existentes. D28 define la representación: cinco agentes y cuatro skills, incluido el harness. La compatibilidad nativa completa sigue sin certificar.
 
 ## Entrada y archivos

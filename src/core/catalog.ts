@@ -4,9 +4,9 @@ import type { CoreSource, ComponentKind } from './types.js';
 
 const catalog: Readonly<Record<ComponentKind, readonly string[]>> = {
   agents: ['architect', 'developer', 'orchestrator', 'qa', 'reviewer'],
-  skills: ['delegation', 'odd', 'tdd'],
+  skills: ['architecture', 'clean-code', 'code-review', 'debugging', 'delegation', 'odd', 'planning', 'refactoring', 'security', 'system-design', 'tdd', 'testing'],
   rules: ['engineering', 'git', 'security'],
-  harnesses: ['feature-development'],
+  harnesses: ['bug-fixing', 'feature-development', 'refactoring'],
 };
 
 export async function loadBundledCore() {

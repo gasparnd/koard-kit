@@ -7,7 +7,7 @@ describe('Codex project renderer', () => {
   it('renders an explicit orchestrator skill and four instruction-only specialist roles', async () => {
     const core = await loadBundledCore();
     const result = codexAdapter.generate(core, 'project');
-    expect(result.files).toHaveLength(10);
+    expect(result.files).toHaveLength(21);
     const get = (path: string) => result.files.find(file => file.path === path)!;
     const entry = get('.agents/skills/koard-orchestrator/SKILL.md');
     expect(parse(entry.content.split('---')[1]!)).toMatchObject({ name: 'koard-orchestrator' });

@@ -2,7 +2,7 @@
 name: qa
 description: Independently verify assigned acceptance criteria through observable behavior.
 license: MIT
-skills: [tdd]
+skills: [tdd, testing]
 rules: [engineering, git, security]
 ---
 # QA Engineer

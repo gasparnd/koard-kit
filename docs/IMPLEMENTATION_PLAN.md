@@ -138,7 +138,11 @@ Actualización D29: ciclo de vida por proyecto integrado en CLI/servicios para s
 
 D28 acepta el [renderizador puro por proyecto](CLAUDE_ADAPTER.md), la entrada principal explícita y el límite de delegación cuando se invoca como subagente. Se generan nueve archivos sin tocar configuración real, sin registro en CLI ni servicios. Las pruebas verifican generación, no runtime. Continúan pendientes instalación, validación nativa, alcance global y certificación de la etapa 6; CI permanece diferida.
 
-## Instalación independiente del paquete — 2026-11-30
+## Etapa 7: skills y harnesses — 2026-12-01
+
+Se amplía el catálogo a doce skills y tres harnesses, con carga bajo demanda y referencias desde los roles. Se agregan los workflows `bug-fixing` y `refactoring`, conservando autorización, trabajo inline por defecto y una corrección acotada. Las reglas adicionales y la evaluación nativa de estos componentes siguen pendientes; no se certifica la etapa completa ni se modifican instalaciones reales. Ver [catálogo actual](CORE_CATALOG.md).
+
+## Instalación independiente del paquete — 2026-11-30 (evidencia del catálogo mínimo)
 
 **Paquete local 0.1.0 comprobado fuera del árbol fuente, con dependencias propias.** En macOS ARM64, Node 24.21.0 y npm 11.19.0, se compiló el proyecto y se generó un tarball con `npm pack --ignore-scripts`. Se instaló en un consumidor temporal vacío con `npm install <tarball> --ignore-scripts --omit=dev --no-audit --no-fund`, usando HOME, configuración de npm, caché y TMPDIR temporales, entorno limpio y registro público explícito. No se usaron credenciales de npm, enlaces al `node_modules` de desarrollo, instalaciones globales ni publicación.
 

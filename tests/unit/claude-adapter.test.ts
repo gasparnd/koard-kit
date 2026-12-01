@@ -16,12 +16,12 @@ test('denies Agent when the orchestrator references no specialists', async () =>
   expect(header(file.content).tools).toBeUndefined();
 });
 
-test('renders nine project files with main-thread delegation and specialist denial', async () => {
+test('renders twenty project files with main-thread delegation and specialist denial', async () => {
   const core = await loadBundledCore();
   const result = claudeAdapter.generate(core, 'project');
   expect(result.files.map(file => file.path)).toEqual([
     ...['architect', 'developer', 'orchestrator', 'qa', 'reviewer'].map(role => `.claude/agents/koard-${role}.md`),
-    ...['delegation', 'harness-feature-development', 'odd', 'tdd'].map(name => `.claude/skills/koard-${name}/SKILL.md`),
+    ...['architecture', 'clean-code', 'code-review', 'debugging', 'delegation', 'harness-bug-fixing', 'harness-feature-development', 'harness-refactoring', 'odd', 'planning', 'refactoring', 'security', 'system-design', 'tdd', 'testing'].map(name => `.claude/skills/koard-${name}/SKILL.md`),
   ]);
   for (const agent of core.agents) {
     const file = result.files.find(file => file.path === `.claude/agents/koard-${agent.name}.md`)!;

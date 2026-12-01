@@ -29,7 +29,7 @@ test('plans without writes, removes owned bytes and manifest, preserves unrelate
   await writeFile(other, 'external');
   const prepared = await prepare();
   await preserved();
-  expect(prepared.plan.operations).toHaveLength(9);
+  expect(prepared.plan.operations).toHaveLength(20);
   expect((await prepared.apply()).status).toBe('uninstalled');
   for (const path of Object.keys(originals)) await expect(readFile(join(root, path))).rejects.toMatchObject({ code: 'ENOENT' });
   expect(await readFile(other, 'utf8')).toBe('external');

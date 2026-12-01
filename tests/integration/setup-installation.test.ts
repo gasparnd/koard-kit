@@ -38,7 +38,7 @@ test('previews and confirms the project catalog, then repeats without changing b
   expect(f.prompts.confirmInstallation).toHaveBeenCalledOnce();
   const manifest = await readFile(join(root, '.koard-kit/manifest.json'), 'utf8');
   const parsed = JSON.parse(manifest);
-  expect(parsed.files).toHaveLength(9);
+  expect(parsed.files).toHaveLength(20);
   expect(parsed.tools).toEqual(['opencode']);
   expect(parsed.scope).toBe('project');
   expect(f.stdout.mock.calls.flat().join('')).toContain('Installation complete.');

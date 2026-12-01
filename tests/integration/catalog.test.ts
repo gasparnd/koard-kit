@@ -6,12 +6,12 @@ import { loadBundledCore } from '../../src/core/catalog.js';
 import { opencodeAdapter } from '../../src/adapters/opencode.js';
 import { prepareOpenCodeInstallation } from '../../src/services/opencode-installation.js';
 
-test('loads the real feature catalog with complete references and bounded verification', async () => {
+test('loads twelve skills and three harnesses with complete references and bounded verification', async () => {
   const core = await loadBundledCore();
   expect(core.agents.map((entry) => entry.name)).toEqual(['architect', 'developer', 'orchestrator', 'qa', 'reviewer']);
-  expect(core.skills.map((entry) => entry.name)).toEqual(['delegation', 'odd', 'tdd']);
+  expect(core.skills.map((entry) => entry.name)).toEqual(['architecture', 'clean-code', 'code-review', 'debugging', 'delegation', 'odd', 'planning', 'refactoring', 'security', 'system-design', 'tdd', 'testing']);
   expect(core.rules.map((entry) => entry.name)).toEqual(['engineering', 'git', 'security']);
-  expect(core.harnesses.map((entry) => entry.name)).toEqual(['feature-development']);
+  expect(core.harnesses.map((entry) => entry.name)).toEqual(['bug-fixing', 'feature-development', 'refactoring']);
   const all = [...core.agents, ...core.skills, ...core.rules, ...core.harnesses];
   for (const entry of all) {
     expect(entry.source).toMatch(/^core\//);
@@ -25,9 +25,9 @@ test('loads the real feature catalog with complete references and bounded verifi
   for (const agent of core.agents) expect(agent.references.rules).toEqual(['engineering', 'git', 'security']);
   expect(core.rules.find((entry) => entry.name === 'engineering')!.body).toContain('one correction round');
   expect(core.rules.find((entry) => entry.name === 'engineering')!.body).toContain('If verification fails again, stop');
-  expect(core.harnesses[0]!.body).toContain('one correction round');
+  for (const harness of core.harnesses) expect(harness.body).toContain('one correction round');
   const generated = opencodeAdapter.generate(core, 'project');
-  expect(generated.files).toHaveLength(9);
+  expect(generated.files).toHaveLength(20);
   expect(opencodeAdapter.generate(await loadBundledCore(), 'global')).toEqual(generated);
   for (const agent of core.agents.filter((entry) => entry.name !== 'orchestrator')) {
     expect(agent.references.agents).toEqual([]);
@@ -35,6 +35,9 @@ test('loads the real feature catalog with complete references and bounded verifi
     expect(agent.body).toContain('Do not delegate.');
   }
   expect(core.agents.find((entry) => entry.name === 'orchestrator')!.references.agents).toEqual(['architect', 'developer', 'qa', 'reviewer']);
+  expect(core.agents.find((entry) => entry.name === 'orchestrator')!.references.harnesses).toEqual(core.harnesses.map(entry => entry.name));
+  const referencedSkills = new Set([...core.agents, ...core.harnesses].flatMap(entry => entry.references.skills));
+  for (const entry of core.skills) expect(referencedSkills.has(entry.name)).toBe(true);
 });
 
 test('installs the bundled catalog in an isolated root and repeats without writing', async () => {
