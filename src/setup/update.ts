@@ -2,11 +2,12 @@ import type { CliOptions } from '../program.js';
 import { loadBundledCore } from '../core/catalog.js';
 import { prepareOpenCodeUpdate } from '../services/opencode-update.js';
 import { prepareCodexUpdate } from '../services/codex-lifecycle.js';
+import { prepareClaudeUpdate } from '../services/claude-lifecycle.js';
 import { toolLabel, type InstallationTool } from '../services/installation-tool.js';
 
 export async function updateProject(options: CliOptions, tool: InstallationTool = 'opencode'): Promise<number> {
   if (!options.cwd || !options.prompts.confirmUpdate) throw new Error('Project root and update confirmation are required. No files were changed.');
-  const prepared = await (tool === 'codex' ? prepareCodexUpdate : prepareOpenCodeUpdate)({ root: options.cwd, scope: 'project', tools: [tool],
+  const prepared = await (tool === 'claude' ? prepareClaudeUpdate : tool === 'codex' ? prepareCodexUpdate : prepareOpenCodeUpdate)({ root: options.cwd, scope: 'project', tools: [tool],
     version: options.version, core: await loadBundledCore() });
   options.stdout(`Tools: ${toolLabel(tool)}\nScope: project\nProject: ${options.cwd}\nCore version: ${prepared.previousVersion} -> ${options.version}\nUpdate plan:\n`);
   options.stderr(`Native ${toolLabel(tool)} compatibility is not verified. No downloads or executable updates will be performed.\n`);

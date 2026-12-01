@@ -7,7 +7,7 @@ import { createDefaultAdapterRegistry } from '../../src/adapters/index.js';
 
 test('registers Codex project lifecycle without removing OpenCode', () => {
   const registry = createDefaultAdapterRegistry();
-  expect(registry.list().map(adapter => adapter.id)).toEqual(['codex', 'opencode']);
+  expect(registry.list().map(adapter => adapter.id)).toEqual(['claude', 'codex', 'opencode']);
   expect(registry.get('codex').capabilities('project').installation.status).toBe('supported');
   expect(registry.get('codex').capabilities('global').installation.status).toBe('unsupported');
   expect(registry.get('codex').capabilities('project').nativeDelegation.status).toBe('unverified');

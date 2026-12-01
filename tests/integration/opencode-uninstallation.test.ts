@@ -133,6 +133,6 @@ test('CLI rejects mixed selection without deleting anything', async () => {
     stdout: () => {}, stderr: (text) => { stderr += text; },
     prompts: { selectProviders: async () => ['opencode', 'codex'], selectScope: async () => 'project' },
   })).toBe(1);
-  expect(stderr).toContain('Only single-tool OpenCode or Codex project uninstallation is available.');
+  expect(stderr).toContain('Only single-tool OpenCode, Codex or Claude Code project uninstallation is available.');
   await preserved();
 });

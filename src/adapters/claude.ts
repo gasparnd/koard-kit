@@ -60,14 +60,15 @@ export const claudeAdapter: ProviderAdapter = {
     const native = (reason: string) => capability(scope === 'project' ? 'unverified' : 'unsupported',
       scope === 'project' ? reason : 'Global Claude generation is not implemented.');
     return {
-      installation: capability('unsupported', 'Generation only; Claude lifecycle services are not enabled.'),
-      customAgents: native('Five Markdown agents; native discovery has not been verified.'),
-      skills: native('Lazy skills and harnesses; native loading has not been verified.'),
-      subagents: native('Four specialist definitions; native execution has not been verified.'),
+      installation: capability(scope === 'project' ? 'supported' : 'unsupported',
+        scope === 'project' ? 'Project setup, update and uninstall are available; complete native compatibility is not certified.' : 'Global Claude installation is not implemented.'),
+      customAgents: native('Five agents discovered on Claude Code 2.1.325; broader compatibility remains unverified.'),
+      skills: native('ODD and feature harness loaded on Claude Code 2.1.325; remaining skills and environments are unverified.'),
+      subagents: native('Architect delegation observed on Claude Code 2.1.325; complete role behavior remains unverified.'),
       nativeDelegation: native(warning),
       rules: native('Direct rule bodies embedded in role instructions; compliance is not enforced.'),
       hooks: capability('unsupported', 'No hooks are generated.'),
-      toolPermissions: native('Agent allowlist for the main thread and specialist Agent denial; enforcement has not been verified.'),
+      toolPermissions: native('Main-thread Agent allowlist rejection observed on Claude Code 2.1.325; specialist denial and broader enforcement remain unverified.'),
     };
   },
   generate(core, scope) {
@@ -97,6 +98,6 @@ export const claudeAdapter: ProviderAdapter = {
       }
     }
     return { files: files.sort((a, b) => compare(a.path, b.path)), warnings: [warning,
-      'Claude native discovery, execution, skill loading and permission enforcement have not been verified. Existing instructions and higher-priority configuration can affect behavior.'] };
+      'Complete Claude native compatibility has not been verified. Limited discovery, skill loading and main-thread delegation checks passed on 2.1.325. Existing instructions and higher-priority configuration can affect behavior.'] };
   },
 };

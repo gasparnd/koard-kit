@@ -132,6 +132,8 @@ La prueba posterior con duplicados controlados produjo cuatro diagnósticos nati
 
 ## Adaptador Claude: generación inicial — 2026-11-30
 
+Actualización D29: ciclo de vida por proyecto integrado en CLI/servicios para selección única, sin adoptar instalaciones manuales. La evidencia nativa acotada y sus límites se registran en [Claude Code](CLAUDE_ADAPTER.md#pruebas-nativas-acotadas--claude-code-21325). La restricción de especialistas requiere evidencia independiente; no se da por certificada con su autorreporte.
+
 D28 acepta el [renderizador puro por proyecto](CLAUDE_ADAPTER.md), la entrada principal explícita y el límite de delegación cuando se invoca como subagente. Se generan nueve archivos sin tocar configuración real, sin registro en CLI ni servicios. Las pruebas verifican generación, no runtime. Continúan pendientes instalación, validación nativa, alcance global y certificación de la etapa 6; CI permanece diferida.
 
 ## Instalación independiente del paquete — 2026-11-30

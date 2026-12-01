@@ -4,7 +4,7 @@ Kit liviano de ingeniería asistida por IA. Su objetivo es generar agentes, skil
 
 ## Estado actual
 
-**Setup, update y uninstall disponibles por proyecto para OpenCode o Codex, una herramienta por instalación.** La ejecución nativa completa todavía no está certificada.
+**Setup, update y uninstall disponibles por proyecto para OpenCode, Codex o Claude Code, una herramienta por instalación.** La ejecución nativa completa todavía no está certificada.
 
 - `--help`, `--version` y ayuda por comando disponibles.
 - `setup` permite elegir varias herramientas y alcance global/proyecto en una terminal interactiva.
@@ -33,7 +33,9 @@ node dist/cli.js setup
 
 En `setup`, seleccionar herramientas con espacio y confirmar con Enter; elegir el alcance con las flechas y Enter. Ctrl+C cancela. Si stdin o stdout no son una terminal, el comando falla explícitamente en lugar de quedar esperando.
 
-Ejecutar desde el proyecto de destino. Elegir **Codex → Project** u **OpenCode → Project**, revisar las rutas y confirmar. `update` y `uninstall` vuelven a pedir herramienta y alcance; no los deducen del manifiesto. Codex usa `.codex/agents` y `.agents/skills`, incluyendo la entrada explícita `$koard-orchestrator`. No se modifica `AGENTS.md`, configuración compartida, modelos, confianza del proyecto ni credenciales. Ver [límites de Codex](docs/CODEX_ADAPTER.md).
+Ejecutar desde el proyecto de destino. Elegir **Codex → Project**, **OpenCode → Project** o **Claude Code → Project**, revisar las rutas y confirmar. `update` y `uninstall` vuelven a pedir herramienta y alcance; no los deducen del manifiesto. Codex usa `.codex/agents` y `.agents/skills`, incluyendo la entrada explícita `$koard-orchestrator`. Claude usa `.claude/agents` y `.claude/skills`; se inicia con `claude --agent koard-orchestrator`. No se modifican `AGENTS.md`, `CLAUDE.md`, configuración compartida, modelos, confianza del proyecto ni credenciales. Ver [límites de Codex](docs/CODEX_ADAPTER.md) y [Claude](docs/CLAUDE_ADAPTER.md).
+
+Las instalaciones manuales sin manifiesto no se adoptan: sus archivos se preservan y bloquean setup aunque coincidan con el catálogo. Update/uninstall solo administran una instalación registrada por el kit.
 
 | Resultado | Código de salida |
 | --- | --- |

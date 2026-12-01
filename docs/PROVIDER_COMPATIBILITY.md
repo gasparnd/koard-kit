@@ -7,6 +7,8 @@ Actualización 2026-11-28: [primer renderizador OpenCode V2](OPENCODE_ADAPTER.md
 
 ## Claude Code — renderizador por proyecto
 
+Actualización D29: ciclo de vida por proyecto habilitado, con una única herramienta por manifiesto y sin adopción de instalaciones manuales. Claude Code 2.1.325 descubrió los cinco agentes y cuatro skills en una copia aislada; dos ensayos con modelo comprobaron carga de ODD/harness, delegación al arquitecto y rechazo nativo de Explore desde el orquestador. El ensayo del especialista no produjo delegación, pero su autorreporte no certifica enforcement. [Detalle y límites](CLAUDE_ADAPTER.md#pruebas-nativas-acotadas--claude-code-21325). El párrafo siguiente conserva el estado histórico D28.
+
 D28 incorpora [generación pura de cinco agentes y cuatro skills](CLAUDE_ADAPTER.md), con entrada explícita `claude --agent koard-orchestrator`. Las restricciones de tipos delegables solo aplican al hilo principal; no se certifica esa restricción cuando el orquestador es un subagente. Los especialistas declaran denegación de Agent. Documentación consultada el 2026-11-30; descubrimiento, ejecución, carga de skills y enforcement siguen sin prueba nativa. Sin instalación, registro CLI ni versión mínima certificada.
 
 ## Prueba aislada de OpenCode 2.2.6

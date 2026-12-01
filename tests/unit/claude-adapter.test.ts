@@ -43,8 +43,8 @@ test('renders nine project files with main-thread delegation and specialist deni
   expect(result.warnings.join(' ')).toContain('ignored when invoked as a subagent');
   expect(result.warnings.join(' ')).toContain('not been verified');
   expect(claudeAdapter.capabilities('project').toolPermissions.status).toBe('unverified');
-  expect(claudeAdapter.capabilities('project').installation.status).toBe('unsupported');
-  expect(createDefaultAdapterRegistry().list().map(adapter => adapter.id)).toEqual(['codex', 'opencode']);
+  expect(claudeAdapter.capabilities('project').installation.status).toBe('supported');
+  expect(createDefaultAdapterRegistry().list().map(adapter => adapter.id)).toEqual(['claude', 'codex', 'opencode']);
 });
 
 test('preserves literal content and lazy references without mutating Core', async () => {

@@ -61,7 +61,7 @@ test.each(['mixed', 'global'] as const)('rejects unsupported %s selection withou
   if (selection === 'mixed') f.prompts.selectProviders = async () => ['opencode', 'codex'];
   else f.prompts.selectScope = async () => 'global';
   expect(await f.run()).toBe(1);
-  expect(f.stderr.mock.calls.flat().join('')).toContain('Only single-tool OpenCode or Codex project installation is available.');
+  expect(f.stderr.mock.calls.flat().join('')).toContain('Only single-tool OpenCode, Codex or Claude Code project installation is available.');
   expect(f.prompts.confirmInstallation).not.toHaveBeenCalled();
   expect(await readdir(root)).toEqual([]);
 });

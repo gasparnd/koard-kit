@@ -65,6 +65,10 @@ Aprobado con “dale” a “setup/update/uninstall de Codex por proyecto”, re
 
 Aprobado con “si” a “¿Aceptás esa entrada explícita y su limitación para implementar primero el renderizador con pruebas, sin habilitar todavía la instalación?”. Entrada prevista: `claude --agent koard-orchestrator`; cinco agentes Markdown y skills/harnesses bajo demanda. La lista `Agent(...)` restringe tipos solo en el hilo principal; si el orquestador se invoca como subagente, la lista se ignora. Se acepta advertir y pedir detención mediante instrucciones, sin presentarlo como enforcement nativo. Los especialistas declaran denegación de Agent. Sin cambios en configuración compartida, modelos, confianza ni credenciales. Global, servicios/CLI y pruebas nativas quedan fuera. Ver [representación y evidencia](CLAUDE_ADAPTER.md).
 
+### D29 — Ciclo de vida Claude por proyecto
+
+Aprobado con “Vamos con l 1” a “Cerrar Claude: ciclo de vida seguro y comprobar que los especialistas no puedan delegar”. Se habilitan setup/update/uninstall por proyecto reutilizando las transacciones existentes, con una herramienta explícita por instalación, confirmación, preservación y rollback. No se adopta ni sobrescribe automáticamente la instalación manual del backend. Global, combinaciones, recuperación automática, nuevas dependencias y CI siguen fuera. La prueba nativa sintética reutiliza la sesión/modelo configurados ya autorizados, sin modificar el backend ni copiar credenciales; su evidencia no se sustituye por afirmaciones del modelo.
+
 ## Pendientes antes de implementar
 
 Resolver cada punto antes de la etapa que dependa de él; no requiere decidir detalles de publicación para empezar a diseñar tests locales.

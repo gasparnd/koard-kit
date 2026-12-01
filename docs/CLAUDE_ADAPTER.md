@@ -1,10 +1,10 @@
-# Renderizador Claude Code por proyecto
+# Claude Code por proyecto
 
-**D28 habilita generación en memoria y pruebas, no instalación.** El catálogo actual produce nueve archivos relativos al proyecto. No se registra Claude en los servicios ni en la CLI; `setup/update/uninstall` siguen sin admitirlo.
+**D29 habilita setup/update/uninstall por proyecto**, reutilizando los servicios transaccionales existentes. D28 define la representación: cinco agentes y cuatro skills, incluido el harness. La compatibilidad nativa completa sigue sin certificar.
 
 ## Entrada y archivos
 
-La entrada prevista, después de una instalación futura, es:
+Desde el proyecto de destino, ejecutar `koard-kit setup`, seleccionar únicamente **Claude Code → Project**, revisar las rutas y confirmar. Después, iniciar el orquestador con:
 
 ```sh
 claude --agent koard-orchestrator
@@ -30,7 +30,27 @@ El prompt de un agente principal personalizado reemplaza el prompt predeterminad
 
 No se generan `CLAUDE.md`, `AGENTS.md`, settings, hooks, configuración MCP, concesiones `allowed-tools`, overrides de modelo ni cambios de confianza. El renderizador no escribe archivos ni accede a credenciales. El alcance global se rechaza.
 
-Las pruebas unitarias verifican rutas, cabeceras, restricciones declaradas, cuerpos, procedencia, carga diferida, orden estable, validación y ausencia de registro en CLI. **No verifican descubrimiento, ejecución, carga de skills o enforcement en Claude Code.** Esas capacidades se declaran `unverified`; instalación y hooks generados, `unsupported`. No se certifica una versión mínima ni se ejecuta el binario nativo.
+Las pruebas unitarias verifican rutas, cabeceras, restricciones declaradas, cuerpos, procedencia, carga diferida, orden estable y validación. Las de integración verifican instalación, repetición, cancelación, reemplazo literal, obsoletos, rollback de bytes/permisos, conflictos, symlinks y selección de herramienta. **No sustituyen pruebas del runtime.** Instalación por proyecto se declara `supported`; compatibilidad nativa completa sigue `unverified`, sin mínimo certificado. No se generan hooks.
+
+## Ciclo de vida y archivos manuales
+
+`update` y `uninstall` piden nuevamente herramienta y alcance. Se admite una sola herramienta por manifiesto: OpenCode, Codex o Claude, sin coexistencia ni selecciones mixtas. Global permanece no disponible.
+
+La CLI muestra el plan y requiere confirmación negativa por defecto. Mantiene `.koard-kit/manifest.json` con checksums y reserva `.koard-kit/pending.json` durante la operación. Revalida antes de escribir, bloquea cambios manuales y conserva evidencia si el rollback no puede completarse. Una recuperación pendiente bloquea nuevas operaciones; no hay recuperación automática.
+
+Ownership permite únicamente los cinco roles `.claude/agents/koard-*.md` conocidos y skills `.claude/skills/koard-*/SKILL.md`. No incluye settings, agentes externos ni instrucciones compartidas. Update usa el catálogo empaquetado, sin descargas ni autoactualización del ejecutable. Uninstall conserva directorios y contenido ajeno.
+
+**Una instalación manual sin manifiesto no se adopta aunque sus bytes coincidan.** Setup informa conflictos y update/uninstall no la administran. Migrarla requiere una decisión explícita futura; esta entrega no retira ni sobrescribe la instalación manual existente del usuario.
+
+## Pruebas nativas acotadas — Claude Code 2.1.325
+
+Se comprobó descubrimiento de cinco agentes y cuatro comandos de skills mediante inicialización SDK sin prompt, en una copia exacta y temporal de los archivos instalados, con HOME/configuración aislados y red bloqueada. `claude agents` en esta versión administra sesiones, no definiciones. `--bare` omitió las definiciones del proyecto; la inicialización normal con las mismas restricciones sí las descubrió. El temporal interno requirió `CLAUDE_CODE_TMPDIR`; no se amplió el sandbox para permitir `/tmp/claude-501`.
+
+Con autorización separada para la sesión habitual y el modelo configurado, dos ensayos sintéticos posteriores usaron `claude-sonnet-5` como modelo raíz, sin override del hijo, sin hooks ni MCP, con límites de turnos/costo y escrituras al backend y al kit bloqueadas. Las llamadas reales a Skill cargaron ODD y el harness; una llamada Agent al arquitecto devolvió el marcador esperado con cero herramientas del hijo. Otro ensayo produjo el error nativo `Agent type 'Explore' not found. Available agents: koard-architect, koard-developer, koard-qa, koard-reviewer`, sin ejecutar ese hijo. Costo estimado informado: US$0,483493; no es una garantía de facturación.
+
+Un tercer ensayo delegó al developer y pidió una llamada anidada. El hijo respondió `TOOL_NOT_EXPOSED`, usó cero herramientas y no hubo nieto; modelo raíz e hijo `claude-sonnet-5`, costo estimado US$0,2692912. **Ese autorreporte no prueba por sí mismo la ausencia de Agent en el schema ni un rechazo nativo.** La verificación independiente de esa restricción sigue pendiente.
+
+Los ensayos no modificaron los nueve archivos instalados, no copiaron credenciales y no prueban una tarea real de ingeniería ni la compatibilidad con toda configuración de usuario. El inventario nativo también expuso Glob/Grep pese al filtro solicitado; no se usaron. Se conserva la separación entre el rechazo comprobado del allowlist principal y la restricción de especialistas aún no cerrada.
 
 ## Fuentes
 
@@ -41,4 +61,4 @@ Documentación consultada el 2026-11-30; es mutable y no sustituye pruebas en un
 - [Skills y frontmatter](https://code.claude.com/docs/en/skills#frontmatter-reference).
 - [Permisos y confianza](https://code.claude.com/docs/en/permissions#project-allow-rules-and-workspace-trust).
 
-Siguiente incremento posible: validación nativa aislada con autorización específica; conectar el ciclo de vida requiere un alcance separado. No se retoma el login de Codex ni CI.
+Pendientes: cerrar la evidencia de restricción de especialistas, evaluar tareas reales y demás capacidades no cubiertas. No se retoma el login de Codex ni CI.
