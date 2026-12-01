@@ -69,13 +69,17 @@ Aprobado con “si” a “¿Aceptás esa entrada explícita y su limitación pa
 
 Aprobado con “Vamos con l 1” a “Cerrar Claude: ciclo de vida seguro y comprobar que los especialistas no puedan delegar”. Se habilitan setup/update/uninstall por proyecto reutilizando las transacciones existentes, con una herramienta explícita por instalación, confirmación, preservación y rollback. No se adopta ni sobrescribe automáticamente la instalación manual del backend. Global, combinaciones, recuperación automática, nuevas dependencias y CI siguen fuera. La prueba nativa sintética reutiliza la sesión/modelo configurados ya autorizados, sin modificar el backend ni copiar credenciales; su evidencia no se sustituye por afirmaciones del modelo.
 
+### D30 — Copilot fuera del MVP
+
+El 2026-12-01 el usuario indicó: “ignoremos copilot para el nvp”. Copilot en VS Code queda fuera del MVP; sus tareas de implementación y validación dejan de bloquear esta entrega. Los destinos del MVP son OpenCode, Codex y Claude Code. Se conserva la investigación de Copilot como referencia futura, sin compromiso de implementación ni eliminación de código existente. Copilot como proveedor dentro de OpenCode sigue usando el adaptador OpenCode; no requiere un adaptador propio. No cambian los demás requisitos, las limitaciones nativas pendientes ni las autorizaciones de publicación.
+
 ## Pendientes antes de implementar
 
 Resolver cada punto antes de la etapa que dependa de él; no requiere decidir detalles de publicación para empezar a diseñar tests locales.
 
 | ID | Decisión pendiente | Propuesta o evidencia | Bloquea |
 | --- | --- | --- | --- |
-| Q02 | Versión/harness objetivo de VS Code y mínimos de runtimes | La documentación actual no equivale a validación en versiones instaladas | Certificación de adaptadores |
+| Q02 | Mínimos de runtimes del MVP; versión/harness de VS Code diferidos por D30 | La documentación actual no equivale a validación en versiones instaladas | Certificación de OpenCode, Codex y Claude; VS Code no bloquea el MVP |
 | Q07 | Plataformas de distribución iniciales | macOS para Homebrew; confirmar alcance de Linux/Windows y pruebas NPM | CI y distribución |
 | Q08 | Identidad NPM/GitHub/tap y consulta de versiones | No asumir disponibilidad del nombre ni cuentas; chequeo remoto informativo y tolerante a falta de red | Publicación y aviso de actualización |
 

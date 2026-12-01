@@ -87,11 +87,12 @@ El 2026-11-30 se verificaron versión y ayuda del binario local, sin inferencia.
 | Codex | TOML en `~/.codex/agents/` y `.codex/agents/` [C1] | `~/.agents/skills/` y `.agents/skills/`, con `SKILL.md` [C3] | Usuario y proyecto |
 | Claude Code | Markdown/YAML en `~/.claude/agents/` y `.claude/agents/` [A1] | `~/.claude/skills/` y `.claude/skills/` [A3] | Usuario y proyecto |
 | OpenCode V2 | Markdown/YAML en `~/.config/opencode/agents/` y `.opencode/agents/` [O1,O2] | Directorios `skills/` nativos; también descubre formatos compartidos [O3] | Usuario y proyecto |
-| Copilot en VS Code | Markdown/YAML en `.github/agents/`; ubicación personal dependiente del harness y configuración [G1] | `.github/skills/`; ubicaciones personales dependientes del entorno [G2] | Proyecto; usuario sujeto a validación del entorno elegido |
 
 Las rutas con `~` ilustran valores por defecto. La implementación deberá respetar variables de configuración, convenciones del sistema operativo y overrides documentados. No escribir en estas rutas reales durante pruebas automatizadas.
 
 ## Capacidades y restricciones
+
+Copilot en VS Code queda fuera del MVP por D30 (2026-12-01). Su columna y las referencias siguientes se conservan como investigación para una posible entrega posterior, no como requisito ni soporte comprometido. La definición de su versión/harness no bloquea el MVP.
 
 | Área | Codex | Claude Code | OpenCode V2 | Copilot en VS Code |
 | --- | --- | --- | --- | --- |

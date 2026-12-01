@@ -15,7 +15,7 @@ El kit instala agentes, skills, reglas y harnesses sobre herramientas existentes
 | --- | --- |
 | P1 | Ejecutable `koard-kit`, distribuible mediante NPM y Homebrew; `--help` y `--version` funcionan después de instalarlo. |
 | P2 | `setup` interactivo selecciona múltiples herramientas y un alcance global o de proyecto; informa combinaciones no soportadas. |
-| P3 | Un Core Markdown genera configuraciones deterministas para Codex, Claude Code, GitHub Copilot en VS Code y OpenCode. |
+| P3 | Un Core Markdown genera configuraciones deterministas para Codex, Claude Code y OpenCode. Copilot en VS Code queda fuera del MVP (D30). |
 | P4 | El wizard admite pasos registrados secuencialmente con contexto compartido; cancelar antes de aplicar no modifica archivos de destino. |
 | P5 | Un plan previo detecta conflictos; la instalación preserva configuraciones existentes, es repetible y registra manifiesto y checksums. |
 | P6 | `update` preserva herramientas y alcance, detecta cambios manuales, reconcilia archivos administrados y comunica conflictos y versiones. |
@@ -26,7 +26,7 @@ El kit instala agentes, skills, reglas y harnesses sobre herramientas existentes
 | P11 | Tests aislados del home real; evidencia de generación, ciclo de vida, conflictos, cancelación e idempotencia. |
 | P12 | Documentar uso, instalación, actualización, desinstalación y limitaciones; no presentar compatibilidad documental como prueba de runtime. |
 
-Copilot como proveedor de modelos dentro de OpenCode utiliza el adaptador de OpenCode. Copilot CLI independiente y el agente cloud de GitHub quedan fuera del MVP.
+Copilot en VS Code queda diferido fuera del MVP por decisión del usuario (D30); no es un criterio de aceptación ni un bloqueo para esta entrega. Copilot como proveedor de modelos dentro de OpenCode utiliza el adaptador de OpenCode y no requiere un adaptador propio. Copilot CLI independiente y el agente cloud de GitHub también quedan fuera del MVP.
 
 ## Experiencia de instalación
 

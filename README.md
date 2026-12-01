@@ -50,7 +50,7 @@ Los pasos se registran en `src/setup/steps.ts`; `runWizard` los ejecuta secuenci
 
 Las escrituras de proyecto requieren confirmar el plan. Los tests usan directorios temporales; no necesitan cuentas, modelos ni credenciales. Los checksums, revalidación y journal protegen el ciclo de vida; una recuperación pendiente bloquea nuevas operaciones y no se resuelve automáticamente. El proyecto usa la [licencia MIT](LICENSE), conserva los [avisos de terceros](THIRD_PARTY_NOTICES.md) y el paquete permanece privado hasta autorizar su publicación.
 
-Los destinos previstos son Codex, Claude Code, Copilot en VS Code y OpenCode. Usar Copilot como proveedor de OpenCode no requiere otro adaptador.
+Los destinos del MVP son Codex, Claude Code y OpenCode. Copilot en VS Code queda diferido fuera del MVP (D30). Usar Copilot como proveedor de OpenCode no requiere otro adaptador.
 
 ## Documentación
 

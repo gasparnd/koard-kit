@@ -12,12 +12,14 @@ Estado: **aprobado explícitamente el 2026-11-27**. Se autoriza implementación 
 | 3 | Planificador y manifiesto | Tests de rutas, conflictos, ownership, esquemas desconocidos y estado de recuperación; home real intacto | P5,P11 |
 | 4 | Primer adaptador OpenCode | Fixtures global/proyecto; instalación repetida sin duplicados; smoke test nativo con versión registrada | P2,P3,P5,P8,P9 |
 | 5 | Ciclo de vida completo | Update/uninstall preservan cambios ajenos; obsoletos seguros; fallos parciales y cancelación probados; manifiesto consistente | P6,P7,P11 |
-| 6 | Adaptadores restantes | Codex, Claude y VS Code incrementalmente; golden files, conflictos entre herramientas y advertencias de limitaciones | P2,P3,P8,P9 |
+| 6 | Adaptadores restantes | Codex y Claude incrementalmente; golden files, conflictos entre herramientas y advertencias de limitaciones. Copilot en VS Code diferido fuera del MVP (D30) | P2,P3,P8,P9 |
 | 7 | Core de ingeniería completo | Cinco roles, doce skills y tres harnesses; ODD/TDD, referencias y puntos humanos validados sin dependencias Gentle AI | P8,P9,P10 |
 | 8 | Distribución y documentación | CI con tipos/tests/build; paquete instalable en entorno aislado; receta Homebrew y publicación autorizadas antes de certificar distribución | P1,P11,P12 |
 | 9 | Evaluación real | Evidencia comparable con/sin kit y diferentes modelos; límites documentados; decisión humana sobre adopción en equipo | P12 |
 
 Las etapas 2–4 utilizan un subconjunto mínimo de definiciones para validar el recorrido completo antes de redactar todo el Core. El orden detallado de los adaptadores restantes puede ajustarse por evidencia, sin ampliar alcance.
+
+D30 (2026-12-01) reduce los destinos del MVP a OpenCode, Codex y Claude Code. No se implementará ni validará el adaptador Copilot en VS Code como parte de esta entrega; su investigación previa se conserva como referencia futura. Los demás requisitos y las validaciones nativas pendientes siguen vigentes.
 
 ## Disciplina de pruebas
 
