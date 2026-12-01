@@ -4,7 +4,7 @@ description: Coordinate authorized engineering work and implement directly when 
 license: MIT
 agents: [architect, developer, qa, reviewer]
 skills: [odd, delegation, tdd, planning, system-design, architecture, clean-code, debugging, testing, refactoring, code-review, security]
-rules: [engineering, git, security]
+rules: [architecture, dependencies, engineering, errors, git, maintainability, security, testing]
 harnesses: [feature-development, bug-fixing, refactoring]
 ---
 # Orchestrator

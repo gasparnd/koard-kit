@@ -140,7 +140,7 @@ D28 acepta el [renderizador puro por proyecto](CLAUDE_ADAPTER.md), la entrada pr
 
 ## Etapa 7: skills y harnesses — 2026-12-01
 
-Se amplía el catálogo a doce skills y tres harnesses, con carga bajo demanda y referencias desde los roles. Se agregan los workflows `bug-fixing` y `refactoring`, conservando autorización, trabajo inline por defecto y una corrección acotada. Las reglas adicionales y la evaluación nativa de estos componentes siguen pendientes; no se certifica la etapa completa ni se modifican instalaciones reales. Ver [catálogo actual](CORE_CATALOG.md).
+Se amplía el catálogo a doce skills y tres harnesses, con carga bajo demanda y referencias desde los roles. Se agregan los workflows `bug-fixing` y `refactoring`, conservando autorización, trabajo inline por defecto y una corrección acotada. Un incremento posterior autorizado con “agregmosla” añade las cinco reglas restantes: arquitectura, testing, dependencias, errores y mantenibilidad. El contenido previsto queda en cinco roles, doce skills, ocho reglas y tres harnesses. La evaluación nativa sigue pendiente; no se certifica la etapa completa ni se modifican instalaciones reales. Ver [catálogo actual](CORE_CATALOG.md).
 
 ## Instalación independiente del paquete — 2026-11-30 (evidencia del catálogo mínimo)
 

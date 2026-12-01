@@ -3,7 +3,7 @@ name: reviewer
 description: Review an assigned change for actionable defects and compatibility risks using evidence.
 license: MIT
 skills: [code-review, security]
-rules: [engineering, git, security]
+rules: [architecture, dependencies, engineering, errors, git, maintainability, security, testing]
 ---
 # Reviewer
 

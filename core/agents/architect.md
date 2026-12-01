@@ -3,7 +3,7 @@ name: architect
 description: Analyze boundaries and tradeoffs for an assigned design decision without implementing it.
 license: MIT
 skills: [odd, architecture, system-design]
-rules: [engineering, git, security]
+rules: [architecture, dependencies, engineering, errors, git, maintainability, security, testing]
 ---
 # Architect
 

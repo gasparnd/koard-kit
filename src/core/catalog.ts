@@ -5,7 +5,7 @@ import type { CoreSource, ComponentKind } from './types.js';
 const catalog: Readonly<Record<ComponentKind, readonly string[]>> = {
   agents: ['architect', 'developer', 'orchestrator', 'qa', 'reviewer'],
   skills: ['architecture', 'clean-code', 'code-review', 'debugging', 'delegation', 'odd', 'planning', 'refactoring', 'security', 'system-design', 'tdd', 'testing'],
-  rules: ['engineering', 'git', 'security'],
+  rules: ['architecture', 'dependencies', 'engineering', 'errors', 'git', 'maintainability', 'security', 'testing'],
   harnesses: ['bug-fixing', 'feature-development', 'refactoring'],
 };
 
